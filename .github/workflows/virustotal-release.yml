@@ -92,7 +92,8 @@ jobs:
               if any(a[k]!=b[k] for k in ("id","name","digest","updated_at")):
                   raise RuntimeError("Release asset changed")
               start,end="<!-- rd-virustotal:start -->","<!-- rd-virustotal:end -->"
-              report=f"{start}\n## VirusTotal\n- [Mod ZIP scan report](https://www.virustotal.com/gui/file/{sha}/detection)\n{end}"
+              scope=' VirusTotal limits inspection of files inside this large archive.' if len(data)>32000000 else ''
+              report=f"{start}\n## VirusTotal\n- [Mod ZIP scan report](https://www.virustotal.com/gui/file/{sha}/detection)\n\nThis report covers the published ZIP.{scope}\n{end}"
               body=current.get("body") or ""
               if start in body or end in body:
                   if body.count(start)!=1 or body.count(end)!=1 or body.index(start)>body.index(end):
