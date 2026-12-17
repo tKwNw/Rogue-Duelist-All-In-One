@@ -40,6 +40,9 @@ jobs:
           def vt(url, files=None):
               u=urlsplit(url)
               if u.scheme!="https" or u.hostname!="www.virustotal.com" or u.port not in (None,443):
+                  host=u.hostname or ""
+                  if re.fullmatch(r"[a-z0-9.-]{1,150}",host):
+                      print("Rejected upload host:",host,"scheme:",u.scheme,"port:",u.port)
                   raise RuntimeError("Unexpected upload destination")
               r=requests.request("POST" if files else "GET",url,files=files,
                   headers={"x-apikey":os.environ["VT_API_KEY"]},timeout=300,allow_redirects=False)
