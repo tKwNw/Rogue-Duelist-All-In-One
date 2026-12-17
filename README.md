@@ -1,6 +1,9 @@
 # Rogue Duelist All-in-One
 
-A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements. If you enable the built-in CPU overhaul, you can skip the standalone CPU mod.
+> [!WARNING]
+> **All-in-One includes Universal CPU Overhaul and enables it by default. Do not load both mods together.** If you use All-in-One, disable the standalone CPU mod in Mods and restart the game.
+
+A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
 [Download v2.1.2](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v2.1.2/Rogue_Duelist_All_In_One_2.1.2.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v2.1.2) · [VirusTotal ZIP report](https://www.virustotal.com/gui/file/d0cc376a1a8decfef10f33b18e1e18db2252f0e864e36b3c6e2b5908e44ff09f/detection) · [Changelog](#changelog)
 
@@ -18,7 +21,7 @@ Tested with Rogue Duelist 0.2.64. VirusTotal limits inspection of files inside t
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
 | [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v2.1.2](https://www.virustotal.com/gui/file/d0cc376a1a8decfef10f33b18e1e18db2252f0e864e36b3c6e2b5908e44ff09f/detection) |
-| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Change opponent decisions while keeping your current decks and card pool. | [v1.1.14](https://www.virustotal.com/gui/file/e5d09cc61f18a9ebccb4d2600b59251c349b3889ecf3ba2f062a6fc1e85f5a7f/detection) |
+| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.14](https://www.virustotal.com/gui/file/e5d09cc61f18a9ebccb4d2600b59251c349b3889ecf3ba2f062a6fc1e85f5a7f/detection) |
 | [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.3](https://www.virustotal.com/gui/file/6c76fea06863137a05296b82eca435771088e01af2beeb6a8a2c10e7ef55b439/detection) |
 
 ## How it works
@@ -32,7 +35,7 @@ Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring
 | Relic Expansion | Adds more run effects, including Shadow Relics that pair a benefit with a penalty. |
 | Extra Monster Zones | Enabled with ZEXAL, ARC-V or VRAINS. You can also enable them separately for other Link mods. |
 | Total ATK Display | Shows combined attack power during duels. |
-| Universal CPU Overhaul | Improves decisions for vanilla and compatible custom opponents. The standalone CPU package takes priority if enabled. |
+| Universal CPU Overhaul | Improves decisions for vanilla and compatible custom opponents. Use the built-in option and leave the standalone mod off. |
 
 Use **Settings → Display → Language** for English, German, Spanish, French, Italian, Japanese or Korean. Translations are unofficial and AI-assisted. The same All-in-One ZIP works in the game and Mod Maker.
 
