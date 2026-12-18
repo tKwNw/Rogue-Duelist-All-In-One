@@ -60,7 +60,7 @@ For manual installation, download the mod ZIP attached to a release and open it 
 
 ## Updates
 
-If you installed an older ZIP without GitHub updates, install the current release once using the steps above. In **Mods**, turn on **Update automatically** to opt in. The game may ask you to trust changed code again. Restart after updating.
+If you installed an older ZIP without GitHub updates, install the current release once using the steps above. In **Mods**, turn on **Update automatically** to opt in. When updating from 2.1.2 to 2.1.3, the game keeps your settings and clears code trust. In **Mods**, review the updated mod and choose **Trust** if you trust the new code. Restart in modded mode.
 
 For Tag Duels, both players should use the same game version, mod versions, load order and options.
 
