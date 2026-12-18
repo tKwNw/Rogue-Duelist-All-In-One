@@ -5,14 +5,14 @@
 
 A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
-[Download v2.1.4](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v2.1.4/Rogue_Duelist_All_In_One_2.1.4.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v2.1.4) · [VirusTotal ZIP report](https://www.virustotal.com/gui/file/8715fce02a1c71d53dcee4bc0a4b21d521b935f7805354b65706c17e2aaf54c2/detection) · [Changelog](#changelog)
+[Download v2.1.5](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v2.1.5/Rogue_Duelist_All_In_One_2.1.5.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v2.1.5) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/0c39bbe8e28c5ea3dbbf8449623a2f49b3981ac3f96f76f1b42e2fe8d2c0b5f4/detection) · [Changelog](#changelog)
 
-Tested with Rogue Duelist 0.2.64. VirusTotal limits inspection of files inside this large archive.
+Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_2.1.4.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_2.1.5.zip</summary>
 
-`8715fce02a1c71d53dcee4bc0a4b21d521b935f7805354b65706c17e2aaf54c2`
+`0c39bbe8e28c5ea3dbbf8449623a2f49b3981ac3f96f76f1b42e2fe8d2c0b5f4`
 
 </details>
 
@@ -20,13 +20,13 @@ Tested with Rogue Duelist 0.2.64. VirusTotal limits inspection of files inside t
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v2.1.4](https://www.virustotal.com/gui/file/8715fce02a1c71d53dcee4bc0a4b21d521b935f7805354b65706c17e2aaf54c2/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v2.1.5](https://www.virustotal.com/gui/file/0c39bbe8e28c5ea3dbbf8449623a2f49b3981ac3f96f76f1b42e2fe8d2c0b5f4/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.14](https://www.virustotal.com/gui/file/e5d09cc61f18a9ebccb4d2600b59251c349b3889ecf3ba2f062a6fc1e85f5a7f/detection) |
 | [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.3](https://www.virustotal.com/gui/file/6c76fea06863137a05296b82eca435771088e01af2beeb6a8a2c10e7ef55b439/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 8,186 card entries, 916 relics and 507 packs.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 8,186 card entries, 929 relics and 507 packs.
 
 | Setting | What changes |
 | --- | --- |
@@ -69,6 +69,79 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 2.1.5 · 2026-12-18
+
+##### Character decks and booster packs
+
+- Overhauled booster packs across all **220 modded character decks**.
+- Combined starting character boosters and purchasable character boosters into a single pack for each deck.
+- Expanded character booster card pools to bring them closer to vanilla pack sizes.
+- Rebalanced card rarities based on archetype importance, combo requirements and individual card strength.
+- Made essential archetype cards more accessible while keeping powerful boss monsters and premium support rarer.
+- Fixed incorrect character boosters appearing when selecting alternate decks with multiple expansions enabled.
+- Removed obsolete duplicate boosters from circulation while preserving compatibility with existing runs.
+- Improved starting card selections and combo consistency for several duelists.
+- Corrected unintended out-of-era card inclusions.
+- Expanded archetype support for numerous characters, including Yusei, Aster, Kite, Nash, Jaden, Jesse, Lulu, Chazz, Blair and Spectre.
+- Updated Nash's portrait to his Barian form.
+
+##### New starting relics
+
+Added **12 new character-specific starting relics**.
+
+| Character | Relic |
+|---|---|
+| Jaden Yuki | Hero's Transformation |
+| Aster Phoenix | Daylight Savings |
+| Chazz Princeton | LV Restart |
+| Alexis Rhodes | Tempo Strike |
+| Dr. Vellian Crowler | Super Gadget Power |
+| Syrus Truesdale | Reconfiguration |
+| Jaden/Yubel | Chrysalis Metamorphosis |
+| Axel Brodie | Burnout |
+| Supreme King Jaden | But You Still Take Damage |
+| Kalin Kessler | Infernity ZERO |
+| Playmaker and Ai | Link Frenzy |
+| Varis | Borrel Booting |
+
+##### Shadow relic balancing
+
+Rebalanced nine Shadow relics to make their benefits and drawbacks more meaningful.
+
+- **Pact of Single Combat** — Attack Position monsters gain 1,500 ATK, piercing battle damage and immunity to Trap effects. Only one monster may remain in Attack Position at a time. Simultaneous entries destroy all your Attack Position monsters.
+- **Cold-Forged Pact** — Draw two cards and discard one whenever you Fusion Summon. Only Fusion Monsters can be Special Summoned from your Extra Deck.
+- **Furnace Quota** — Using the additional attack causes the Fusion Monster to lose 800 ATK while face-up and prevents it from attacking during your next Battle Phase.
+- **Midnight Tuition** — Drawing now costs 600 LP, with an additional 400 LP for each subsequent Spell activated that turn.
+- **Sisters' Toll** — Take 500 damage whenever the relic prevents a Harpie Lady from being destroyed by battle.
+- **Gale of the Aerie** — Harpie Lady monsters gain 950 ATK. Level 4 or lower non-Harpie Lady monsters require one Tribute to Normal Summon.
+- **Vacant Tomb Oath** — Placing Necrovalley from the Deck costs 500 LP. The End Phase penalty for failing to control Necrovalley increases to 1,500 LP.
+- **Margin Collector** — Winning with 3,000 LP or less now costs up to 80 coins.
+- **The Third Offering** — Monsters Tribute Summoned using exactly one Tribute gain 700 ATK. Monsters requiring multiple Tributes have a 400 LP upkeep during each of your End Phases. Having fewer than 450 LP when payment is due destroys the monster instead.
+
+##### New fusion relic
+
+- Added **The Millennium Feather**, a powerful new Harpie-themed fusion relic.
+- Grants Harpie Lady monsters 1,450 ATK and 500 DEF, battle protection in Attack Position, removal of the three-copy limit and once-per-turn Graveyard revival.
+- Take 300 damage at the start of each player's Draw Phase for every monster in your hand and Deck that neither has Harpie Lady in its name nor mentions it in its effect.
+
+##### CPU improvements
+
+- Improved defensive effect activation and threat recognition.
+- Fixed the CPU frequently ignoring available protection effects, including Lyrilusc - Assembled Nightingale.
+- Improved the CPU's ability to recognize lethal damage and protect valuable monsters.
+- Improved combat responses, effect timing and target selection.
+- Improved archetype-specific combo sequencing, including Infernity, Sunavalon, Tindangle, Timelord and Crystal Beast strategies.
+- Improved the CPU's handling of several previously underused monster effects.
+
+##### Bug fixes and compatibility
+
+- Additional Apple device compatibility improvements for card artwork and image loading.
+- Fixed Sisters' Toll incorrectly inflicting damage when attacking a monster with higher DEF.
+- Improved handling of character-specific relic effects and activation prompts.
+- Updated English, German, Spanish, French, Italian, Japanese and Korean localization for new and revised content.
+
+**Total** — 74 modded duelists, 220 playable modded decks, 8,186 additional cards and 929 modded relics.
 
 #### 2.1.4 · 2026-12-17
 
