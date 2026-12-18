@@ -5,14 +5,14 @@
 
 A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
-[Download v2.1.2](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v2.1.2/Rogue_Duelist_All_In_One_2.1.2.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v2.1.2) · [VirusTotal ZIP report](https://www.virustotal.com/gui/file/d0cc376a1a8decfef10f33b18e1e18db2252f0e864e36b3c6e2b5908e44ff09f/detection) · [Changelog](#changelog)
+[Download v2.1.3](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v2.1.3/Rogue_Duelist_All_In_One_2.1.3.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v2.1.3) · [VirusTotal ZIP report](https://www.virustotal.com/gui/file/3964b30ac186b64dc06424e0de4e58e4a3269dc23bad3a49504365beb2d4e9e1/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.64. VirusTotal limits inspection of files inside this large archive.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_2.1.2.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_2.1.3.zip</summary>
 
-`d0cc376a1a8decfef10f33b18e1e18db2252f0e864e36b3c6e2b5908e44ff09f`
+`3964b30ac186b64dc06424e0de4e58e4a3269dc23bad3a49504365beb2d4e9e1`
 
 </details>
 
@@ -20,13 +20,13 @@ Tested with Rogue Duelist 0.2.64. VirusTotal limits inspection of files inside t
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v2.1.2](https://www.virustotal.com/gui/file/d0cc376a1a8decfef10f33b18e1e18db2252f0e864e36b3c6e2b5908e44ff09f/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v2.1.3](https://www.virustotal.com/gui/file/3964b30ac186b64dc06424e0de4e58e4a3269dc23bad3a49504365beb2d4e9e1/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.14](https://www.virustotal.com/gui/file/e5d09cc61f18a9ebccb4d2600b59251c349b3889ecf3ba2f062a6fc1e85f5a7f/detection) |
 | [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.3](https://www.virustotal.com/gui/file/6c76fea06863137a05296b82eca435771088e01af2beeb6a8a2c10e7ef55b439/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 8,186 card entries, 911 relics and 507 packs.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 8,186 card entries, 916 relics and 507 packs.
 
 | Setting | What changes |
 | --- | --- |
@@ -69,6 +69,41 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 2.1.3 · 2026-12-17
+
+##### Relic activations
+
+- Use the gold relic button to see available activations. A count appears when several relics are ready. In portrait mode the button sits beside the relic strip.
+- Review the relic’s name and effect before deciding. Mandatory prompts have a single continue action. Continuous bonuses stay active without interrupting the duel.
+- Relic actions now use their own labels in prompts, chain displays and the duel log. A monster used by the game to carry a relic effect keeps its own playable responses. This includes Cyberse Gadget’s revival alongside Cynet Crossguard.
+
+##### GX starting relics
+
+Five new relics bring the full collection to **916**. Blair’s alternate deck starts with an existing relic.
+
+| Duelist | Alternate deck | Starting relic |
+| --- | --- | --- |
+| Yubel | Fiend Offering | Eternal Devotion |
+| Bastion Misawa | Cloud Chamber | Fog Castle |
+| Tyranno Hassleberry | Tyranno Infiltration | Tyranno Stampede |
+| Sartorius Kumar | Barrier Conquest | Bent Coin Fortune |
+| Jim “Crocodile” Cook | Megarock Reserve | Block Dragon Mania |
+| Blair Flannigan | Judgment at Dawn | Wulf’s Trail Marker |
+
+##### Decks and draft pools
+
+- Yubel’s Fiend Offering now features Phantom Skyblaster alongside Raviel, Lord of Phantasms, Evil HERO Infernal Prodigy and Sangan. Its draft pool grows from 25 to 28 distinct cards. The preview and draft priorities reflect the new lineup.
+- Playmaker and Ai start with Transcode Talker in Decode Talker and Firewall Dragon in Cynet Ritual.
+- Decode Talker gains seven rare draft options — Code Talker Inverted, Encode Talker, Excode Talker, Powercode Talker, Shootingcode Talker, Decode Talker Extended and Accesscode Talker. Cynet Ritual gains Firewall eXceed Dragon and Firewall Dragon Darkfluid.
+- Corrected excess copies in four Bastion Misawa and Sherry LeBlanc opponent decks and 13 base-game opponent lists, including cards that share a name.
+
+##### Display, languages and card choices
+
+- Both relic panels show Shadow Relic benefits and penalties on separate lines. Revised relic names and effect wording across the collection, with updates for German, Spanish, French, Italian, Japanese and Korean.
+- Added a fallback for 74 opponent portraits on Apple devices.
+- Tapping your Extra Deck through the face-up Pendulum count opens the full pile. Your opponent’s face-down cards stay hidden.
+- Salamangreat Coyote’s menu distinguishes Special Summoning a monster in Defense Position from adding a card to your hand. Its activation timing is unchanged.
 
 #### 2.1.2 · 2026-12-17
 
