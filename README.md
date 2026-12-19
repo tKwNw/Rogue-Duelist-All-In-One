@@ -5,14 +5,14 @@
 
 A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
-[Download v3.0.1](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.1/Rogue_Duelist_All_In_One_3.0.1.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.1) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/a302a7405316e6b98da0d3c8b2370c732bfb78fab0a984caf69394f316fc540d/detection) · [Changelog](#changelog)
+[Download v3.0.2](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.2/Rogue_Duelist_All_In_One_3.0.2.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.2) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/4529ebcfdc169947981c3d2ff53ab465d241d674e48635d78d2050e342dcbd35/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.1.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.2.zip</summary>
 
-`a302a7405316e6b98da0d3c8b2370c732bfb78fab0a984caf69394f316fc540d`
+`4529ebcfdc169947981c3d2ff53ab465d241d674e48635d78d2050e342dcbd35`
 
 </details>
 
@@ -20,13 +20,13 @@ Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.1](https://www.virustotal.com/gui/file/a302a7405316e6b98da0d3c8b2370c732bfb78fab0a984caf69394f316fc540d/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.2](https://www.virustotal.com/gui/file/4529ebcfdc169947981c3d2ff53ab465d241d674e48635d78d2050e342dcbd35/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.15](https://www.virustotal.com/gui/file/c6ddeca8562c68ed182d99f4c30ee8121bd4ed9d3afd4e57e1ffda774a72e64f/detection) |
 | [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.4](https://www.virustotal.com/gui/file/4fe0bab4538f453748c7d0f4243af97bad9f637ea1c642264bc1a3c79ce7b198/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 104 modded duelists, 300 playable decks, 8,192 card entries, 934 relics and 617 packs.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 104 modded duelists, 300 playable decks, 8,192 card entries, 933 relics and 617 packs.
 
 | Setting | What changes |
 | --- | --- |
@@ -69,6 +69,20 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.2 · 2026-12-19
+
+##### Jaden/Yubel’s Chrysalis Nursery
+
+- With GX as the only era enabled, Jaden/Yubel’s second deck now starts with Neo Space and all six Chrysalis monsters (Chicky, Dolphin, Larva, Mole, Pantail and Pinny). Neo-Spacian Flare Scarab is no longer guaranteed.
+- The starting Extra Deck includes Elemental HERO Aqua Neos, Elemental HERO Marine Neos and Elemental HERO Magma Neos. You can now use Chrysalis Metamorphosis without pulling a Neos Fusion from a booster. Mixed-era starters are unchanged.
+- Removed Chrysalis Incubator from the relic pool across all profiles. Chrysalis Metamorphosis remains the starting relic for Chrysalis Nursery.
+
+##### CPU trap targeting
+
+- The CPU now accounts for Elemental HERO Wildheart and Tenkabito Shien’s Trap immunity when deciding whether to use Mektimed Blast, Crystal Raigeki or Infernity Break. It can still target them when their effects are negated.
+
+After updating, renew code trust if prompted. Tag Duel partners should use matching versions, load order and gameplay settings.
 
 #### 3.0.1 · 2026-12-18
 
