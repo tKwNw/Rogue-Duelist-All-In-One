@@ -21,8 +21,8 @@ Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
 | [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.1](https://www.virustotal.com/gui/file/a302a7405316e6b98da0d3c8b2370c732bfb78fab0a984caf69394f316fc540d/detection) |
-| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.14](https://www.virustotal.com/gui/file/e5d09cc61f18a9ebccb4d2600b59251c349b3889ecf3ba2f062a6fc1e85f5a7f/detection) |
-| [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.3](https://www.virustotal.com/gui/file/6c76fea06863137a05296b82eca435771088e01af2beeb6a8a2c10e7ef55b439/detection) |
+| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.15](https://www.virustotal.com/gui/file/c6ddeca8562c68ed182d99f4c30ee8121bd4ed9d3afd4e57e1ffda774a72e64f/detection) |
+| [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.4](https://www.virustotal.com/gui/file/4fe0bab4538f453748c7d0f4243af97bad9f637ea1c642264bc1a3c79ce7b198/detection) |
 
 ## How it works
 
@@ -43,7 +43,7 @@ Use **Settings → Display → Language** for English, German, Spanish, French, 
 
 **Universal CPU Overhaul** works with vanilla and compatible custom duelists. It plans summons, keeps materials for follow-up plays and weighs removal, defense and deck-out risk. It leaves deck lists unchanged.
 
-**Automatic Card Compatibility** goes first in the load order. It creates managed **[Auto]** copies for overlapping card mods while preserving the originals. Before removing it, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
+**Automatic Card Compatibility** is only needed when you also use supported card mods that overlap. With version 2.2.4, the game loads the helper after All-in-One automatically, even if the Mods list shows a different order. Restart in modded mode after changing All-in-One modules and let the helper finish setup before playing. It creates managed **[Auto]** copies for overlapping card mods while preserving the originals. Before removing it, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
 
 ## Install from GitHub
 
