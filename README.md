@@ -5,14 +5,14 @@
 
 A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
-[Download v2.1.5](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v2.1.5/Rogue_Duelist_All_In_One_2.1.5.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v2.1.5) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/0c39bbe8e28c5ea3dbbf8449623a2f49b3981ac3f96f76f1b42e2fe8d2c0b5f4/detection) · [Changelog](#changelog)
+[Download v3.0.0](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.0/Rogue_Duelist_All_In_One_3.0.0.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.0) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/d5701b0640761ec2f85e53df1508d5679155c66f0e0c77ebbca40b5429f8a82b/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_2.1.5.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.0.zip</summary>
 
-`0c39bbe8e28c5ea3dbbf8449623a2f49b3981ac3f96f76f1b42e2fe8d2c0b5f4`
+`d5701b0640761ec2f85e53df1508d5679155c66f0e0c77ebbca40b5429f8a82b`
 
 </details>
 
@@ -20,13 +20,13 @@ Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v2.1.5](https://www.virustotal.com/gui/file/0c39bbe8e28c5ea3dbbf8449623a2f49b3981ac3f96f76f1b42e2fe8d2c0b5f4/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.0](https://www.virustotal.com/gui/file/d5701b0640761ec2f85e53df1508d5679155c66f0e0c77ebbca40b5429f8a82b/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.14](https://www.virustotal.com/gui/file/e5d09cc61f18a9ebccb4d2600b59251c349b3889ecf3ba2f062a6fc1e85f5a7f/detection) |
 | [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.3](https://www.virustotal.com/gui/file/6c76fea06863137a05296b82eca435771088e01af2beeb6a8a2c10e7ef55b439/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 8,186 card entries, 929 relics and 507 packs.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 104 modded duelists, 300 playable decks, 8,192 card entries, 934 relics and 617 packs.
 
 | Setting | What changes |
 | --- | --- |
@@ -69,6 +69,46 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.0 · 2026-12-18
+
+**30 new duelists and 80 new playable decks** bring the full collection to 104 modded duelists and 300 deck choices.
+
+##### New duelists
+
+Each era adds five opponents you can defeat to recruit. Each has two decks in their home era and a third crossover deck when its partner era is enabled.
+
+| Era | Duelists |
+| --- | --- |
+| GX | Chumley Huffington, Adrian Gecko, Professor Thelonious Viper, Camula, Titan |
+| 5D’s | Halldor, Greiger, Roman Goodwin, Warden Armstrong, Lazar |
+| ZEXAL | Vetrix, Nistro, Dextra, Nelson Andrews, Number 96 |
+| ARC-V | Julia Krystal, Kit Blade, Dipper O’rion, Chojiro Tokumatsu, Moon Shadow |
+| VRAINS | Roboppi, Blood Shepherd, Earth, Lightning, Bohman |
+
+Enable **all five eras** to meet five more duelists, each with a signature deck and starting relic.
+
+| Duelist | Deck | Relic |
+| --- | --- | --- |
+| Kaia | Amazoness | Jaguar’s Cry |
+| Flora | Aroma | Rosewater Vial |
+| Ren Kazan | Six Samurai | Oath of Six |
+| Cassius | Gladiator Beast | Victory Laurel |
+| Vesper | Koa’ki Meiru | Prism Crucible |
+
+##### Cards, boosters and sleeves
+
+- Added five G Golem cards and Perfectron Hydradrive Dragon.
+- Added 110 packs, adjusted the card pools or rarity weights of 93 existing packs, and revised starting cards for nine returning duelists.
+- Matched starting relics to the new decks. The new duelists have unlockable sleeves, and each crossover and alternate booster features a monster from its deck.
+
+##### Duel prompts
+
+- Adjusted when Chain Sometimes asks about 24 cards, including Honest, Trickstar Corobane and Evenly Matched.
+- Fixed relic menus that could show the same Special Summon text for different actions. Crosslink now distinguishes returning a card to the hand from moving it to another zone.
+- Updated German, Spanish, French, Italian, Japanese and Korean text for new content and corrected translated relic choices.
+
+**Updating from 2.1.5** — Back up your save between runs. After updating, review the mod in Mods and choose **Trust** if you trust the new code. Restart in modded mode. Tag Duel partners should use matching versions, load order and options.
 
 #### 2.1.5 · 2026-12-18
 
