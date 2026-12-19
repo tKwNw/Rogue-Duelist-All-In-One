@@ -5,14 +5,14 @@
 
 A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
-[Download v3.0.2](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.2/Rogue_Duelist_All_In_One_3.0.2.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.2) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/4529ebcfdc169947981c3d2ff53ab465d241d674e48635d78d2050e342dcbd35/detection) · [Changelog](#changelog)
+[Download v3.0.3](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.3/Rogue_Duelist_All_In_One_3.0.3.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.3) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/a9d2ed6f8c3f077c6a3cef6cc78cd75ff6ce1e5c7d1b6b2edffad092db01ece1/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.2.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.3.zip</summary>
 
-`4529ebcfdc169947981c3d2ff53ab465d241d674e48635d78d2050e342dcbd35`
+`a9d2ed6f8c3f077c6a3cef6cc78cd75ff6ce1e5c7d1b6b2edffad092db01ece1`
 
 </details>
 
@@ -20,7 +20,7 @@ Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.2](https://www.virustotal.com/gui/file/4529ebcfdc169947981c3d2ff53ab465d241d674e48635d78d2050e342dcbd35/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.3](https://www.virustotal.com/gui/file/a9d2ed6f8c3f077c6a3cef6cc78cd75ff6ce1e5c7d1b6b2edffad092db01ece1/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.15](https://www.virustotal.com/gui/file/c6ddeca8562c68ed182d99f4c30ee8121bd4ed9d3afd4e57e1ffda774a72e64f/detection) |
 | [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.4](https://www.virustotal.com/gui/file/4fe0bab4538f453748c7d0f4243af97bad9f637ea1c642264bc1a3c79ce7b198/detection) |
 
@@ -34,6 +34,7 @@ Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring
 | Difficulty | Normal uses standard rules. Hard gives opponents extra LP and gives bosses a relic. Expert doubles the LP bonuses, adds a relic to each opponent and uses Expert AI. |
 | Relic Expansion | Adds more run effects, including Shadow Relics that pair a benefit with a penalty. |
 | Extra Monster Zones | Enabled with ZEXAL, ARC-V or VRAINS. You can also enable them separately for other Link mods. |
+| Dual Field Spells | Each side can keep one Field Spell active. The background splits when both are active. Enabled by default. |
 | Total ATK Display | Shows combined attack power during duels. |
 | Universal CPU Overhaul | Improves decisions for vanilla and compatible custom opponents. Use the built-in option and leave the standalone mod off. |
 
@@ -69,6 +70,21 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.3 · 2026-12-19
+
+##### Dual Field Spells
+
+- Each side can keep one Field Spell active. Playing a new Field Spell replaces only your own.
+- When both are active, the opponent’s background appears above yours. When only one remains, its background fills the board again.
+- Dual Field Spells is enabled by default. To restore the original rules, turn it off in the All-in-One options between runs and restart.
+
+##### Starting decks and Xyz display
+
+- Kaia now starts with Polymerization and Flora starts with Aromage Cananga. Both keep their existing starting cards.
+- Fixed a display issue that could make an Xyz Monster such as Gimmick Puppet Gigantes Doll disappear from an Extra Monster Zone after detaching materials.
+
+After updating, renew code trust if prompted. Tag Duel partners should use matching versions, load order and gameplay settings.
 
 #### 3.0.2 · 2026-12-19
 
