@@ -5,14 +5,14 @@
 
 A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
-[Download v3.0.0](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.0/Rogue_Duelist_All_In_One_3.0.0.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.0) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/d5701b0640761ec2f85e53df1508d5679155c66f0e0c77ebbca40b5429f8a82b/detection) · [Changelog](#changelog)
+[Download v3.0.1](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.1/Rogue_Duelist_All_In_One_3.0.1.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.1) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/a302a7405316e6b98da0d3c8b2370c732bfb78fab0a984caf69394f316fc540d/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.0.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.1.zip</summary>
 
-`d5701b0640761ec2f85e53df1508d5679155c66f0e0c77ebbca40b5429f8a82b`
+`a302a7405316e6b98da0d3c8b2370c732bfb78fab0a984caf69394f316fc540d`
 
 </details>
 
@@ -20,7 +20,7 @@ Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.0](https://www.virustotal.com/gui/file/d5701b0640761ec2f85e53df1508d5679155c66f0e0c77ebbca40b5429f8a82b/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.1](https://www.virustotal.com/gui/file/a302a7405316e6b98da0d3c8b2370c732bfb78fab0a984caf69394f316fc540d/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.14](https://www.virustotal.com/gui/file/e5d09cc61f18a9ebccb4d2600b59251c349b3889ecf3ba2f062a6fc1e85f5a7f/detection) |
 | [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.3](https://www.virustotal.com/gui/file/6c76fea06863137a05296b82eca435771088e01af2beeb6a8a2c10e7ef55b439/detection) |
 
@@ -69,6 +69,21 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.1 · 2026-12-18
+
+##### Single-era boosters and decks
+
+- Updated booster pools across 45 deck choices. When you enable one era, these packs now favor cards from that era and Duel Monsters, with exceptions for cards the duelist used in the anime. Mixed-era pack lists are unchanged.
+- Added dedicated support packs for Chojiro Tokumatsu’s Flower Cardians and Blood Shepherd’s Sky Strikers in single-era runs.
+- Rebalanced starting cards and booster odds for Greiger, Number 96, Blood Shepherd, Lightning and Roboppi. Greiger has more support for assembling his Reactors, and Lightning’s Cyberse deck has more ways to defend itself.
+
+##### CPU decisions and token fixes
+
+- Greiger now uses Summon Reactor to bring out Flying Fortress SKY FIRE when the combination is available. Roboppi makes better use of Appliancer Dryer Drake when choosing a Link Summon.
+- Fixed missing Mecha Phantom Beast Token data that could cause a script error when Tetherwolf or another token generator activated in ARC-V or VRAINS.
+
+After updating, renew code trust if prompted. Tag Duel partners should use matching versions, load order and gameplay settings.
 
 #### 3.0.0 · 2026-12-18
 
