@@ -5,14 +5,14 @@
 
 A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
-[Download v3.0.5](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.5/Rogue_Duelist_All_In_One_3.0.5.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.5) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/c91054032acc3076d9e4846aa3c9e064b95083d2cbc87e09a6c42b60dcb92574/detection) · [Changelog](#changelog)
+[Download v3.0.6](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.6/Rogue_Duelist_All_In_One_3.0.6.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.6) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/d9821614345293b47ba3add0a583d639cae6f4e252f3620c2115e4e31ee332c0/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.5.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.6.zip</summary>
 
-`c91054032acc3076d9e4846aa3c9e064b95083d2cbc87e09a6c42b60dcb92574`
+`d9821614345293b47ba3add0a583d639cae6f4e252f3620c2115e4e31ee332c0`
 
 </details>
 
@@ -20,13 +20,13 @@ Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.5](https://www.virustotal.com/gui/file/c91054032acc3076d9e4846aa3c9e064b95083d2cbc87e09a6c42b60dcb92574/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.6](https://www.virustotal.com/gui/file/d9821614345293b47ba3add0a583d639cae6f4e252f3620c2115e4e31ee332c0/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.15](https://www.virustotal.com/gui/file/c6ddeca8562c68ed182d99f4c30ee8121bd4ed9d3afd4e57e1ffda774a72e64f/detection) |
 | [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.4](https://www.virustotal.com/gui/file/4fe0bab4538f453748c7d0f4243af97bad9f637ea1c642264bc1a3c79ce7b198/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 104 modded duelists, 300 playable decks, 8,192 card entries, 933 relics and 617 packs.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 106 modded duelists, 302 playable decks, 8,204 card entries, 933 relics and 619 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
 
 | Setting | What changes |
 | --- | --- |
@@ -70,6 +70,28 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.6 · 2026-12-19
+
+##### Custom Duelists
+
+- Find **Custom Duelists** below VRAINS in Mods. It starts enabled and requires all five eras. Turn it off between runs to hide all seven custom duelists and their personal content while keeping the All Eras cards.
+- Rook Calder leads Fur Hire with Captain’s Roll Call. His personal booster includes Danger! and Sky Striker support.
+- Eveline Voss plays Dragonmaid with Manor Bell. Her booster includes Rokket, Guardragon and Dragunity support.
+- Both duelists have starter decks, personal boosters, sleeves, recruitment achievements and three CPU deck tiers. The CPU has new priorities for their summons, searches and Graveyard effects.
+
+##### Cards and boosters
+
+- All Eras gains eight Fur Hire cards and three Dragonmaid cards, including Keel, Shipwright Fur Hire, Dragonmaid Cehrmba and Lady’s Dragonmaid.
+- Lulu Obsidian’s packs focus more closely on Lyrilusc. Lyrilusc - Bird Strike is available with ARC-V, including when all eras are enabled.
+
+##### Relics
+
+- Gambler’s Wager replaces Bent Fortune Token. Predict a coin toss or die roll to Set a Spell/Trap from your Graveyard. A wrong prediction banishes it face-down. Your opponent doesn’t see the chosen card in either case.
+- Gear Pawl grants each Gadget 200 ATK per differently named Gadget you control, up to 1,000 ATK. Manzoku lets you shuffle a card from your hand into your Deck and rewards an empty hand.
+- Updated artwork helps distinguish similar relics. Removed Black Velour Badge and Darkstage Ticket.
+
+After updating, renew code trust if prompted. Tag Duel partners should use matching versions, load order and gameplay settings.
 
 #### 3.0.5 · 2026-12-19
 
