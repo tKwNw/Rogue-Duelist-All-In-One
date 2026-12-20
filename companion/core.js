@@ -98,7 +98,10 @@ async function zip(files){
  return new Blob([...local,...central,end],{type:'application/zip'})
 }
 const aio='rd-complete-collection'
-const sections=[['cards/cards.json','id','cards'],['packs.json','id','packs'],['relics.json','key','relics']]
+// One neutral, editor-only avatar instead of shipping character portraits.
+const portrait='characters/rd-companion-reference.png'
+const avatar=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAACVBMVEUAAAAWJjOA5MpaZYNrAAAAAXRSTlMAQObYZgAAARBJREFUeJztl0kOAyEMBGH+/+g5ZBaWdneDFSmH+IqrYmUwmFK+F0cTKXhDchH1iTXFAHcSE5/p15HAHYXAL0WKpwaLJwaTDw0u/lEkfj+oId470Yrm2z6QBsHD5SVeGeb1uZuZwCiAl+AUwEqwCmAlZAVqD8i9wPYgFdRfEeA2dPjrT8BtbAkqEeheUALVjVrAzwNHwE4kUyDjL3gE24bjbga4lOlGhCNFJIh4kAiPtJifE9GhyvgxE57KG4LOwPk+E91Miu9S0eXoC/DtrPkmFQ0IvmCaUI41QTAkOfydWAowuAI4aq4JZh4/c6JAfH7Yzo/7+QdH/smTf3TdisSzr7wfdIB33q7Gtzcly7AfJ9gUEItMXEgzAAAAAElFTkSuQmCC'),c=>c.charCodeAt(0))
+const sections=[['cards/cards.json','id','cards'],['packs.json','id','packs'],['relics.json','key','relics'],['characters.json','key','duelists']]
 function indexRows(rows,key,path){
  need(Array.isArray(rows),'Expected an add list in '+path)
  const map=new Map()
@@ -118,30 +121,80 @@ function manifest(m){
 async function catalog(file){
  const z=await archive(file),m=await z.json('mod.json')
  need(m.id===aio,'Select the All-in-One ZIP (rd-complete-collection).')
- const tables=new Map()
+ const tables=new Map(),modules=new WeakMap()
+ const masks=z.entries.has('rd-modules/map.json')?(await z.json('rd-modules/map.json')).masks:{}
  for(const [path,key] of sections){
+  if(path==='characters.json'&&!z.entries.has(path)){tables.set(path,new Map());continue}
   const rows=(await z.json(path)).add
   need(rows?.length,'Empty catalog in '+path)
-  if(key==='key')for(const r of rows){
+  const flags=masks[path.replace(/\.json$/,'.add')]
+  if(flags)rows.forEach((r,i)=>modules.set(r,flags[i]))
+  if(path==='characters.json')for(const r of rows){
+   // Use playable references without the original opponent decks, portraits or unlock rules.
+   for(const field of ['opponent','sprite','unlock','rd_era_order','rd_unlock_order'])delete r[field]
+   r.sprite=portrait
+  }
+  if(path==='relics.json')for(const r of rows){
    const match=/^rd-icon-(\d+)\./.exec(r.art)
    r.art=match?Number(match[1]):46986414
   }
   tables.set(path,indexRows(rows,key,path))
  }
- return {tables,version:m.version,z}
+ return {tables,version:m.version,z,modules}
 }
 const stub='-- All-in-One reference only.'
 const marker='code/lua/rd_companion_catalog.lua'
-function selectTables(base,filter){
+const eras=new Map(Object.entries({gx:1,'5d':2,'5ds':2,zexal:4,arcv:8,vrains:16}))
+const kinds=new Map(Object.entries({monster:1,spell:2,trap:4,normal:16,effect:32,fusion:64,ritual:128,
+ spirit:512,union:1024,gemini:2048,tuner:4096,synchro:8192,token:16384,flip:2097152,
+ toon:4194304,xyz:8388608,pendulum:16777216,link:67108864}))
+function predicate(term,legacy){
+ const literal=term.startsWith('=')&&!legacy
+ const name=literal?term.slice(1).trim():term
+ if(!literal&&!legacy){
+  const t=name.replace(/[\s'’\-]/g,'')
+  if(eras.has(t))return (path,r,mask)=>!(mask&256)&&!!(mask&eras.get(t))
+  const singular=t.replace(/s$/,'')
+  if(singular==='all')return ()=>true
+  if(singular==='character'||singular==='duelist')return path=>path==='characters.json'
+  if(singular==='relic')return path=>path==='relics.json'
+  if(singular==='card')return path=>path==='cards/cards.json'
+  if(singular==='pack'||singular==='booster')return path=>path==='packs.json'
+  const type=singular.replace(/(monster|card)$/,'')||singular
+  if(kinds.has(type))return (path,r)=>path==='cards/cards.json'&&!!(r.data.type&kinds.get(type))
+ }
+ return (path,r)=>r.name.toLowerCase().includes(name)
+}
+function selectTables(base,filter,legacy=false){
  const terms=filter.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean)
- if(!terms.length)return base.tables
+ if(!terms.length&&!legacy)return base.tables
+ const groups=terms.map(t=>(legacy||t.startsWith('=')?[t]:t.split('+')).map(x=>x.trim()).filter(Boolean).map(x=>predicate(x,legacy)))
  const tables=new Map()
  for(const [path,table] of base.tables){
   const selected=new Map()
-  for(const [id,r] of table)if(terms.some(t=>r.name.toLowerCase().includes(t)))selected.set(id,r)
   tables.set(path,selected)
+  if(legacy&&path==='characters.json')continue
+  for(const [id,r] of table){
+   const mask=base.modules.get(r)||0
+   if(!groups.length||groups.some(g=>g.length&&g.every(test=>test(path,r,mask))))selected.set(id,r)
+  }
  }
  const cards=tables.get('cards/cards.json'),all=base.tables.get('cards/cards.json')
+ const include=(path,id)=>{
+  const row=base.tables.get(path).get(id)
+  if(row)tables.get(path).set(id,row)
+ }
+ const names=new Set()
+ for(const d of tables.get('characters.json').values()){
+  include('packs.json',d.pack)
+  for(const loadout of [d,...d.loadouts||[]]){
+   for(const id of loadout.starting_packs||[])include('packs.json',id)
+   include('relics.json',loadout.starting_relic)
+   for(const name of loadout.cards||[])names.add(name)
+   names.add(loadout.background_card)
+  }
+ }
+ if(names.size)for(const [id,c] of all)if(names.has(c.name))cards.set(id,c)
  for(const pack of tables.get('packs.json').values()){
   for(const id of [...pack.common||[],...pack.rare||[],...pack.basic||[]].map(String))if(all.has(id))cards.set(id,all.get(id))
  }
@@ -167,7 +220,11 @@ async function working(base,m,existing,filter='',overrides={}){
   }
  }else files.set('mod.json',manifest(m))
  need(!files.has(marker),'Choose a finished add-on, not a working ZIP.')
- files.set(marker,enc.encode('-- '+JSON.stringify({version:base.version,filter})+'\n'))
+ if(selected.get('characters.json').size){
+  need(!files.has('assets/'+portrait),'Reserved companion picture already exists in the project.')
+  files.set('assets/'+portrait,avatar)
+ }
+ files.set(marker,enc.encode('-- '+JSON.stringify({version:base.version,filter,schema:2})+'\n'))
  for(const [path,table] of selected){
   const patch=files.get(path)||{}
   if(table.size)files.set(path,{...patch,add:[...table.values(),...(patch.add||[])]})
@@ -213,10 +270,12 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
  const z=await archive(file),m=manifest(await z.json('mod.json'))
  const files=new Map([['mod.json',m]]),report=[],edits=[],warnings=[]
  const baseline=clean?await archive(clean):null
+ let legacy=false
  if(z.entries.has(marker)){
   const meta=JSON.parse(dec.decode(await z.read(marker)).trim().replace(/^--\s*/,''))
   need(meta.version===base.version,'Choose All-in-One '+meta.version+' to match this project.')
   filter=meta.filter
+  legacy=!meta.schema
  }else{
   // Standalone Mod Maker exports never borrowed catalog rows. Keep their
   // contents intact. A markerless project with matching IDs still needs
@@ -233,7 +292,7 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
    return {files,report,edits,warnings,m,standalone:true}
   }
  }
- const selected=selectTables(base,filter)
+ const selected=selectTables(base,filter,legacy)
  need([...selected.values()].some(t=>t.size),'No catalog entries match this filter.')
  let art=0,ignored=0
  for(const [path,key,label] of sections){
@@ -248,6 +307,7 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
    const original=table.get(id)
    if(!original){
     need(!base.tables.get(path).has(id),'Unexpected reference '+id+' in '+label+'. Match the original project filter or choose a unique ID.')
+    if(label==='duelists')need(entry.sprite!==portrait,'Choose your own portrait for '+entry.name+' before exporting.')
     out.add.push(entry);continue
    }
    if(label==='relics'&&String(entry.art)===String(original.art))entry.art=original.art
@@ -278,6 +338,11 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
  }
  for(const [path,a] of z.entries){
   if(path==='mod.json'||base.tables.has(path)||path===marker)continue
+  if(path==='assets/'+portrait){
+   const data=await z.read(path)
+   need(data.length===avatar.length&&data.every((v,i)=>v===avatar[i]),'The shared placeholder portrait was changed. Use a different filename for custom art.')
+   continue
+  }
   const picture=/^(?:cards\/art|assets\/cards)\/(\d+)\.[^/]+$/i.exec(path)
   if(picture&&base.tables.get('cards/cards.json').has(picture[1])){art++;continue}
   const script=/^relics\/([^/]+)\.lua$/.exec(path)

@@ -22,6 +22,9 @@ button{margin-top:auto}button:hover,.download:hover{background:#abf4e1}button:di
 small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{cursor:pointer;font-size:15px;font-weight:600}
 .grid details{background:transparent;padding:0;border:0;margin:0 0 16px}details p,details label{margin-top:12px}
 #counts{display:flex;gap:16px;flex-wrap:wrap;color:#84e2cc;font-weight:650}
+#categories{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#categories button{padding:6px 10px;font-size:13px;background:#233746;color:#d9eaf1;border:1px solid #425e71}
+#categories button:hover,#categories button[aria-pressed=true]{background:#80e4ca;color:#10231c}
 #message{white-space:pre-wrap;overflow-wrap:anywhere;color:#f8c283;margin:12px 0;font-size:15px}
 #result{border-color:#5ea99a}pre{font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:245px;overflow:auto}
 [hidden]{display:none!important}strong{color:#fff}footer{font-size:14px;color:#9fb5c5}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f4bd74}
@@ -30,7 +33,7 @@ small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{curso
 <main>
 <header><div class="mark"><svg viewBox="0 0 48 48" fill="none" stroke="#80e4ca" stroke-width="2.5" aria-hidden="true"><rect x="5" y="8" width="24" height="33" rx="3" transform="rotate(-10 17 24)"/><rect x="16" y="6" width="25" height="34" rx="3" transform="rotate(9 29 23)" fill="#10171f"/><path d="m30 14 5 10-8 7-5-10z" fill="#80e4ca"/></svg>Rogue Duelist &nbsp; / &nbsp; All-in-One</div><a href="https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases" target="_blank" rel="noopener">Public releases ↗</a></header>
 <h1>Mod Maker Companion</h1>
-<p>Pick cards, packs and relics by name in Mod Maker. Share just your add-on.</p>
+<p>Pick cards, packs, relics and duelists by name in Mod Maker. Share just your add-on.</p>
 <section>
 <div class="eyebrow">01 &nbsp; Source</div>
 <h2>All-in-One catalog</h2>
@@ -39,8 +42,10 @@ small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{curso
 <p>For an older project, choose the All-in-One ZIP you started with. Your files stay on your device.</p>
 <label>Original mod ZIP<input type="file" id="source" accept=".zip"></label>
 <button id="latest">Load latest public catalog</button></details>
-<label>Optional name filter<input id="filter" placeholder="Superheavy Samurai, Rail Switch, The Duelist Genesis" maxlength="500"></label>
-<small>For faster editing, enter part of a name or separate several searches with commas. Matching packs bring their All-in-One cards. Leave blank for everything. Keep your filter in case the editor drops the project marker.</small>
+<label>Filter by name or category<input id="filter" placeholder="GX, 5D, Synchro, Duelists, Relics" maxlength="500"></label>
+<div id="categories" role="group" aria-label="Quick filters"></div>
+<small>Commas combine results. Use + to narrow them down, like <strong>GX + Relics</strong> or <strong>5D + Synchro</strong>. Use =Fusion for names containing “Fusion”. Leave blank for everything.</small>
+<small>Eras follow All-in-One module availability. Duelists include starting packs, cards and relics. Packs include their cards. For faster editing, try one name like Yusei Fudo instead of all duelists.</small>
 </section>
 <div class="grid">
 <section>
@@ -85,6 +90,7 @@ small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{curso
 <details><summary>What gets included?</summary>
 <p>The final ZIP requires <strong>rd-complete-collection</strong>. New content, project settings, explicit patches, scripts and custom files pass through. Review every file before distribution. Missing references block the build. Deleting a field from a reference does not remove it in the game.</p>
 <p>Existing card pictures are excluded, including replacements. Relics preview card art where available, with a stand-in for custom icons. Preview art does not change in-game art. A custom relic script is included even with entry edits off. Test any effect overrides separately.</p>
+<p>Playable duelist references use a shared placeholder portrait. Their opponent decks and unlock rules stay in All-in-One. If you duplicate a duelist, give the new one a unique ID and their own portrait.</p>
 <p>The full catalog spans all modules. A dependency does not activate every module. Include the required settings and tested All-in-One version in your add-on instructions.</p>
 </details>
 <footer>Files stay in this browser tab. No account or installation needed. Use a current version of Chrome or Edge. This independent companion is separate from the online editor.</footer>
@@ -103,12 +109,28 @@ function controls(){
  for(const input of document.querySelectorAll('input'))input.disabled=busy
  $('clear').disabled=busy
  $('reuse').disabled=busy
+ for(const button of $('categories').children)button.disabled=busy
  $('prepare').disabled=busy||!base
  $('latest').disabled=busy
  $('build').disabled=busy||!base||!file('edited')
 }
+for(const term of ['GX','5D','ZEXAL','ARC-V','VRAINS','Cards','Packs','Duelists','Relics','Fusion','Synchro','Xyz','Pendulum','Link','Ritual','Tuners','Monsters','Spells','Traps','Clear']){
+ const button=document.createElement('button')
+ button.type='button';button.textContent=term
+ button.onclick=()=>{
+  const input=$('filter')
+  const parts=input.value.split(',').map(s=>s.trim()).filter(Boolean)
+  const rest=parts.filter(t=>t.toLowerCase()!==term.toLowerCase())
+  if(rest.length===parts.length)rest.push(term)
+  input.value=term==='Clear'?'':rest.join(', ')
+  input.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ $('categories').append(button)
+}
 function recount(){
  if(!base)return
+ const tokens=$('filter').value.toLowerCase().split(',').map(s=>s.trim())
+ for(const button of $('categories').children)if(button.textContent!=='Clear')button.setAttribute('aria-pressed',tokens.includes(button.textContent.toLowerCase()))
  const tables=selectTables(base,$('filter').value)
  $('counts').textContent=['v'+base.version,...sections.map(([path,key,label])=>{
   const n=tables.get(path).size

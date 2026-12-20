@@ -7,7 +7,7 @@ import sys
 from zipfile import ZIP_DEFLATED, ZipFile
 
 HERE = Path(__file__).resolve().parent
-TABLES = {"cards/cards.json": "id", "packs.json": "id", "relics.json": "key"}
+TABLES = {"cards/cards.json": "id", "packs.json": "id", "relics.json": "key", "characters.json": "key"}
 
 
 def release_info(release):
@@ -34,12 +34,19 @@ def build(release, source, output):
         if manifest["id"] != "rd-complete-collection" or manifest["version"] != version:
             raise ValueError("Unexpected All-in-One manifest")
         small.writestr("mod.json", json.dumps({"id": manifest["id"], "version": version}))
+        masks = json.loads(full.read("rd-modules/map.json"))["masks"]
+        selected = {}
         for path, key in TABLES.items():
             rows = json.loads(full.read(path))["add"]
             if not rows or len({str(row[key]) for row in rows}) != len(rows):
                 raise ValueError(f"Invalid {path}")
             print(path, len(rows))
+            category = path.removesuffix(".json") + ".add"
+            selected[category] = masks[category]
+            if len(selected[category]) != len(rows):
+                raise ValueError(f"Wrong module count for {path}")
             small.writestr(path, json.dumps({"add": rows}, ensure_ascii=False, separators=(",", ":")))
+        small.writestr("rd-modules/map.json", json.dumps({"masks": selected}))
     html = (HERE / "template.html").read_text(encoding="utf-8")
     html = html.replace("/* CORE */", (HERE / "core.js").read_text(encoding="utf-8"))
     (output / "index.html").write_text(html, encoding="utf-8")
