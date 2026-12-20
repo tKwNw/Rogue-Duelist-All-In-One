@@ -5,14 +5,14 @@
 
 A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
-[Download v3.0.6](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.6/Rogue_Duelist_All_In_One_3.0.6.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.6) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/d9821614345293b47ba3add0a583d639cae6f4e252f3620c2115e4e31ee332c0/detection) · [Changelog](#changelog)
+[Download v3.0.7](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.7/Rogue_Duelist_All_In_One_3.0.7.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.7) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/c45fba841b37a3583a75b6cfad1a8280f3c9162278c9fb616f21b940c08565f4/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.6.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.7.zip</summary>
 
-`d9821614345293b47ba3add0a583d639cae6f4e252f3620c2115e4e31ee332c0`
+`c45fba841b37a3583a75b6cfad1a8280f3c9162278c9fb616f21b940c08565f4`
 
 </details>
 
@@ -20,7 +20,7 @@ Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.6](https://www.virustotal.com/gui/file/d9821614345293b47ba3add0a583d639cae6f4e252f3620c2115e4e31ee332c0/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.7](https://www.virustotal.com/gui/file/c45fba841b37a3583a75b6cfad1a8280f3c9162278c9fb616f21b940c08565f4/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.15](https://www.virustotal.com/gui/file/c6ddeca8562c68ed182d99f4c30ee8121bd4ed9d3afd4e57e1ffda774a72e64f/detection) |
 | [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.4](https://www.virustotal.com/gui/file/4fe0bab4538f453748c7d0f4243af97bad9f637ea1c642264bc1a3c79ce7b198/detection) |
 
@@ -70,6 +70,17 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.7 · 2026-12-19
+
+##### Duelist recruitment
+
+- 61 duelists now have individual challenges. You can recruit them without waiting to face them as opponents. Check the locked duelist’s portrait for the exact goal.
+- To recruit Yuri, Fusion Summon a DARK monster using at least two DARK monsters. For Spectre, Special Summon a monster with 0 ATK and use it as Link Material. For Primo, destroy five opposing monsters Special Summoned from the Extra Deck in one run.
+- You keep your existing recruits. The other 35 recruitment requirements are unchanged.
+- You can earn progress for the seven custom duelists in single-era runs. To play them, enable Custom Duelists and all five eras on the same profile.
+
+After updating, renew code trust if prompted. Tag Duel partners should use matching versions, load order and gameplay settings.
 
 #### 3.0.6 · 2026-12-19
 
