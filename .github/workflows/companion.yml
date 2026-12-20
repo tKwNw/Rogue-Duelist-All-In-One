@@ -1,7 +1,8 @@
 name: Mod Maker Companion
 on:
-  release:
-    types: [published, released]
+  workflow_run:
+    workflows: ['Companion release notification']
+    types: [completed]
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,7 +19,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'tKwNw/Rogue-Duelist-All-In-One' && !github.event.release.prerelease
+    if: github.repository == 'tKwNw/Rogue-Duelist-All-In-One' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     outputs:

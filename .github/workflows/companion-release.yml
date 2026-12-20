@@ -1,0 +1,15 @@
+name: Companion release notification
+# Release events use a tag ref. Notify the Pages workflow on main so
+# release tags never need permission to deploy to the Pages environment.
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  notify:
+    if: github.repository == 'tKwNw/Rogue-Duelist-All-In-One' && (github.event_name == 'workflow_dispatch' || (!github.event.release.draft && !github.event.release.prerelease))
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Request a refresh from the latest stable release
+        run: echo "The companion will recheck the public release on main."
