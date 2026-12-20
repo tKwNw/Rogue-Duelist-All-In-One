@@ -5,14 +5,14 @@
 
 A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
-[Download v3.0.7](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.7/Rogue_Duelist_All_In_One_3.0.7.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.7) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/c45fba841b37a3583a75b6cfad1a8280f3c9162278c9fb616f21b940c08565f4/detection) · [Changelog](#changelog)
+[Download v3.0.8](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.8/Rogue_Duelist_All_In_One_3.0.8.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.8) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/160a54c97556fab68b1fa721698128b2bb949f33102a63e1fc6c72b5a1119f27/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.7.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.8.zip</summary>
 
-`c45fba841b37a3583a75b6cfad1a8280f3c9162278c9fb616f21b940c08565f4`
+`160a54c97556fab68b1fa721698128b2bb949f33102a63e1fc6c72b5a1119f27`
 
 </details>
 
@@ -20,9 +20,9 @@ Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.7](https://www.virustotal.com/gui/file/c45fba841b37a3583a75b6cfad1a8280f3c9162278c9fb616f21b940c08565f4/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.8](https://www.virustotal.com/gui/file/160a54c97556fab68b1fa721698128b2bb949f33102a63e1fc6c72b5a1119f27/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.15](https://www.virustotal.com/gui/file/c6ddeca8562c68ed182d99f4c30ee8121bd4ed9d3afd4e57e1ffda774a72e64f/detection) |
-| [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.4](https://www.virustotal.com/gui/file/4fe0bab4538f453748c7d0f4243af97bad9f637ea1c642264bc1a3c79ce7b198/detection) |
+| [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.5](https://www.virustotal.com/gui/file/e4b1672a0e40fdcfb00bbe1f870af3c703d18b4b0194cd36acc4274f55d7c6f1/detection) |
 
 ## How it works
 
@@ -44,7 +44,7 @@ Use **Settings → Display → Language** for English, German, Spanish, French, 
 
 **Universal CPU Overhaul** works with vanilla and compatible custom duelists. It plans summons, keeps materials for follow-up plays and weighs removal, defense and deck-out risk. It leaves deck lists unchanged.
 
-**Automatic Card Compatibility** is only needed when you also use supported card mods that overlap. With version 2.2.4, the game loads the helper after All-in-One automatically, even if the Mods list shows a different order. Restart in modded mode after changing All-in-One modules and let the helper finish setup before playing. It creates managed **[Auto]** copies for overlapping card mods while preserving the originals. Before removing it, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
+**Automatic Card Compatibility** is only needed when you also use supported card mods that overlap. With version 2.2.5, the game loads the helper after All-in-One automatically, even if the Mods list shows a different order. Restart in modded mode after changing All-in-One modules and let the helper finish setup before playing. It creates managed **[Auto]** copies for overlapping card mods while preserving the originals. Before removing it, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
 
 ## Install from GitHub
 
@@ -70,6 +70,27 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.8 · 2026-12-20
+
+##### Duel prompts
+
+- Tap the bell or press Y to mute one optional effect for the turn. Hold to mute all optional effects for the turn. Open **Muted effects** to mute an effect or all optional effects for the rest of the Duel, restore individual prompts, or unmute everything.
+- You can still activate muted effects while their timing window is open. Use **Respond now** to pause an automatic pass. Once the window closes, the opportunity is gone. All mutes reset with the next Duel.
+- Mandatory effects now advance automatically when there’s no decision to make. This includes Aroma Jar’s heal, Cauldron of the Old Man’s Standby Phase counter and mandatory relic confirmations. You still choose targets, optional responses and the order of distinct mandatory effects.
+
+##### Relics and rewards
+
+- Choose **Fuse** or **Not now** when you collect the materials for a relic fusion. You can return to the relic menu outside a Duel and fuse later.
+- Accel Gearbox now uses Redline Governor and Wrong-Way Ramp, letting you keep Relay Baton. It can revive a Tuner and enable a Synchro Summon during your opponent’s Main Phase. Junkyard Tuning Fork can now revive a Level 4 or lower non-Tuner and adjust its Level by 1.
+- Regular and Shadow Relic offers weigh how strongly your deck supports each effect. Shadow Relic offers include an extra reroll and limit each archetype to one pick per offer.
+- Rosewater Vial automatically grants 400 LP once per turn when you control an “Aroma” monster during the Main Phase. This now triggers Aromage effects correctly. Its optional revival is available when your LP are at least 2000 higher than your opponent’s.
+- Revised 923 relic descriptions to clarify timing, costs and choices. Fixed Inkblot Charm’s card ordering, Tripwire Anchor’s Set Trap protection, Nightmare Zero’s original ATK check and Hero’s Transformation’s Elemental HERO trigger. Monster Jammer no longer charges LP for Rainbow Cabinet’s menu action.
+
+##### Opponents and boosters
+
+- Celina now searches for missing combo pieces with Tenki, uses Kaleido Chick to reach stronger Fusion Monsters and avoids returning her own Fusion Monsters with Yellow Marten. The CPU also avoids banishing its own Predaplant Chimerafflesia when using its removal effect.
+- Jaden’s Hero City Rescue adds H - Heated Heart. Chazz’s Armed Dragon Ascension replaces Blue-Eyes White Dragon with Light and Darkness Dragon. Yubel’s Fiend Offering adds Uria, Lord of Searing Flames, Hamon, Lord of Striking Thunder, and Armityle the Chaos Phantasm.
 
 #### 3.0.7 · 2026-12-19
 
