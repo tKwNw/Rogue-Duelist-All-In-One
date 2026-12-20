@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.8](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.8/Rogue_Duelist_All_In_One_3.0.8.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.8) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/160a54c97556fab68b1fa721698128b2bb949f33102a63e1fc6c72b5a1119f27/detection) · [Changelog](#changelog)
+[Download v3.0.9](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.9/Rogue_Duelist_All_In_One_3.0.9.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.9) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/0b3cb7947cbab6480fa16e146bc28bb11e4c8381a32361a1670e5aa81ed6365b/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.8.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.9.zip</summary>
 
-`160a54c97556fab68b1fa721698128b2bb949f33102a63e1fc6c72b5a1119f27`
+`0b3cb7947cbab6480fa16e146bc28bb11e4c8381a32361a1670e5aa81ed6365b`
 
 </details>
 
@@ -22,13 +22,13 @@ Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.8](https://www.virustotal.com/gui/file/160a54c97556fab68b1fa721698128b2bb949f33102a63e1fc6c72b5a1119f27/detection) |
-| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.15](https://www.virustotal.com/gui/file/c6ddeca8562c68ed182d99f4c30ee8121bd4ed9d3afd4e57e1ffda774a72e64f/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.9](https://www.virustotal.com/gui/file/0b3cb7947cbab6480fa16e146bc28bb11e4c8381a32361a1670e5aa81ed6365b/detection) |
+| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.16](https://www.virustotal.com/gui/file/c73496b5a8e4f3dcafcb7e8e0111f834c5099a3c4a455031556bd081684cc127/detection) |
 | [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.5](https://www.virustotal.com/gui/file/e4b1672a0e40fdcfb00bbe1f870af3c703d18b4b0194cd36acc4274f55d7c6f1/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 106 modded duelists, 302 playable decks, 8,204 card entries, 933 relics and 619 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 106 modded duelists, 302 playable decks, 8,204 card entries, 788 relics and 619 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
 
 | Setting | What changes |
 | --- | --- |
@@ -72,6 +72,25 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.9 · 2026-12-20
+
+##### Crossover decks and boosters
+
+- Akira Zaizen’s Subterror Underworld now uses ARC-V and VRAINS. His booster includes all 18 Subterror cards and The Hidden City. His featured cards are Subterror Guru, Subterror Nemesis Warrior and The Hidden City.
+- Greiger’s Gear Gigant X deck now uses 5D’s and ARC-V, starts with Ancient Gear and opens Shining Victories. Its booster includes all 12 Geargia cards.
+- Expanded 14 crossover boosters, including Greiger’s, with 336 additional card slots across the collection. Extra support appears as you enable the required eras. Roboppi now has all 27 Karakuri cards plus Golden Gearbox. Bohman has all 12 Kaiju cards plus Kyoutou Waterfront.
+- Updated signature cards for Antinomy, Zane, Bastion, Playmaker and Ai, Soulburner and Kite. Adjusted Jaden/Yubel’s Chrysalis Nursery booster.
+
+##### Relics and shop
+
+- The full collection now contains 788 relics. When loading an older run, five retired relics have replacements and the other 140 are removed. Finish an existing run before updating if you want to keep its current relics.
+- Reworked ten Shadow Relics, including Closed-Hand Contract and Arena Blood Price. Updated Kiln Gauge, Phantom Rebellion and several relic eligibility checks.
+- Shop recommendations now account for progress toward relic requirements and avoid counting the same card twice through overlapping categories. Crystal Beast decks should see fewer unrelated recommendations.
+
+##### Mod settings
+
+- The options menu shows how each selection affects the available content and summoning methods. It also explains which settings depend on other modules and preserves your preferences.
 
 #### 3.0.8 · 2026-12-20
 
