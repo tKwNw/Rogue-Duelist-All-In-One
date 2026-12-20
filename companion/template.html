@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Mod Maker Companion · Rogue Duelist</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171f;color:#edf2f3;font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;width:min(100% - 36px,970px);padding:46px 0}
+header,.row,.mark{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between;color:#a7becd}header,.eyebrow{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase}
+svg{width:44px;height:44px}h1{font-size:clamp(30px,6vw,54px);letter-spacing:-.045em;line-height:1.1;margin:32px 0 12px}
+h2{font-size:21px;letter-spacing:-.02em;margin:4px 0 10px}p{margin:6px 0 16px;color:#b6c6d2}
+a,.eyebrow,summary{color:#7fe2cb}a{text-underline-offset:4px}section,details{background:#18232e;border:1px solid #304151;border-radius:16px;padding:23px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid section{margin:0;min-width:0;display:flex;flex-direction:column}
+label{font-size:14px;display:block;font-weight:600;margin:0 0 13px}
+input:not([type=checkbox]){display:block;width:100%;margin-top:5px;font:15px system-ui;padding:11px;background:#0f1923;color:#fff;border:1px solid #45576b;border-radius:8px}
+input[type=file]::file-selector-button{background:#273b4c;color:white;border:0;border-radius:5px;padding:8px 12px;cursor:pointer;margin-right:12px}
+input[type=checkbox]{accent-color:#70ddc2;width:17px;height:17px;vertical-align:middle}
+button,.download{display:inline-block;font:700 15px system-ui;text-align:center;border:0;color:#10231c;background:#80e4ca;padding:14px;border-radius:9px;text-decoration:none;cursor:pointer}
+button{margin-top:auto}button:hover,.download:hover{background:#abf4e1}button:disabled{opacity:.42;cursor:default}
+small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{cursor:pointer;font-size:15px;font-weight:600}
+.grid details{background:transparent;padding:0;border:0;margin:0 0 16px}details p,details label{margin-top:12px}
+#counts{display:flex;gap:16px;flex-wrap:wrap;color:#84e2cc;font-weight:650}
+#message{white-space:pre-wrap;overflow-wrap:anywhere;color:#f8c283;margin:12px 0;font-size:15px}
+#result{border-color:#5ea99a}pre{font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:245px;overflow:auto}
+[hidden]{display:none!important}strong{color:#fff}footer{font-size:14px;color:#9fb5c5}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f4bd74}
+@media(max-width:710px){.grid{grid-template-columns:1fr}main{padding:20px 0}section{padding:17px}}
+</style>
+<main>
+<header><div class="mark"><svg viewBox="0 0 48 48" fill="none" stroke="#80e4ca" stroke-width="2.5" aria-hidden="true"><rect x="5" y="8" width="24" height="33" rx="3" transform="rotate(-10 17 24)"/><rect x="16" y="6" width="25" height="34" rx="3" transform="rotate(9 29 23)" fill="#10171f"/><path d="m30 14 5 10-8 7-5-10z" fill="#80e4ca"/></svg>Rogue Duelist &nbsp; / &nbsp; All-in-One</div><a href="https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases" target="_blank" rel="noopener">Public releases ↗</a></header>
+<h1>Mod Maker Companion</h1>
+<p>Pick cards, packs and relics by name in Mod Maker. Share just your add-on.</p>
+<section>
+<div class="eyebrow">01 &nbsp; Source</div>
+<h2>All-in-One catalog</h2>
+<div id="counts" role="status">Loading the public catalog…</div>
+<details><summary>Use another version</summary>
+<p>For an older project, choose the All-in-One ZIP you started with. Your files stay on your device.</p>
+<label>Original mod ZIP<input type="file" id="source" accept=".zip"></label>
+<button id="latest">Load latest public catalog</button></details>
+<label>Optional name filter<input id="filter" placeholder="Superheavy Samurai, Rail Switch, The Duelist Genesis" maxlength="500"></label>
+<small>For faster editing, enter part of a name or separate several searches with commas. Matching packs bring their All-in-One cards. Leave blank for everything. Keep your filter in case the editor drops the project marker.</small>
+</section>
+<div class="grid">
+<section>
+<div class="eyebrow">02 &nbsp; Create</div>
+<h2>Make a working ZIP</h2>
+<p>Start here for a new project. If you already have an editor export, go straight to step 3.</p>
+<label>Project name<input id="title" maxlength="60" placeholder="Midnight Express"></label>
+<label>Unique mod ID<input id="slug" maxlength="40" placeholder="midnight-express" spellcheck="false"></label>
+<details><summary>Continue a finished add-on</summary>
+<label>Optional add-on ZIP<input type="file" id="previous" accept=".zip"></label>
+<small>Uses its existing name and ID. Use a clean add-on without the reference catalog.</small></details>
+<button id="prepare" disabled>Prepare working ZIP</button>
+</section>
+<section>
+<div class="eyebrow">03 &nbsp; Finish</div>
+<h2>Build your add-on</h2>
+<p>After editing, choose the ZIP saved by <strong>Export ZIP</strong> in Mod Maker.</p>
+<label>Mod Maker export<input type="file" id="edited" accept=".zip"></label>
+<label><input type="checkbox" id="include"> Include edits to existing catalog entries</label>
+<small>Leave off for new content and references only. Enable to convert edited fields into patches.</small>
+<details><summary>Editor compatibility</summary>
+<label>Optional untouched editor export<input type="file" id="clean" accept=".zip"></label>
+<small>If Mod Maker rewrites many fields, export a fresh project with no changes and use it here as the comparison copy.</small></details>
+<button id="build" disabled>Review add-on</button>
+</section>
+</div>
+<div id="message" role="status" aria-live="polite"></div>
+<section id="result" hidden>
+<h2 id="heading"></h2><p id="desc"></p><pre id="report"></pre>
+<details id="listing"><summary>Review files and edits</summary><pre id="paths"></pre></details>
+<a class="download" id="save">Save ZIP</a>
+</section>
+<section>
+<h2>Using the working ZIP</h2>
+<p>1. Back up your current editor project. In <a href="https://mod-maker.ygo-rogue.pages.dev/" target="_blank" rel="noopener noreferrer">Mod Maker ↗</a>, select <strong>Open…</strong> and choose the working ZIP. Wait for it to save. If the old project stays visible, refresh once and check the project name.</p>
+<p>2. Use the existing selectors in Packs, Relics, New weights and other pages. Add your own content under new IDs. Keep the reference rows and their IDs intact. Save a copy with <strong>Export ZIP</strong>.</p>
+<p>3. Return here and review the add-on. Install only the finished ZIP alongside All-in-One. Enable the appropriate eras and modules, then test in the game before sharing.</p>
+<small>The working ZIP is for editing only. It has reference entries and comment-only relic scripts. Installing it or using Test in game may duplicate content. The editor can download thousands of pictures, so allow time for it to finish.</small>
+</section>
+<details><summary>What gets included?</summary>
+<p>The final ZIP requires <strong>rd-complete-collection</strong>. New content, project settings, explicit patches, scripts and custom files pass through. Review every file before distribution. Missing references block the build. Deleting a field from a reference does not remove it in the game.</p>
+<p>Existing card pictures are excluded, including replacements. Relics preview card art where available, with a stand-in for custom icons. Preview art does not change in-game art. A custom relic script is included even with entry edits off. Test any effect overrides separately.</p>
+<p>The full catalog spans all modules. A dependency does not activate every module. Include the required settings and tested All-in-One version in your add-on instructions.</p>
+</details>
+<footer>Files stay in this browser tab. No account or installation needed. Use a current version of Chrome or Edge. This independent companion is separate from the online editor.</footer>
+</main>
+<script>
+/* CORE */
+const $=id=>document.getElementById(id)
+let base,link,busy=false,custom=false
+const file=id=>$(id).files[0]
+function reset(){
+ if(link)URL.revokeObjectURL(link)
+ link=null;$('result').hidden=true;$('message').textContent=''
+}
+function controls(){
+ for(const input of document.querySelectorAll('input'))input.disabled=busy
+ for(const id of ['title','slug'])$(id).disabled=busy||!!file('previous')
+ $('prepare').disabled=busy||!base
+ $('latest').disabled=busy
+ $('build').disabled=busy||!base||!file('edited')
+}
+function recount(){
+ if(!base)return
+ const tables=selectTables(base,$('filter').value)
+ $('counts').textContent=['v'+base.version,...sections.map(([path,key,label])=>{
+  const n=tables.get(path).size
+  return n.toLocaleString('en-US')+' '+(n===1?label.slice(0,-1):label)
+ })].join('   ·   ')
+}
+async function run(note,fn){
+ reset();busy=true;controls();$('message').textContent=note
+ try{await fn();$('message').textContent=''}
+ catch(e){$('message').textContent=e.message||String(e)}
+ finally{busy=false;controls()}
+}
+function show(blob,name,title,desc,report,list=[]){
+ $('heading').textContent=title;$('desc').textContent=desc
+ $('report').textContent=report.join('\n');$('paths').textContent=list.join('\n')
+ $('listing').hidden=!list.length;$('save').hidden=!blob
+ if(blob){
+  link=URL.createObjectURL(blob);$('save').href=link;$('save').download=name
+  $('save').textContent='Save '+name+' · '+(blob.size>=1048576?(blob.size/1048576).toFixed(1)+' MB':Math.ceil(blob.size/1024)+' KB')
+ }
+ $('result').hidden=false;$('result').scrollIntoView({block:'nearest'})
+}
+document.addEventListener('input',e=>{
+ if(e.target.id==='source')return
+ if(e.target.id==='filter')recount()
+ if(e.target.id==='slug')custom=!!$('slug').value
+ if(e.target.id==='title'&&!custom)$('slug').value=$('title').value.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40).replace(/^-|-$/g,'')
+ reset();controls()
+})
+$('source').onchange=()=>run('Reading catalog…',async()=>{
+ base=null;$('counts').textContent='Choose an All-in-One ZIP.'
+ if(!file('source'))return
+ base=await catalog(file('source'))
+ recount()
+})
+$('prepare').onclick=()=>run('Preparing catalog and reference files…',async()=>{
+ const files=await working(base,{format:1,name:$('title').value.trim(),id:$('slug').value.trim(),version:'1.0.0'},file('previous'),$('filter').value)
+ const id=files.get('mod.json').id
+ show(await zip(files),id+'-WORKING-'+base.version+'.zip','Working ZIP ready','Save this file and open it in Mod Maker. Do not install or share the working copy.',[$('counts').textContent])
+})
+$('build').onclick=()=>run('Checking references and comparing project files…',async()=>{
+ const {files,report,edits,warnings,m}=await finish(base,file('edited'),{include:$('include').checked,clean:file('clean'),filter:$('filter').value})
+ const empty=files.size===1&&Object.keys(m).every(k=>['id','name','description','format','version','author','game','requires','loadAfter','separateSave'].includes(k))
+ show(empty?null:await zip(files),m.id+'-addon.zip',empty?'No content changes found':'Review your add-on',empty?'Choose the edited ZIP, or enable existing entry edits if needed.':m.name+' · Requires All-in-One · Compared with v'+base.version,[...report,...warnings], [...edits,...files.keys()])
+})
+function latest(){
+ return run('Loading the public catalog…',async()=>{
+  base=null;$('source').value='';$('counts').textContent='Loading…'
+  try{
+   const r=await fetch('./catalog.zip',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(45000)})
+   need(r.ok,'Catalog unavailable')
+   base=await catalog(await r.blob())
+   recount()
+  }catch{
+   $('counts').textContent='Public catalog unavailable'
+   $('source').closest('details').open=true
+   throw Error('Retry the public catalog or select an All-in-One ZIP from your device.')
+  }
+ })
+}
+$('latest').onclick=latest
+if(!window.CompressionStream||!window.DecompressionStream)$('message').textContent='Please open in a current version of Chrome or Edge.'
+else latest()
+</script>
+</html>

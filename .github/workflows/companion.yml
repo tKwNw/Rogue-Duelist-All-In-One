@@ -1,0 +1,68 @@
+name: Mod Maker Companion
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['companion/**', '.github/workflows/companion.yml']
+  schedule:
+    - cron: '27 6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: companion-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'tKwNw/Rogue-Duelist-All-In-One' && !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      publish: ${{ steps.source.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Select latest stable All-in-One
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > release.json
+          name=$(python3 companion/build.py release.json)
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            digest=$(jq -r --arg name "$name" '.assets[] | select(.name == $name) | .digest' release.json)
+            live=$(curl -fsSL --max-time 20 'https://tkwnw.github.io/Rogue-Duelist-All-In-One/version.json' | jq -r .digest || true)
+            if [[ "$digest" == "$live" ]]; then
+              echo "Already current"
+              exit 0
+            fi
+          fi
+          gh release download "$(jq -r .tag_name release.json)" --repo "$GITHUB_REPOSITORY" --pattern "$name" --output release.zip
+          python3 companion/build.py release.json release.zip site
+          node companion/check.cjs site
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.source.outputs.publish == 'true'
+        with:
+          path: site
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

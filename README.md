@@ -5,6 +5,8 @@
 
 A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
+[Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
+
 [Download v3.0.8](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.8/Rogue_Duelist_All_In_One_3.0.8.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.8) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/160a54c97556fab68b1fa721698128b2bb949f33102a63e1fc6c72b5a1119f27/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.

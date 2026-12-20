@@ -1,0 +1,287 @@
+'use strict';
+// ZIP32, UTF-8, store/deflate. Read just the requested entries from the source.
+const enc=new TextEncoder(), dec=new TextDecoder('utf-8',{fatal:true})
+const need=(ok,msg)=>{if(!ok)throw Error(msg)}
+const crcTable=Uint32Array.from({length:256},(_,v)=>{
+ for(let i=0;i<8;i++)v=(v>>>1)^((v&1)?0xedb88320:0)
+ return v
+})
+function crc(bytes){
+ let n=-1
+ for(const b of bytes)n=(n>>>8)^crcTable[(n^b)&255]
+ return (~n)>>>0
+}
+const view=b=>new DataView(b.buffer,b.byteOffset,b.byteLength)
+async function bytes(blob){return new Uint8Array(await blob.arrayBuffer())}
+function safe(path){
+ need(!/[\\:\x00-\x1f]/.test(path)&&!path.split('/').some(p=>!p||p==='.'||p==='..'),'Invalid ZIP path: '+path)
+}
+async function archive(file){
+ need(file&&file.size>=22&&file.size<2147483648,'Choose a standard mod ZIP under 2 GB.')
+ const tail=view(await bytes(file.slice(-65557)))
+ let i=tail.byteLength-22
+ while(i>=0&&(tail.getUint32(i,true)!==0x06054b50||i+22+tail.getUint16(i+20,true)!==tail.byteLength))i--
+ need(i>=0,'Unable to read ZIP directory. Select the original .zip file.')
+ const count=tail.getUint16(i+10,true),start=tail.getUint32(i+16,true),size=tail.getUint32(i+12,true)
+ need(count<=60000&&size<16000000&&start+size<=file.size,'Unsupported ZIP directory or ZIP64.')
+ const buf=await bytes(file.slice(start,start+size)),v=view(buf),entries=new Map()
+ let total=0
+ for(let j=0,p=0;j<count;j++){
+  need(v.getUint32(p,true)===0x02014b50,'Invalid directory entry.')
+  const u=k=>v.getUint16(p+k,true),w=k=>v.getUint32(p+k,true)
+  const path=dec.decode(buf.subarray(p+46,p+46+u(28)))
+  const item={offset:w(42),size:w(24),len:w(20),method:u(10),sum:w(16)}
+  need(!(u(8)&1)&&[0,8].includes(item.method),'Encrypted or unsupported ZIP entry: '+path)
+  p+=46+u(28)+u(30)+u(32)
+  if(path.endsWith('/'))continue
+  safe(path)
+  need(!entries.has(path),'Repeated ZIP entry: '+path)
+  total+=item.size
+  need(item.size<=268435456&&total<2147483648,'ZIP exceeds unpacking limits.')
+  entries.set(path,item)
+ }
+ async function read(path){
+  const a=entries.get(path)
+  need(a,'Missing '+path+' at the ZIP root. Choose the mod itself.')
+  const h=view(await bytes(file.slice(a.offset,a.offset+30)))
+  need(h.getUint32(0,true)===0x04034b50,'Bad ZIP header for '+path)
+  const at=a.offset+30+h.getUint16(26,true)+h.getUint16(28,true)
+  need(at+a.len<=start,'Invalid ZIP length.')
+  let part=file.slice(at,at+a.len)
+  if(a.method===8){
+   const reader=part.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader()
+   const out=new Uint8Array(a.size)
+   let n=0
+   try{
+    for(;;){
+     const {value,done}=await reader.read()
+     if(done)break
+     out.set(value,n);n+=value.length
+    }
+   }finally{await reader.cancel()}
+   need(n===a.size&&crc(out)===a.sum,'Damaged ZIP entry: '+path)
+   return out
+  }
+  const out=await bytes(part)
+  need(out.length===a.size&&crc(out)===a.sum,'Damaged ZIP entry: '+path)
+  return out
+ }
+ async function json(path){
+  const raw=await read(path)
+  try{return JSON.parse(dec.decode(raw))}catch{throw Error('Invalid JSON in '+path)}
+ }
+ return {entries,read,json}
+}
+async function zip(files){
+ const local=[],central=[]
+ let offset=0,dirSize=0
+ need(files.size<=60000,'Too many output files.')
+ for(const [path,raw] of files){
+  safe(path)
+  const name=enc.encode(path),b=raw instanceof Uint8Array?raw:enc.encode(JSON.stringify(raw))
+  need(name.length<65536,'File name too long.')
+  const data=b.length<256?b:new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())
+  const h=new Uint8Array(30),v=view(h)
+  v.setUint32(0,0x04034b50,true)
+  for(const [k,x] of [[4,20],[6,2048],[8,data===b?0:8],[12,33],[26,name.length]])v.setUint16(k,x,true)
+  v.setUint32(14,crc(b),true);v.setUint32(18,data.length,true);v.setUint32(22,b.length,true)
+  const dir=new Uint8Array(46),d=view(dir)
+  d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true)
+  dir.set(h.subarray(4),6);d.setUint32(42,offset,true)
+  central.push(dir,name);local.push(h,name,data)
+  offset+=30+name.length+data.length;dirSize+=46+name.length
+  need(offset+dirSize<2147483600,'Output is too large.')
+ }
+ const end=new Uint8Array(22),e=view(end)
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.size,true);e.setUint16(10,files.size,true)
+ e.setUint32(12,dirSize,true);e.setUint32(16,offset,true)
+ return new Blob([...local,...central,end],{type:'application/zip'})
+}
+const aio='rd-complete-collection'
+const sections=[['cards/cards.json','id','cards'],['packs.json','id','packs'],['relics.json','key','relics']]
+function indexRows(rows,key,path){
+ need(Array.isArray(rows),'Expected an add list in '+path)
+ const map=new Map()
+ for(const row of rows){
+  const id=String(row[key])
+  need(row[key]!=null&&id&&!map.has(id),'Missing or duplicate '+key+' in '+path+': '+id)
+  map.set(id,row)
+ }
+ return map
+}
+function manifest(m){
+ need(m.id!==aio&&/^[a-z0-9][a-z0-9_-]{1,39}$/.test(m.id||''),'Choose a unique add-on ID, 2–40 lowercase letters, numbers, - or _.')
+ need(m.name?.trim(),'Enter a project name.')
+ need(!m.requires||Array.isArray(m.requires),'Invalid required mods list.')
+ return {...m,requires:[...new Set([...(m.requires||[]),aio])]}
+}
+async function catalog(file){
+ const z=await archive(file),m=await z.json('mod.json')
+ need(m.id===aio,'Select the All-in-One ZIP (rd-complete-collection).')
+ const tables=new Map()
+ for(const [path,key] of sections){
+  const rows=(await z.json(path)).add
+  need(rows?.length,'Empty catalog in '+path)
+  if(key==='key')for(const r of rows){
+   const match=/^rd-icon-(\d+)\./.exec(r.art)
+   r.art=match?Number(match[1]):46986414
+  }
+  tables.set(path,indexRows(rows,key,path))
+ }
+ return {tables,version:m.version,z}
+}
+const stub='-- All-in-One reference only.'
+const marker='code/lua/rd_companion_catalog.lua'
+function selectTables(base,filter){
+ const terms=filter.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean)
+ if(!terms.length)return base.tables
+ const tables=new Map()
+ for(const [path,table] of base.tables){
+  const selected=new Map()
+  for(const [id,r] of table)if(terms.some(t=>r.name.toLowerCase().includes(t)))selected.set(id,r)
+  tables.set(path,selected)
+ }
+ const cards=tables.get('cards/cards.json'),all=base.tables.get('cards/cards.json')
+ for(const pack of tables.get('packs.json').values()){
+  for(const id of [...pack.common||[],...pack.rare||[],...pack.basic||[]].map(String))if(all.has(id))cards.set(id,all.get(id))
+ }
+ const relics=tables.get('relics.json'),allRelics=base.tables.get('relics.json')
+ for(const r of relics.values())for(const id of r.fused_from||[])if(allRelics.has(id))relics.set(id,allRelics.get(id))
+ return tables
+}
+async function working(base,m,existing,filter=''){
+ const selected=selectTables(base,filter)
+ need([...selected.values()].some(x=>x.size),'No names matched. Try fewer words or clear the filter.')
+ const files=new Map([['mod.json',manifest(m)]])
+ if(existing){
+  const z=await archive(existing)
+  files.set('mod.json',manifest(await z.json('mod.json')))
+  for(const path of z.entries.keys())if(path!=='mod.json'&&!base.tables.has(path))files.set(path,await z.read(path))
+  for(const [path,key] of sections)if(z.entries.has(path)){
+   const patch=await z.json(path)
+   need(!('replace' in patch),'Cannot extend a whole-table replacement.')
+   for(const id of indexRows(patch.add||[],key,path).keys())need(!base.tables.get(path).has(id),'Project already contains '+id+'. Choose a finished add-on or leave the optional ZIP empty.')
+   files.set(path,patch)
+  }
+ }
+ need(!files.has(marker),'Choose a finished add-on, not a working ZIP.')
+ files.set(marker,enc.encode('-- '+JSON.stringify({version:base.version,filter})+'\n'))
+ for(const [path,table] of selected){
+  const patch=files.get(path)||{}
+  if(table.size)files.set(path,{...patch,add:[...table.values(),...(patch.add||[])]})
+ }
+ for(const r of selected.get('relics.json').values()){
+  const path='relics/'+r.key+'.lua'
+  if(!r.blocks?.length&&!files.has(path))files.set(path,enc.encode(stub+'\n'))
+ }
+ return files
+}
+function same(a,b){
+ if(a===b)return true
+ if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false
+ return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&same(a[k],b[k]))
+}
+function delta(a,b){
+ const out=Object.create(null)
+ for(const [k,v] of Object.entries(b)){
+  if(same(a[k],v))continue
+  if(v&&a[k]&&typeof v==='object'&&typeof a[k]==='object'&&!Array.isArray(v)&&!Array.isArray(a[k])){
+   const nested=delta(a[k],v)
+   if(Object.keys(nested).length)out[k]=nested
+  }else out[k]=v
+ }
+ return out
+}
+// The game applies "-" before "+". Preserve explicit reordering when a
+// minimal list patch cannot produce the editor's exact order.
+function packPatch(before,after){
+ if(!Array.isArray(before)||!Array.isArray(after))return after
+ const remove=before.slice(),add=[]
+ for(const id of after){
+  const i=remove.indexOf(id)
+  if(i===-1)add.push(id)
+  else remove.splice(i,1)
+ }
+ const result=before.slice()
+ for(const id of remove)result.splice(result.indexOf(id),1)
+ if(!same([...result,...add],after))return after
+ return {...(remove.length?{'-':remove}:{}),...(add.length?{'+':add}:{})}
+}
+async function finish(base,file,{include=true,clean,filter=''}={}){
+ const z=await archive(file),m=manifest(await z.json('mod.json'))
+ const files=new Map([['mod.json',m]]),report=[],edits=[],warnings=[]
+ const baseline=clean?await archive(clean):null
+ if(z.entries.has(marker)){
+  const meta=JSON.parse(dec.decode(await z.read(marker)).trim().replace(/^--\s*/,''))
+  need(meta.version===base.version,'Choose All-in-One '+meta.version+' to match this project.')
+  filter=meta.filter
+ }
+ const selected=selectTables(base,filter)
+ need([...selected.values()].some(t=>t.size),'No catalog entries match this filter.')
+ let art=0,ignored=0
+ for(const [path,key,label] of sections){
+  const source=selected.get(path),data=z.entries.has(path)?await z.json(path):{}
+  const table=baseline&&source.size?indexRows((await baseline.json(path)).add,key,path):source
+  need(table.size===source.size&&[...source.keys()].every(k=>table.has(k)),'The clean export must contain only this version’s original '+label+'.')
+  need(!('replace' in data),'Whole-table replacement is unsupported: '+path)
+  const rows=indexRows(data.add||[],key,path)
+  const out={...data,add:[],change:Object.assign(Object.create(null),data.change||{})}
+  let skipped=0,modified=0
+  for(const [id,entry] of rows){
+   const original=table.get(id)
+   if(!original){
+    need(!base.tables.get(path).has(id),'Unexpected reference '+id+' in '+label+'. Match the original project filter or choose a unique ID.')
+    out.add.push(entry);continue
+   }
+   if(label==='relics'&&String(entry.art)===String(original.art))entry.art=original.art
+   // Mod Maker drops empty effect prompts, including indexed leading blanks.
+   if(label==='cards'&&Array.isArray(original.strings)&&Array.isArray(entry.strings)){
+    const trimmed=original.strings.slice()
+    while(trimmed.at(-1)==='')trimmed.pop()
+    if(same(trimmed,entry.strings)||same(trimmed.filter(Boolean),entry.strings))entry.strings=original.strings
+   }
+   const diff=delta(original,entry)
+   if(!Object.keys(diff).length){skipped++;continue}
+   if(!include){skipped++;ignored++;continue}
+   need(!out.change[id],'Conflicting edits to '+id+' in '+path)
+   if(label==='relics')for(const field of Object.keys(diff))need(['name','description','price','art','amount','tag','filter','parameters','effect','blocks'].includes(field),'Unsupported relic change: '+id+' / '+field)
+   if(label==='cards')need(!diff.packs&&!diff.decks,'For existing cards, edit the pack or deck directly.')
+   if(label==='packs')for(const field of ['common','rare','basic'])if(field in diff)diff[field]=packPatch(original[field],entry[field])
+   out.change[id]=diff;modified++
+   edits.push(label+' · '+entry.name+' ('+id+') · '+Object.keys(diff).join(', '))
+  }
+  const missing=table.size-skipped-modified
+  need(!missing,'Missing '+missing+' reference '+label+'. Restore the original rows and IDs, and check the All-in-One version.')
+  need(modified<=Math.max(50,table.size*.1),'Many changes to '+label+'. Try references only, or supply an untouched editor export for comparison.')
+  if(!out.add.length)delete out.add
+  if(!Object.keys(out.change).length)delete out.change
+  if(!out.remove?.length)delete out.remove
+  if(Object.keys(out).length)files.set(path,out)
+  report.push(label+' · '+skipped.toLocaleString('en-US')+' unchanged, '+(out.add?.length||0)+' new, '+Object.keys(out.change||{}).length+' edited, '+(out.remove?.length||0)+' removals')
+ }
+ for(const [path,a] of z.entries){
+  if(path==='mod.json'||base.tables.has(path)||path===marker)continue
+  const picture=/^(?:cards\/art|assets\/cards)\/(\d+)\.[^/]+$/i.exec(path)
+  if(picture&&base.tables.get('cards/cards.json').has(picture[1])){art++;continue}
+  const script=/^relics\/([^/]+)\.lua$/.exec(path)
+  if(script&&base.tables.get('relics.json').has(script[1])){
+   const code=dec.decode(await z.read(path)).trim()
+   if(!code||code===stub)continue
+   const rel=files.get('relics.json')||{}
+   rel.change??=Object.create(null)
+   rel.change[script[1]]??={}
+   files.set('relics.json',rel)
+   warnings.push('Includes custom relic code: '+path)
+  }
+  const src=base.z.entries.get(path)
+  if(src&&src.size===a.size&&src.sum===a.sum){
+   const b=await z.read(path),orig=await base.z.read(path)
+   if(b.every((v,i)=>v===orig[i]))continue
+  }
+  if(src)warnings.push('Overrides an existing file: '+path)
+  files.set(path,await z.read(path))
+ }
+ if(art)report.push('Skipped '+art+' reference card pictures.')
+ if(ignored)warnings.push('Skipped differences in '+ignored+' reference rows. Enable edits to inspect them.')
+ return {files,report,edits,warnings,m}
+}
