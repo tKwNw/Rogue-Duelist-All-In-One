@@ -149,13 +149,15 @@ function selectTables(base,filter){
  for(const r of relics.values())for(const id of r.fused_from||[])if(allRelics.has(id))relics.set(id,allRelics.get(id))
  return tables
 }
-async function working(base,m,existing,filter=''){
+async function working(base,m,existing,filter='',overrides={}){
  const selected=selectTables(base,filter)
  need([...selected.values()].some(x=>x.size),'No names matched. Try fewer words or clear the filter.')
- const files=new Map([['mod.json',manifest(m)]])
+ const files=new Map()
  if(existing){
   const z=await archive(existing)
-  files.set('mod.json',manifest(await z.json('mod.json')))
+  const original=await z.json('mod.json')
+  need(original.id!==aio,'Select your own add-on here. All-in-One goes in step 1.')
+  files.set('mod.json',manifest({...original,...overrides}))
   for(const path of z.entries.keys())if(path!=='mod.json'&&!base.tables.has(path))files.set(path,await z.read(path))
   for(const [path,key] of sections)if(z.entries.has(path)){
    const patch=await z.json(path)
@@ -163,7 +165,7 @@ async function working(base,m,existing,filter=''){
    for(const id of indexRows(patch.add||[],key,path).keys())need(!base.tables.get(path).has(id),'Project already contains '+id+'. Choose a finished add-on or leave the optional ZIP empty.')
    files.set(path,patch)
   }
- }
+ }else files.set('mod.json',manifest(m))
  need(!files.has(marker),'Choose a finished add-on, not a working ZIP.')
  files.set(marker,enc.encode('-- '+JSON.stringify({version:base.version,filter})+'\n'))
  for(const [path,table] of selected){
@@ -215,6 +217,21 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
   const meta=JSON.parse(dec.decode(await z.read(marker)).trim().replace(/^--\s*/,''))
   need(meta.version===base.version,'Choose All-in-One '+meta.version+' to match this project.')
   filter=meta.filter
+ }else{
+  // Standalone Mod Maker exports never borrowed catalog rows. Keep their
+  // contents intact. A markerless project with matching IDs still needs
+  // the full reference checks below.
+  let matched=false
+  for(const [path,key] of sections)if(z.entries.has(path)){
+   const patch=await z.json(path)
+   if((patch.add||[]).some(row=>base.tables.get(path).has(String(row[key]))))matched=true
+  }
+  if(!matched){
+   for(const path of z.entries.keys())if(path!=='mod.json')files.set(path,await z.read(path))
+   report.push('Standalone mod detected. All original content files are preserved.')
+   report.push('Saving this add-on makes All-in-One a required mod.')
+   return {files,report,edits,warnings,m,standalone:true}
+  }
  }
  const selected=selectTables(base,filter)
  need([...selected.values()].some(t=>t.size),'No catalog entries match this filter.')

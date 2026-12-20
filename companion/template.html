@@ -46,18 +46,19 @@ small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{curso
 <section>
 <div class="eyebrow">02 &nbsp; Create</div>
 <h2>Make a working ZIP</h2>
-<p>Start here for a new project. If you already have an editor export, go straight to step 3.</p>
-<label>Project name<input id="title" maxlength="60" placeholder="Midnight Express"></label>
-<label>Unique mod ID<input id="slug" maxlength="40" placeholder="midnight-express" spellcheck="false"></label>
-<details><summary>Continue a finished add-on</summary>
-<label>Optional add-on ZIP<input type="file" id="previous" accept=".zip"></label>
-<small>Uses its existing name and ID. Use a clean add-on without the reference catalog.</small></details>
+<p>Start a new project or open an existing mod to add the selected catalog to it.</p>
+<label>Existing mod ZIP (optional)<input type="file" id="previous" accept=".zip"></label>
+<small id="loaded" hidden></small>
+<button type="button" id="clear" hidden>Remove ZIP and start fresh</button>
+<label>Project name<input type="text" id="title" maxlength="60" placeholder="Enter a project name"></label>
+<label>Unique mod ID<input type="text" id="slug" maxlength="40" placeholder="Generated from the name" spellcheck="false"></label>
+<small>Keep the ID when updating a mod. Changing it creates a separate mod.</small>
 <button id="prepare" disabled>Prepare working ZIP</button>
 </section>
 <section>
 <div class="eyebrow">03 &nbsp; Finish</div>
 <h2>Build your add-on</h2>
-<p>After editing, choose the ZIP saved by <strong>Export ZIP</strong> in Mod Maker.</p>
+<p>After editing your working ZIP in Mod Maker, choose its <strong>Export ZIP</strong> file here. To add the catalog to an existing mod, use step 2 first.</p>
 <label>Mod Maker export<input type="file" id="edited" accept=".zip"></label>
 <label><input type="checkbox" id="include"> Include edits to existing catalog entries</label>
 <small>Leave off for new content and references only. Enable to convert edited fields into patches.</small>
@@ -72,6 +73,7 @@ small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{curso
 <h2 id="heading"></h2><p id="desc"></p><pre id="report"></pre>
 <details id="listing"><summary>Review files and edits</summary><pre id="paths"></pre></details>
 <a class="download" id="save">Save ZIP</a>
+<button type="button" id="reuse" hidden>Use this ZIP in step 2</button>
 </section>
 <section>
 <h2>Using the working ZIP</h2>
@@ -90,15 +92,17 @@ small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{curso
 <script>
 /* CORE */
 const $=id=>document.getElementById(id)
-let base,link,busy=false,custom=false
+let base,link,busy=false,custom=false,existing
 const file=id=>$(id).files[0]
 function reset(){
+ $('reuse').hidden=true
  if(link)URL.revokeObjectURL(link)
  link=null;$('result').hidden=true;$('message').textContent=''
 }
 function controls(){
  for(const input of document.querySelectorAll('input'))input.disabled=busy
- for(const id of ['title','slug'])$(id).disabled=busy||!!file('previous')
+ $('clear').disabled=busy
+ $('reuse').disabled=busy
  $('prepare').disabled=busy||!base
  $('latest').disabled=busy
  $('build').disabled=busy||!base||!file('edited')
@@ -128,12 +132,39 @@ function show(blob,name,title,desc,report,list=[]){
  $('result').hidden=false;$('result').scrollIntoView({block:'nearest'})
 }
 document.addEventListener('input',e=>{
- if(e.target.id==='source')return
+ if(['source','previous'].includes(e.target.id))return
  if(e.target.id==='filter')recount()
  if(e.target.id==='slug')custom=!!$('slug').value
  if(e.target.id==='title'&&!custom)$('slug').value=$('title').value.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40).replace(/^-|-$/g,'')
  reset();controls()
 })
+function clearExisting(){
+ existing=null;custom=false
+ $('previous').value='';$('title').value='';$('slug').value=''
+ $('loaded').hidden=$('clear').hidden=true
+ reset();controls()
+}
+function useExisting(input){
+ if(!input)return clearExisting()
+ return run('Reading project details…',async()=>{
+  try{
+   const z=await archive(input)
+   need(!z.entries.has(marker),'This ZIP already has a catalog. Open it in Mod Maker or review it in step 3.')
+   const m=manifest(await z.json('mod.json'))
+   existing=input;custom=true
+   $('title').value=m.name;$('slug').value=m.id
+   $('loaded').textContent='Using '+input.name+' · You can edit both fields below.'
+   $('loaded').hidden=$('clear').hidden=false
+  }catch(err){clearExisting();throw err}
+ })
+}
+$('clear').onclick=clearExisting
+$('previous').onchange=()=>useExisting(file('previous'))
+$('reuse').onclick=async()=>{
+ $('previous').value=''
+ await useExisting(file('edited'))
+ if(existing)$('title').focus()
+}
 $('source').onchange=()=>run('Reading catalog…',async()=>{
  base=null;$('counts').textContent='Choose an All-in-One ZIP.'
  if(!file('source'))return
@@ -141,14 +172,16 @@ $('source').onchange=()=>run('Reading catalog…',async()=>{
  recount()
 })
 $('prepare').onclick=()=>run('Preparing catalog and reference files…',async()=>{
- const files=await working(base,{format:1,name:$('title').value.trim(),id:$('slug').value.trim(),version:'1.0.0'},file('previous'),$('filter').value)
+ const fields={name:$('title').value.trim(),id:$('slug').value.trim()}
+ const files=await working(base,{format:1,...fields,version:'1.0.0'},existing,$('filter').value,fields)
  const id=files.get('mod.json').id
  show(await zip(files),id+'-WORKING-'+base.version+'.zip','Working ZIP ready','Save this file and open it in Mod Maker. Do not install or share the working copy.',[$('counts').textContent])
 })
 $('build').onclick=()=>run('Checking references and comparing project files…',async()=>{
- const {files,report,edits,warnings,m}=await finish(base,file('edited'),{include:$('include').checked,clean:file('clean'),filter:$('filter').value})
+ const {files,report,edits,warnings,m,standalone}=await finish(base,file('edited'),{include:$('include').checked,clean:file('clean'),filter:$('filter').value})
  const empty=files.size===1&&Object.keys(m).every(k=>['id','name','description','format','version','author','game','requires','loadAfter','separateSave'].includes(k))
  show(empty?null:await zip(files),m.id+'-addon.zip',empty?'No content changes found':'Review your add-on',empty?'Choose the edited ZIP, or enable existing entry edits if needed.':m.name+' · Requires All-in-One · Compared with v'+base.version,[...report,...warnings], [...edits,...files.keys()])
+ $('reuse').hidden=!standalone
 })
 function latest(){
  return run('Loading the public catalog…',async()=>{
