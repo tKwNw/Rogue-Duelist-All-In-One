@@ -24,7 +24,7 @@ Tested with Rogue Duelist 0.2.65. The VirusTotal link looks up the ZIP by hash. 
 | --- | --- | --- |
 | [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.10](https://www.virustotal.com/gui/file/2632a8b22f6d6587a1d1cf198f1bfb1f3f993c8e565fcca806df4df83661407b/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.17](https://www.virustotal.com/gui/file/9f8bd260d311b46188233d0f4a6fb17cda722233455614abd29a3d68d94f6132/detection) |
-| [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.6](https://www.virustotal.com/gui/file/299ad85a340a106897260e16ce8c55de1e315d03d90083f5355497d2a942eaca/detection) |
+| [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.0.0](https://www.virustotal.com/gui/file/a9e1ecc09cf3f17e7194edc961b8537651cac22d782fdc6f7e9f45c39f5a7499/detection) |
 
 ## How it works
 
@@ -46,7 +46,7 @@ Use **Settings → Display → Language** for English, German, Spanish, French, 
 
 **Universal CPU Overhaul** works with vanilla and compatible custom duelists. It plans summons, keeps materials for follow-up plays and weighs removal, defense and deck-out risk. It leaves deck lists unchanged.
 
-**Automatic Card Compatibility** is only needed when you also use supported card mods that overlap. With version 2.2.6, the game loads the helper after All-in-One automatically, even if the Mods list shows a different order. Restart in modded mode after changing All-in-One modules and let the helper finish setup before playing. It creates managed **[Auto]** copies for overlapping card mods while preserving the originals. Before removing it, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
+**[Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility)** is optional. Use it when combining All-in-One with other mods that share cards, relics, characters or packs. It loads after All-in-One automatically. Restart in modded mode after changing modules and let setup finish before playing. Open **Mods → Mod conflicts** to compare versions or choose priorities. Leave the originals disabled when the helper creates **[Auto]** copies. Before removing the helper, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
 
 ## Install from GitHub
 
@@ -426,7 +426,7 @@ Five new relics bring the full collection to **916**. Blair’s alternate deck s
 
 - Mod Maker now keeps a single copy of each card picture on export.
 - Edit all three starter decks in Mod Maker. Enabled eras determine which decks are available.
-- Universal CPU Overhaul VII is included and enabled by default. Universal Card Compatibility stays separate.
+- Universal CPU Overhaul VII is included and enabled by default. [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) stays separate.
 - Adds starter relics, clearer relic choices, pack cover fixes and standard loading for six smaller boosters.
 
 #### 2.0.0 · 2026-12-15
@@ -465,7 +465,7 @@ Five new relics bring the full collection to **916**. Blair’s alternate deck s
 - Yubel can stay in Attack Position or use Limit Reverse to evolve. Supported Superheavy Samurai can use DEF when attacking.
 - Works with vanilla and third-party opponents. Disable Optional Vanilla CPU or Universal CPU 1.1.6 first. Update Universal 1.1.7 or 1.1.8 in place.
 
-### Automatic Card Compatibility
+### [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility)
 
 #### 2.2.3 · 2026-12-17
 
