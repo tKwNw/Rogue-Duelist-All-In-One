@@ -51,9 +51,11 @@ small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{curso
 <section>
 <div class="eyebrow">02 &nbsp; Create</div>
 <h2>Make a working ZIP</h2>
-<p>Start a new project or open an existing mod to add the selected catalog to it.</p>
+<p>Shared cards automatically use All-in-One versions, even outside your filter. Review differences before saving.</p>
 <label>Existing mod ZIP (optional)<input type="file" id="previous" accept=".zip"></label>
 <small id="loaded" hidden></small>
+<label><input type="checkbox" id="keepScripts"> Keep imported Lua scripts for shared cards</label>
+<small>Leave off to use All-in-One effects. Imported scripts can override them.</small>
 <button type="button" id="clear" hidden>Remove ZIP and start fresh</button>
 <label>Project name<input type="text" id="title" maxlength="60" placeholder="Enter a project name"></label>
 <label>Unique mod ID<input type="text" id="slug" maxlength="40" placeholder="Generated from the name" spellcheck="false"></label>
@@ -110,7 +112,8 @@ function controls(){
  $('clear').disabled=busy
  $('reuse').disabled=busy
  for(const button of $('categories').children)button.disabled=busy
- $('prepare').disabled=busy||!base
+ $('prepare').disabled=busy
+ $('prepare').textContent=base?'Prepare working ZIP':'Choose All-in-One ZIP to continue'
  $('latest').disabled=busy
  $('build').disabled=busy||!base||!file('edited')
 }
@@ -161,7 +164,7 @@ document.addEventListener('input',e=>{
  reset();controls()
 })
 function clearExisting(){
- existing=null;custom=false
+ existing=null;custom=false;$('keepScripts').checked=false
  $('previous').value='';$('title').value='';$('slug').value=''
  $('loaded').hidden=$('clear').hidden=true
  reset();controls()
@@ -173,7 +176,7 @@ function useExisting(input){
    const z=await archive(input)
    need(!z.entries.has(marker),'This ZIP already has a catalog. Open it in Mod Maker or review it in step 3.')
    const m=manifest(await z.json('mod.json'))
-   existing=input;custom=true
+   existing=input;custom=true;$('keepScripts').checked=false
    $('title').value=m.name;$('slug').value=m.id
    $('loaded').textContent='Using '+input.name+' · You can edit both fields below.'
    $('loaded').hidden=$('clear').hidden=false
@@ -193,12 +196,22 @@ $('source').onchange=()=>run('Reading catalog…',async()=>{
  base=await catalog(file('source'))
  recount()
 })
-$('prepare').onclick=()=>run('Preparing catalog and reference files…',async()=>{
+$('prepare').onclick=()=>{
+ if(!base){
+  const source=$('source')
+  const details=source.closest('details')
+  if(details)details.open=true
+  source.click()
+  return
+ }
+ return run('Preparing catalog and reference files…',async()=>{
  const fields={name:$('title').value.trim(),id:$('slug').value.trim()}
- const files=await working(base,{format:1,...fields,version:'1.0.0'},existing,$('filter').value,fields)
+ const report=[],review=[]
+ const files=await working(base,{format:1,...fields,version:'1.0.0'},existing,$('filter').value,fields,report,review,!!existing&&$("keepScripts").checked)
  const id=files.get('mod.json').id
- show(await zip(files),id+'-WORKING-'+base.version+'.zip','Working ZIP ready','Save this file and open it in Mod Maker. Do not install or share the working copy.',[$('counts').textContent])
+ show(await zip(files),id+'-WORKING-'+base.version+'.zip','Working ZIP ready','Save this file and open it in Mod Maker. Do not install or share the working copy.',['Selected catalog · '+$('counts').textContent,...report],review)
 })
+}
 $('build').onclick=()=>run('Checking references and comparing project files…',async()=>{
  const {files,report,edits,warnings,m,standalone}=await finish(base,file('edited'),{include:$('include').checked,clean:file('clean'),filter:$('filter').value})
  const empty=files.size===1&&Object.keys(m).every(k=>['id','name','description','format','version','author','game','requires','loadAfter','separateSave'].includes(k))

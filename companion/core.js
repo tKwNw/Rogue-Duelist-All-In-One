@@ -202,7 +202,86 @@ function selectTables(base,filter,legacy=false){
  for(const r of relics.values())for(const id of r.fused_from||[])if(allRelics.has(id))relics.set(id,allRelics.get(id))
  return tables
 }
-async function working(base,m,existing,filter='',overrides={}){
+const cardPath='cards/cards.json'
+function includeShared(base,selected,ids){
+ const cards=selected.get(cardPath),all=base.tables.get(cardPath)
+ for(const id of ids){
+  need(all.has(id),'Unknown shared card '+id)
+  cards.set(id,all.get(id))
+ }
+}
+function reuseCards(base,files,report,review,keepScripts){
+ const patch=files.get(cardPath),all=base.tables.get(cardPath)
+ const shared=[],fresh=[],packs=files.get('packs.json')||{}
+ const byId=indexRows(packs.add||[],'id','packs.json')
+ const assets=new Map()
+ for(const path of files.keys()){
+  const match=/^(?:cards\/scripts\/c(\d+)\.lua|(?:cards\/art|assets\/cards)\/(\d+)\.[^/]+)$/i.exec(path)
+  if(!match)continue
+  const id=match[1]||match[2]
+  if(!assets.has(id))assets.set(id,[])
+  assets.get(id).push({path,script:!!match[1]})
+ }
+ let placements=0,scripts=0
+ for(const row of patch?.add||[]){
+  const id=String(row.id),original=all.get(id)
+  if(!original){fresh.push(row);continue}
+  const name=s=>String(s||'').trim().toLowerCase()
+  need(name(row.name)===name(original.name),'Card '+id+' has two names: '+row.name+' and '+original.name+'. Resolve this ID before importing.')
+  shared.push(id)
+  const differences=['desc','blocks','effects','type','race','attribute','level','atk','defense'].filter(k=>!same(row[k]??'',original[k]??''))
+  for(const [k,value] of Object.entries(row.data||{}))if(!same(value,original.data?.[k]))differences.push('data.'+k)
+  if(!same((row.strings||[]).filter(Boolean),(original.strings||[]).filter(Boolean)))differences.push('prompts')
+  for(const entry of row.packs||[]){
+   const pack=typeof entry==='string'?entry:entry.pack,rarity=entry.rarity||'Common'
+   const slot=/^common$/i.test(rarity)?'common':'rare'
+   let target=byId.get(pack)
+   if(target){
+    const list=target[slot]??=[]
+    if(!list.includes(original.id))list.push(original.id)
+   }else{
+    packs.change=Object.assign(Object.create(null),packs.change)
+    target=packs.change[pack]??={}
+    const field=target[slot]??={'+':[]}
+    const list=Array.isArray(field)?field:(field['+']??=[])
+    if(!list.includes(original.id)&& (Array.isArray(field)||!base.tables.get('packs.json').get(pack)?.[slot]?.includes(original.id)))list.push(original.id)
+   }
+   target.rarities??={}
+   target.rarities[id]=[rarity]
+   files.set('packs.json',packs)
+   placements++
+  }
+  for(const entry of row.decks||[]){
+   const deck=typeof entry==='string'?entry:entry.deck
+   const path=['decks/','data/decks/'].map(p=>p+deck+'.ydk').find(p=>files.has(p))
+   need(path,'Card '+id+' targets external deck '+deck+'. Include its .ydk file to preserve this placement.')
+   const lines=dec.decode(files.get(path)).split(/\r?\n/),section=entry.section==='extra'?'#extra':'#main'
+   if(!lines.some(l=>l.trim()===section))lines.push(section)
+   let at=lines.findIndex(l=>l.trim()===section)+1
+   while(/^\d+$/.test(lines[at]?.trim()))at++
+   const room=3-lines.filter(l=>l.trim()===id).length
+   if(room>0)lines.splice(at,0,...Array(Math.min(room,Math.max(1,Number(entry.copies)||1))).fill(id))
+   files.set(path,enc.encode(lines.join('\n')))
+  }
+  for(const {path,script} of assets.get(id)||[]){
+   if(script){
+    scripts++
+    differences.push((keepScripts?'kept override ':'excluded ')+path)
+    if(keepScripts)continue
+   }
+   files.delete(path)
+  }
+  if(differences.length)review.push(original.name+' ('+id+') · '+differences.join(', '))
+ }
+ if(shared.length){
+  patch.add=fresh
+  report.push(shared.length+' shared cards use All-in-One definitions and art. '+fresh.length+' new cards kept.',
+   placements+' booster assignments preserved. '+scripts+' shared scripts '+(keepScripts?'kept as overrides.':'excluded.'),
+   review.length?review.length+' shared cards have differences. Review below before saving.':'No differing card fields detected.')
+ }
+ return shared
+}
+async function working(base,m,existing,filter='',overrides={},report=[],review=[],keepScripts=false){
  const selected=selectTables(base,filter)
  need([...selected.values()].some(x=>x.size),'No names matched. Try fewer words or clear the filter.')
  const files=new Map()
@@ -215,16 +294,18 @@ async function working(base,m,existing,filter='',overrides={}){
   for(const [path,key] of sections)if(z.entries.has(path)){
    const patch=await z.json(path)
    need(!('replace' in patch),'Cannot extend a whole-table replacement.')
-   for(const id of indexRows(patch.add||[],key,path).keys())need(!base.tables.get(path).has(id),'Project already contains '+id+'. Choose a finished add-on or leave the optional ZIP empty.')
+   for(const id of indexRows(patch.add||[],key,path).keys())need(path===cardPath||!base.tables.get(path).has(id),'Duplicate '+path+' entry '+id+'. Choose a unique ID.')
    files.set(path,patch)
   }
  }else files.set('mod.json',manifest(m))
  need(!files.has(marker),'Choose a finished add-on, not a working ZIP.')
+ const shared=reuseCards(base,files,report,review,keepScripts)
+ includeShared(base,selected,shared)
  if(selected.get('characters.json').size){
   need(!files.has('assets/'+portrait),'Reserved companion picture already exists in the project.')
   files.set('assets/'+portrait,avatar)
  }
- files.set(marker,enc.encode('-- '+JSON.stringify({version:base.version,filter,schema:2})+'\n'))
+ files.set(marker,enc.encode('-- '+JSON.stringify({version:base.version,filter,schema:3,shared})+'\n'))
  for(const [path,table] of selected){
   const patch=files.get(path)||{}
   if(table.size)files.set(path,{...patch,add:[...table.values(),...(patch.add||[])]})
@@ -270,12 +351,13 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
  const z=await archive(file),m=manifest(await z.json('mod.json'))
  const files=new Map([['mod.json',m]]),report=[],edits=[],warnings=[]
  const baseline=clean?await archive(clean):null
- let legacy=false
+ let legacy=false,shared=[]
  if(z.entries.has(marker)){
   const meta=JSON.parse(dec.decode(await z.read(marker)).trim().replace(/^--\s*/,''))
   need(meta.version===base.version,'Choose All-in-One '+meta.version+' to match this project.')
   filter=meta.filter
   legacy=!meta.schema
+  shared=meta.shared||[]
  }else{
   // Standalone Mod Maker exports never borrowed catalog rows. Keep their
   // contents intact. A markerless project with matching IDs still needs
@@ -293,11 +375,15 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
   }
  }
  const selected=selectTables(base,filter,legacy)
+ const filteredCards=new Set(selected.get(cardPath).keys())
+ includeShared(base,selected,shared)
  need([...selected.values()].some(t=>t.size),'No catalog entries match this filter.')
  let art=0,ignored=0
  for(const [path,key,label] of sections){
   const source=selected.get(path),data=z.entries.has(path)?await z.json(path):{}
-  const table=baseline&&source.size?indexRows((await baseline.json(path)).add,key,path):source
+  const table=baseline&&source.size?indexRows(baseline.entries.has(path)?(await baseline.json(path)).add:[],key,path):source
+  // A clean export made without the imported mod lacks its extra references.
+  if(baseline&&path===cardPath)for(const id of shared)if(!filteredCards.has(id)&&!table.has(id))table.set(id,source.get(id))
   need(table.size===source.size&&[...source.keys()].every(k=>table.has(k)),'The clean export must contain only this version’s original '+label+'.')
   need(!('replace' in data),'Whole-table replacement is unsupported: '+path)
   const rows=indexRows(data.add||[],key,path)
