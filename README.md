@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.9](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.9/Rogue_Duelist_All_In_One_3.0.9.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.9) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/0b3cb7947cbab6480fa16e146bc28bb11e4c8381a32361a1670e5aa81ed6365b/detection) · [Changelog](#changelog)
+[Download v3.0.10](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.10/Rogue_Duelist_All_In_One_3.0.10.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.10) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/2632a8b22f6d6587a1d1cf198f1bfb1f3f993c8e565fcca806df4df83661407b/detection) · [Changelog](#changelog)
 
-Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
+Tested with Rogue Duelist 0.2.65. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.9.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.10.zip</summary>
 
-`0b3cb7947cbab6480fa16e146bc28bb11e4c8381a32361a1670e5aa81ed6365b`
+`2632a8b22f6d6587a1d1cf198f1bfb1f3f993c8e565fcca806df4df83661407b`
 
 </details>
 
@@ -22,13 +22,13 @@ Tested with Rogue Duelist 0.2.64. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.9](https://www.virustotal.com/gui/file/0b3cb7947cbab6480fa16e146bc28bb11e4c8381a32361a1670e5aa81ed6365b/detection) |
-| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.16](https://www.virustotal.com/gui/file/c73496b5a8e4f3dcafcb7e8e0111f834c5099a3c4a455031556bd081684cc127/detection) |
-| [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.5](https://www.virustotal.com/gui/file/e4b1672a0e40fdcfb00bbe1f870af3c703d18b4b0194cd36acc4274f55d7c6f1/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.10](https://www.virustotal.com/gui/file/2632a8b22f6d6587a1d1cf198f1bfb1f3f993c8e565fcca806df4df83661407b/detection) |
+| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.17](https://www.virustotal.com/gui/file/9f8bd260d311b46188233d0f4a6fb17cda722233455614abd29a3d68d94f6132/detection) |
+| [Automatic Card Compatibility](https://github.com/tKwNw/Rogue-Duelist-Card-Compatibility) | Resolve overlapping cards when running multiple supported mods. | [v2.2.6](https://www.virustotal.com/gui/file/299ad85a340a106897260e16ce8c55de1e315d03d90083f5355497d2a942eaca/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 106 modded duelists, 302 playable decks, 8,204 card entries, 788 relics and 619 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 106 modded duelists, 302 playable decks, 8,204 card entries, 798 relics and 619 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
 
 | Setting | What changes |
 | --- | --- |
@@ -46,7 +46,7 @@ Use **Settings → Display → Language** for English, German, Spanish, French, 
 
 **Universal CPU Overhaul** works with vanilla and compatible custom duelists. It plans summons, keeps materials for follow-up plays and weighs removal, defense and deck-out risk. It leaves deck lists unchanged.
 
-**Automatic Card Compatibility** is only needed when you also use supported card mods that overlap. With version 2.2.5, the game loads the helper after All-in-One automatically, even if the Mods list shows a different order. Restart in modded mode after changing All-in-One modules and let the helper finish setup before playing. It creates managed **[Auto]** copies for overlapping card mods while preserving the originals. Before removing it, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
+**Automatic Card Compatibility** is only needed when you also use supported card mods that overlap. With version 2.2.6, the game loads the helper after All-in-One automatically, even if the Mods list shows a different order. Restart in modded mode after changing All-in-One modules and let the helper finish setup before playing. It creates managed **[Auto]** copies for overlapping card mods while preserving the originals. Before removing it, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
 
 ## Install from GitHub
 
@@ -72,6 +72,22 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.10 · 2026-12-21
+
+##### Relics and GX decks
+
+- Updated 75 relic fusion descriptions and reworked fusion effects so useful ingredient abilities carry over without restoring curse penalties. Reacquiring an ingredient no longer doubles an inherited effect.
+- Added eight Rare relics including Amazoness Reinforcements, Blackwing Night Shift and Network Junction, plus Chrysalis Boost and Dragon Burial.
+- Adjusted GX-only starter decks, signature cards and booster support. Updated Alexis’s Cyber Ballet and Zane’s Cyberdark Armament packs.
+- Clarified Underworld Magnet and revised Cyber Skate Duet, Cyber Blader Strike and Chrysalis Metamorphosis.
+
+##### Duels and artwork
+
+- Prevented CPU-controlled Galaxy-Eyes Photon Dragon from repeatedly activating while negated by Galaxy Trance. Improved Crystal Slipstream decisions and protected Xyz Material selection from invalid zone queries.
+- Updated card image loading on Mac. Card previews now take about 13 MiB less unpacked space, with the original image data preserved.
+
+Tested on game 0.2.65, including upgrades from 3.0.9 and local Tag Duel checks. Installation on the Retroid Pocket 5 remains unconfirmed.
 
 #### 3.0.9 · 2026-12-20
 
