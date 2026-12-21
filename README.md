@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.10](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.10/Rogue_Duelist_All_In_One_3.0.10.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.10) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/2632a8b22f6d6587a1d1cf198f1bfb1f3f993c8e565fcca806df4df83661407b/detection) · [Changelog](#changelog)
+[Download v3.0.11](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.11/Rogue_Duelist_All_In_One_3.0.11.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.11) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/03677709c81141a75e1b7104d969fe8504a9e1ce8455cc8040211791b8c72fd2/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.65. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.10.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.11.zip</summary>
 
-`2632a8b22f6d6587a1d1cf198f1bfb1f3f993c8e565fcca806df4df83661407b`
+`03677709c81141a75e1b7104d969fe8504a9e1ce8455cc8040211791b8c72fd2`
 
 </details>
 
@@ -22,7 +22,7 @@ Tested with Rogue Duelist 0.2.65. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.10](https://www.virustotal.com/gui/file/2632a8b22f6d6587a1d1cf198f1bfb1f3f993c8e565fcca806df4df83661407b/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.11](https://www.virustotal.com/gui/file/03677709c81141a75e1b7104d969fe8504a9e1ce8455cc8040211791b8c72fd2/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.17](https://www.virustotal.com/gui/file/9f8bd260d311b46188233d0f4a6fb17cda722233455614abd29a3d68d94f6132/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.0.0](https://www.virustotal.com/gui/file/a9e1ecc09cf3f17e7194edc961b8537651cac22d782fdc6f7e9f45c39f5a7499/detection) |
 
@@ -39,6 +39,12 @@ Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring
 | Dual Field Spells | Each side can keep one Field Spell active. The background splits when both are active. Enabled by default. |
 | Total ATK Display | Shows combined attack power during duels. |
 | Universal CPU Overhaul | Improves decisions for vanilla and compatible custom opponents. Use the built-in option and leave the standalone mod off. |
+
+### Managing solo runs
+
+If a slot says **Saved run unavailable**, check the mods, eras and duelists you used when you started it. Restore those settings and restart before trying to resume.
+
+To discard a run, open **Mods → All-in-One → Options → Erase ongoing runs** from the title screen. Select one or more solo slots and confirm. **This clears the selected slots and their in-game backup copies permanently.** Keep an external backup if you might want to recover a run. Tag Duel saves, unlocks and settings are preserved.
 
 Use **Settings → Display → Language** for English, German, Spanish, French, Italian, Japanese or Korean. Translations are unofficial and AI-assisted. The same All-in-One ZIP works in the game and Mod Maker.
 
@@ -72,6 +78,21 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.11 · 2026-12-21
+
+##### Tag Duel and solo saves
+
+- Fixed a Tag Duel mismatch when both players had the same active settings but different saved preferences for Custom Duelists or Extra Monster Zones. Both players should update, restart in modded mode and let module setup finish.
+- Solo slots that cannot load their duelist now show **Saved run unavailable**. A missing player reference can be restored when the saved deck name uniquely identifies the duelist in the same roster position.
+- Added **Erase ongoing runs** to All-in-One options. Choose the solo slots to clear and confirm. This permanently clears the selected runs and their in-game backup copies. Unlocks, settings, other slots and Tag Duel saves are preserved.
+
+##### Cards and relics
+
+- Removed Get Your Game On!, nine World Championship prize monsters and Victory Dragon from normal play. Updated the affected packs and a CPU deck. Copies in older collections are forbidden in campaign decks.
+- Level Badge now supports both “LV” and “/Assault Mode” monsters. It lets you shuffle one from your hand or GY into the Deck to draw a card and protects against the first battle destruction each turn.
+- Ojama bonuses now exclude Tokens created by the Ojamagic curse. Tokens created by the regular card remain eligible.
+- Updated Nash’s portrait and sleeve.
 
 #### 3.0.10 · 2026-12-21
 
