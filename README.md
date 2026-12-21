@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.11](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.11/Rogue_Duelist_All_In_One_3.0.11.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.11) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/03677709c81141a75e1b7104d969fe8504a9e1ce8455cc8040211791b8c72fd2/detection) · [Changelog](#changelog)
+[Download v3.0.12](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.12/Rogue_Duelist_All_In_One_3.0.12.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.12) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/88a43fdcd8253363fee331830266c724467ec32b3fc96c724302050d7413f07d/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.65. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.11.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.12.zip</summary>
 
-`03677709c81141a75e1b7104d969fe8504a9e1ce8455cc8040211791b8c72fd2`
+`88a43fdcd8253363fee331830266c724467ec32b3fc96c724302050d7413f07d`
 
 </details>
 
@@ -22,7 +22,7 @@ Tested with Rogue Duelist 0.2.65. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.11](https://www.virustotal.com/gui/file/03677709c81141a75e1b7104d969fe8504a9e1ce8455cc8040211791b8c72fd2/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.12](https://www.virustotal.com/gui/file/88a43fdcd8253363fee331830266c724467ec32b3fc96c724302050d7413f07d/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.17](https://www.virustotal.com/gui/file/9f8bd260d311b46188233d0f4a6fb17cda722233455614abd29a3d68d94f6132/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.0.0](https://www.virustotal.com/gui/file/a9e1ecc09cf3f17e7194edc961b8537651cac22d782fdc6f7e9f45c39f5a7499/detection) |
 
@@ -78,6 +78,10 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.12 · 2026-12-21
+
+- Fixed the missing picture warning for **Ojama Gang**. The relic keeps its original artwork and its updated description. Its effects are unchanged.
 
 #### 3.0.11 · 2026-12-21
 
