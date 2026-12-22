@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.13](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.13/Rogue_Duelist_All_In_One_3.0.13.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.13) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/f6234a6758ce13487b5a1994fbf86d138019e69ebdc574f8d5966b33546e3abb/detection) · [Changelog](#changelog)
+[Download v3.0.14](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.14/Rogue_Duelist_All_In_One_3.0.14.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.14) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/b4f4e5254a71ae3fff3552fdab0d0c75e8cbb0d3222269c624a0bbb70ea74ab6/detection) · [Changelog](#changelog)
 
-Tested with Rogue Duelist 0.2.65. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
+Tested with Rogue Duelist 0.2.66. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.13.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.14.zip</summary>
 
-`f6234a6758ce13487b5a1994fbf86d138019e69ebdc574f8d5966b33546e3abb`
+`b4f4e5254a71ae3fff3552fdab0d0c75e8cbb0d3222269c624a0bbb70ea74ab6`
 
 </details>
 
@@ -22,13 +22,13 @@ Tested with Rogue Duelist 0.2.65. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.13](https://www.virustotal.com/gui/file/f6234a6758ce13487b5a1994fbf86d138019e69ebdc574f8d5966b33546e3abb/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.14](https://www.virustotal.com/gui/file/b4f4e5254a71ae3fff3552fdab0d0c75e8cbb0d3222269c624a0bbb70ea74ab6/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.17](https://www.virustotal.com/gui/file/9f8bd260d311b46188233d0f4a6fb17cda722233455614abd29a3d68d94f6132/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.0.0](https://www.virustotal.com/gui/file/a9e1ecc09cf3f17e7194edc961b8537651cac22d782fdc6f7e9f45c39f5a7499/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 106 modded duelists, 302 playable decks, 8,204 card entries, 799 relics and 619 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 106 modded duelists, 302 playable decks, 8,204 card entries, 807 relics and 619 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
 
 | Setting | What changes |
 | --- | --- |
@@ -78,6 +78,14 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.14 · 2026-12-22
+
+- Added eight relics, bringing the total to 807. The new relics are Underworld Arena, Illusion of Choice, Cloudian Rain, Poison Swamp, Bone Pile, Illusion Gate, Snake King and Dark Dealings.
+- Updated Halldor’s Nordic decks and packs. Expanded character boosters with existing materials and support for signature summons, respecting enabled eras.
+- Improved CPU decisions for Cloudians, Nordics, HERO, Gimmick Puppets and other decks. The bundled CPU Overhaul also accounts for more battle effects when choosing attacks and positions.
+- Fixed Arcana Call so copied effects expire at the End Phase. Updated Dead Heat, Underworld Magnet and Daylight Savings.
+- Adjusted relic availability for enabled eras, including Tuning Fork when Synchro Monsters are unavailable.
 
 #### 3.0.13 · 2026-12-21
 
