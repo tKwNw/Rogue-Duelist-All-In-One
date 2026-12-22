@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.14](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.14/Rogue_Duelist_All_In_One_3.0.14.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.14) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/b4f4e5254a71ae3fff3552fdab0d0c75e8cbb0d3222269c624a0bbb70ea74ab6/detection) · [Changelog](#changelog)
+[Download v3.0.15](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.15/Rogue_Duelist_All_In_One_3.0.15.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.15) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/d22a0e887dce7f582f2f47a152acd39b3deaa0e5dad6db5ae09c5744bb3e37b0/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.66. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.14.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.15.zip</summary>
 
-`b4f4e5254a71ae3fff3552fdab0d0c75e8cbb0d3222269c624a0bbb70ea74ab6`
+`d22a0e887dce7f582f2f47a152acd39b3deaa0e5dad6db5ae09c5744bb3e37b0`
 
 </details>
 
@@ -22,9 +22,9 @@ Tested with Rogue Duelist 0.2.66. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.14](https://www.virustotal.com/gui/file/b4f4e5254a71ae3fff3552fdab0d0c75e8cbb0d3222269c624a0bbb70ea74ab6/detection) |
-| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.17](https://www.virustotal.com/gui/file/9f8bd260d311b46188233d0f4a6fb17cda722233455614abd29a3d68d94f6132/detection) |
-| [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.0.0](https://www.virustotal.com/gui/file/a9e1ecc09cf3f17e7194edc961b8537651cac22d782fdc6f7e9f45c39f5a7499/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.15](https://www.virustotal.com/gui/file/d22a0e887dce7f582f2f47a152acd39b3deaa0e5dad6db5ae09c5744bb3e37b0/detection) |
+| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.18](https://www.virustotal.com/gui/file/240008e9dfd8597456f5e0cd95b097e47d29758be3c8fffb8bba91bae567fb3d/detection) |
+| [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.0.3](https://www.virustotal.com/gui/file/0b3e9c5ef9b2a9e84f0f259bf6e501aff6c2500a6b3a958c295074322ca5270e/detection) |
 
 ## How it works
 
@@ -78,6 +78,12 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.15 · 2026-12-22
+
+- On Mac, cards now use an embedded preview if the full artwork file is unreadable or damaged. Cards with working artwork keep their full resolution.
+- Fixed a missing artwork index entry for Eye of the Storm that could stop module selection on iPhone and iPad. If the stored icon is unreadable, All-in-One can recover it from an embedded copy after verifying its size and checksum.
+- Updated Relic Expansion rewards and menu counts to match the enabled eras. White Perch, Glacial Memory, White Summit Throne, Overlay Kit, Link Kit and Mass Production now require an era that supports them. Disabled relics no longer remain in reward categories.
 
 #### 3.0.14 · 2026-12-22
 
