@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.12](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.12/Rogue_Duelist_All_In_One_3.0.12.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.12) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/88a43fdcd8253363fee331830266c724467ec32b3fc96c724302050d7413f07d/detection) · [Changelog](#changelog)
+[Download v3.0.13](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.13/Rogue_Duelist_All_In_One_3.0.13.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.13) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/f6234a6758ce13487b5a1994fbf86d138019e69ebdc574f8d5966b33546e3abb/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.65. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.12.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.13.zip</summary>
 
-`88a43fdcd8253363fee331830266c724467ec32b3fc96c724302050d7413f07d`
+`f6234a6758ce13487b5a1994fbf86d138019e69ebdc574f8d5966b33546e3abb`
 
 </details>
 
@@ -22,13 +22,13 @@ Tested with Rogue Duelist 0.2.65. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.12](https://www.virustotal.com/gui/file/88a43fdcd8253363fee331830266c724467ec32b3fc96c724302050d7413f07d/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.13](https://www.virustotal.com/gui/file/f6234a6758ce13487b5a1994fbf86d138019e69ebdc574f8d5966b33546e3abb/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.17](https://www.virustotal.com/gui/file/9f8bd260d311b46188233d0f4a6fb17cda722233455614abd29a3d68d94f6132/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.0.0](https://www.virustotal.com/gui/file/a9e1ecc09cf3f17e7194edc961b8537651cac22d782fdc6f7e9f45c39f5a7499/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 106 modded duelists, 302 playable decks, 8,204 card entries, 798 relics and 619 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 106 modded duelists, 302 playable decks, 8,204 card entries, 799 relics and 619 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
 
 | Setting | What changes |
 | --- | --- |
@@ -78,6 +78,13 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.13 · 2026-12-21
+
+- Adrian Gecko’s primary Cloudian deck starts with **Eye of the Storm**. Once per turn, a Normal Summoned Cloudian gets 2 Fog Counters. Each Cloudian you control gains 300 ATK per Fog Counter on it. You also get an additional Cloudian Tribute Summon during your Main Phase.
+- Reworked **60 fusion relics** to shorten their effects and improve the payoff for combining their materials.
+- **Living Traps** now recognizes more Trap Monsters, including Altergeist Emulatelf, for both its opening search and its Set effect.
+- **Cloud-Seeding Fan**, **Specimen Slide** and **Predator Grafting Knife** now offer a single activation for moving counters on either field. **The Three Emperors** labels its two actions so you can tell them apart.
 
 #### 3.0.12 · 2026-12-21
 
