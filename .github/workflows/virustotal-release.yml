@@ -11,11 +11,11 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: virustotal-release
+  group: virustotal-release-${{ github.event.release.tag_name || inputs.tag || 'latest' }}
   cancel-in-progress: false
 jobs:
   scan:
-    if: github.repository == 'tKwNw/Rogue-Duelist-All-In-One' && !github.event.release.prerelease
+    if: github.repository_id == '1500981576' && github.repository_owner_id == '30032342' && !github.event.repository.private && !github.event.release.prerelease
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -30,7 +30,7 @@ jobs:
           import os, sys, re, json, time, hashlib, subprocess
           from urllib.parse import urlsplit
           import requests
-          repo = 'tKwNw/Rogue-Duelist-All-In-One'
+          repo = os.environ["GITHUB_REPOSITORY"]
           api = "https://www.virustotal.com/api/v3/"
           def gh(path, payload=None):
               cmd = ["gh","api","repos/"+repo+path]
@@ -42,8 +42,13 @@ jobs:
               allowed = u.hostname=="www.virustotal.com" or (files is not None and u.hostname=="bigfiles.virustotal.com")
               if u.scheme!="https" or not allowed or u.port not in (None,443) or u.username is not None or u.password is not None:
                   raise RuntimeError("Unexpected upload destination")
-              r=requests.request("POST" if files else "GET",url,files=files,
-                  headers={"x-apikey":os.environ["VT_API_KEY"]},timeout=300,allow_redirects=False)
+              for delay in (0, 60, 90):
+                  if delay:
+                      time.sleep(delay)
+                  r=requests.request("POST" if files else "GET",url,files=files,
+                      headers={"x-apikey":os.environ["VT_API_KEY"]},timeout=300,allow_redirects=False)
+                  if r.status_code!=429:
+                      break
               if r.status_code!=200:
                   raise RuntimeError("VirusTotal returned HTTP "+str(r.status_code))
               return r.json()["data"]
@@ -61,7 +66,7 @@ jobs:
                   raise RuntimeError("Invalid release tag")
               if not os.environ.get("VT_API_KEY"):
                   raise RuntimeError("Configure the VT_API_KEY repository secret")
-              if gh("")["private"] or os.environ["GITHUB_REPOSITORY"]!=repo:
+              if gh("")["private"] or os.environ["GITHUB_REPOSITORY_ID"]!="1500981576":
                   raise RuntimeError("Expected public repository")
               r=gh("/releases/"+("tags/"+tag if tag else "latest"))
               a=select(r)
