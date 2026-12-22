@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.15](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.15/Rogue_Duelist_All_In_One_3.0.15.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.15) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/d22a0e887dce7f582f2f47a152acd39b3deaa0e5dad6db5ae09c5744bb3e37b0/detection) · [Changelog](#changelog)
+[Download v3.0.16](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.16/Rogue_Duelist_All_In_One_3.0.16.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.16) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/3f68ecefd27b48d1e1e503fa998a80732c6a63e86fe1f5a082f9f9d999dd44fd/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.66. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.15.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.16.zip</summary>
 
-`d22a0e887dce7f582f2f47a152acd39b3deaa0e5dad6db5ae09c5744bb3e37b0`
+`3f68ecefd27b48d1e1e503fa998a80732c6a63e86fe1f5a082f9f9d999dd44fd`
 
 </details>
 
@@ -22,7 +22,7 @@ Tested with Rogue Duelist 0.2.66. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.15](https://www.virustotal.com/gui/file/d22a0e887dce7f582f2f47a152acd39b3deaa0e5dad6db5ae09c5744bb3e37b0/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.16](https://www.virustotal.com/gui/file/3f68ecefd27b48d1e1e503fa998a80732c6a63e86fe1f5a082f9f9d999dd44fd/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.18](https://www.virustotal.com/gui/file/240008e9dfd8597456f5e0cd95b097e47d29758be3c8fffb8bba91bae567fb3d/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.0.3](https://www.virustotal.com/gui/file/0b3e9c5ef9b2a9e84f0f259bf6e501aff6c2500a6b3a958c295074322ca5270e/detection) |
 
@@ -78,6 +78,13 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.16 · 2026-12-22
+
+- **Offline card art on Mac.** All-in-One verifies and saves original scans locally, using up to about 158 MB of additional storage. If images are missing, open Mods → All-in-One → Options → Restore art from ZIP and choose your local All-in-One ZIP. The mod checks the artwork before restoring it. Disable the separate Mac Card Art Helper for 3.0.15 before updating.
+- **Relic artwork.** Mac, iPhone and iPad now use the original images for all 797 bundled relic icons, including Infinite Time. No HD download is needed.
+- **Optional HD card art.** In Mods → All-in-One → Options, choose Download HD art to review the estimate before starting. The full set is estimated at 1.63 GB per device, separate from the mod ZIP. Actual size and availability depend on the picture service. HD images appear when you enlarge a card. Standard gameplay keeps the usual artwork.
+- **Download controls.** Keep Options open during the download. Two images can download at once. Pause and resume as needed, or remove the HD images without affecting saves or standard artwork. The menu reports the remaining estimate and space used in the appropriate units.
 
 #### 3.0.15 · 2026-12-22
 
