@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.18](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.18/Rogue_Duelist_All_In_One_3.0.18.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.18) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/8180dae7bf2198e00ee78da1c97514533bf6f1bfa63fe851920c517ef941b431/detection) · [Changelog](#changelog)
+[Download v3.0.19](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.19/Rogue_Duelist_All_In_One_3.0.19.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.19) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/b9d286f315f3241c464243a0d95cd8f8960731624259ede7337b71f25318fb24/detection) · [Changelog](#changelog)
 
 Tested with Rogue Duelist 0.2.66. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.18.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.19.zip</summary>
 
-`8180dae7bf2198e00ee78da1c97514533bf6f1bfa63fe851920c517ef941b431`
+`b9d286f315f3241c464243a0d95cd8f8960731624259ede7337b71f25318fb24`
 
 </details>
 
@@ -22,7 +22,7 @@ Tested with Rogue Duelist 0.2.66. The VirusTotal link looks up the ZIP by hash. 
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.18](https://www.virustotal.com/gui/file/8180dae7bf2198e00ee78da1c97514533bf6f1bfa63fe851920c517ef941b431/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.19](https://www.virustotal.com/gui/file/b9d286f315f3241c464243a0d95cd8f8960731624259ede7337b71f25318fb24/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.18](https://www.virustotal.com/gui/file/240008e9dfd8597456f5e0cd95b097e47d29758be3c8fffb8bba91bae567fb3d/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.0.3](https://www.virustotal.com/gui/file/0b3e9c5ef9b2a9e84f0f259bf6e501aff6c2500a6b3a958c295074322ca5270e/detection) |
 
@@ -78,6 +78,14 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.19 · 2026-12-23
+
+- **Two new starting relics.** Professor Viper’s Vennominon tactics deck gets Poison Boost, which gives your face-up monsters 300 ATK per Venom Counter on the field, up to 600. Titan’s Skull Archfiend of Lightning tactics deck gets En Passant, which lets you choose an Archfiend die roll and gives that monster a chance to attack directly.
+- **Syrus Truesdale.** Syrus keeps Power Bond in his starting pile regardless of the eras enabled. Roid Emergency Call keeps its Graveyard recovery, once-per-turn draw when you Fusion Summon a “roid” Fusion Monster, and 700 ATK/DEF boost for your “roid” Fusion Monsters.
+- **Relic effects.** Fixed Main Phase activations, summon and discard prompts, and effect timing across starting, regular and cursed relics. Corrected Super Gadget Power, Reconfiguration and Dark Dealings. Legendary Shackles now uses the actual Duel payout.
+- **Adaptive Shop.** Relic offers better reflect the monster Types and effects in your deck. Fixed how duplicate monsters count toward Kindred Bond and how Twin Banner recognizes two different Types.
+- **Translations.** Corrected duelist names, recruitment and achievement text, deck and pack titles, relic text and thousands of duel prompts in German, Spanish, French, Italian, Japanese and Korean. Fixed prompts that named the wrong zone or omitted the summon method.
 
 #### 3.0.18 · 2026-12-22
 
