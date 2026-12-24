@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.22](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.22/Rogue_Duelist_All_In_One_3.0.22.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.22) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/6b7a204173a17008003bb6027d4c08254e9241f4d819011783365e281c1de07c/detection) · [Changelog](#changelog)
+[Download v3.0.23](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.23/Rogue_Duelist_All_In_One_3.0.23.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.23) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/19c409232c990a754e6db9c74bee59b3a6847cfc67f3e811309784088027d94f/detection) · [Changelog](#changelog)
 
 For Rogue Duelist 0.2.67. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.22.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.23.zip</summary>
 
-`6b7a204173a17008003bb6027d4c08254e9241f4d819011783365e281c1de07c`
+`19c409232c990a754e6db9c74bee59b3a6847cfc67f3e811309784088027d94f`
 
 </details>
 
@@ -22,7 +22,7 @@ For Rogue Duelist 0.2.67. The VirusTotal link looks up the ZIP by hash. A report
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.22](https://www.virustotal.com/gui/file/6b7a204173a17008003bb6027d4c08254e9241f4d819011783365e281c1de07c/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.23](https://www.virustotal.com/gui/file/19c409232c990a754e6db9c74bee59b3a6847cfc67f3e811309784088027d94f/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.18](https://www.virustotal.com/gui/file/240008e9dfd8597456f5e0cd95b097e47d29758be3c8fffb8bba91bae567fb3d/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.3](https://www.virustotal.com/gui/file/8c341ff032a54daa1f592742098757cc04aafbbb405ddc712e47193314fea69d/detection) |
 
@@ -46,7 +46,7 @@ If a slot says **Saved run unavailable**, check the mods, eras and duelists you 
 
 To discard a run, open **Mods → All-in-One → Options → Erase ongoing runs** from the title screen. Select one or more solo slots and confirm. **This clears the selected slots and their in-game backup copies permanently.** Keep an external backup if you might want to recover a run. Tag Duel saves, unlocks and settings are preserved.
 
-Use **Settings → Display → Language** for English, German, Spanish, French, Italian, Japanese or Korean. Translations are unofficial and AI-assisted. The same All-in-One ZIP works in the game and Mod Maker.
+Use **Settings → Display → Language** for English, German, Spanish, French, Italian, Japanese, Korean or Brazilian Portuguese. Translations are unofficial and AI-assisted. The same All-in-One ZIP works in the game and Mod Maker.
 
 ### Using the standalone mods
 
@@ -78,6 +78,12 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.23 · 2026-12-24
+
+- Adds Brazilian Portuguese for cards, relics, menus and duel prompts.
+- Hover over a card and press Mouse 4 (Back) to inspect it without declining an effect. Right-click is unchanged.
+- Fixes a module selection error when the game uses a versioned startup script.
 
 #### 3.0.22 · 2026-12-24
 
