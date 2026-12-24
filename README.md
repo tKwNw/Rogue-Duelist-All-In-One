@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.24](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.24/Rogue_Duelist_All_In_One_3.0.24.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.24) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/e68543ca37cb220cc6cedb0db9b51ac091b69a0566fcf05017a0620e9333abfa/detection) · [Changelog](#changelog)
+[Download v3.0.25](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.25/Rogue_Duelist_All_In_One_3.0.25.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.25) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/73ef4e9fd09dcb20089a954eca96afd3f3e667a5f88bb27642d57ec8967be4ed/detection) · [Changelog](#changelog)
 
 For Rogue Duelist 0.2.67. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.24.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.25.zip</summary>
 
-`e68543ca37cb220cc6cedb0db9b51ac091b69a0566fcf05017a0620e9333abfa`
+`73ef4e9fd09dcb20089a954eca96afd3f3e667a5f88bb27642d57ec8967be4ed`
 
 </details>
 
@@ -22,7 +22,7 @@ For Rogue Duelist 0.2.67. The VirusTotal link looks up the ZIP by hash. A report
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.24](https://www.virustotal.com/gui/file/e68543ca37cb220cc6cedb0db9b51ac091b69a0566fcf05017a0620e9333abfa/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.25](https://www.virustotal.com/gui/file/73ef4e9fd09dcb20089a954eca96afd3f3e667a5f88bb27642d57ec8967be4ed/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.18](https://www.virustotal.com/gui/file/240008e9dfd8597456f5e0cd95b097e47d29758be3c8fffb8bba91bae567fb3d/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.3](https://www.virustotal.com/gui/file/8c341ff032a54daa1f592742098757cc04aafbbb405ddc712e47193314fea69d/detection) |
 
@@ -78,6 +78,13 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.25 · 2026-12-24
+
+- Card selection prompts now show the card or relic and the effect behind your choice when available. If the exact effect is unclear, the prompt can show the full text.
+- Fixes cases where a card with multiple effects showed the wrong effect during selection.
+- You can inspect your Graveyard, banished cards and Extra Deck while deciding whether to activate an effect. Closing the viewer returns you to the same choice.
+- Seedling Training Frame — Once per turn, if you Link Summon a monster using a Plant monster as material: You can Special Summon 1 Level 4 or lower Plant monster from your hand or GY to your zone that Link Monster points to, but negate its effects until the end of this turn.
 
 #### 3.0.24 · 2026-12-24
 
