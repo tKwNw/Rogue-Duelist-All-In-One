@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.23](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.23/Rogue_Duelist_All_In_One_3.0.23.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.23) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/19c409232c990a754e6db9c74bee59b3a6847cfc67f3e811309784088027d94f/detection) · [Changelog](#changelog)
+[Download v3.0.24](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.24/Rogue_Duelist_All_In_One_3.0.24.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.24) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/e68543ca37cb220cc6cedb0db9b51ac091b69a0566fcf05017a0620e9333abfa/detection) · [Changelog](#changelog)
 
 For Rogue Duelist 0.2.67. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.23.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.24.zip</summary>
 
-`19c409232c990a754e6db9c74bee59b3a6847cfc67f3e811309784088027d94f`
+`e68543ca37cb220cc6cedb0db9b51ac091b69a0566fcf05017a0620e9333abfa`
 
 </details>
 
@@ -22,7 +22,7 @@ For Rogue Duelist 0.2.67. The VirusTotal link looks up the ZIP by hash. A report
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.23](https://www.virustotal.com/gui/file/19c409232c990a754e6db9c74bee59b3a6847cfc67f3e811309784088027d94f/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.24](https://www.virustotal.com/gui/file/e68543ca37cb220cc6cedb0db9b51ac091b69a0566fcf05017a0620e9333abfa/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.18](https://www.virustotal.com/gui/file/240008e9dfd8597456f5e0cd95b097e47d29758be3c8fffb8bba91bae567fb3d/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.3](https://www.virustotal.com/gui/file/8c341ff032a54daa1f592742098757cc04aafbbb405ddc712e47193314fea69d/detection) |
 
@@ -78,6 +78,13 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.24 · 2026-12-24
+
+- Adds a collapsible Chain tracker with numbered links, effect descriptions and a highlight for the resolving link. It starts collapsed on smaller screens.
+- Card selection prompts identify the source when available. Aromage Laurel now explains which monster to target and why.
+- Skips redundant mandatory effect prompts for 15 more cards, including Aromage Bergamot after multiple LP gains. You still choose targets, optional responses and the order of distinct effects.
+- The Total ATK Display option now explains how to inspect cards with Mouse 4, even when the display is off.
 
 #### 3.0.23 · 2026-12-24
 
