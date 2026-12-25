@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.25](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.25/Rogue_Duelist_All_In_One_3.0.25.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.25) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/73ef4e9fd09dcb20089a954eca96afd3f3e667a5f88bb27642d57ec8967be4ed/detection) · [Changelog](#changelog)
+[Download v3.0.26](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.26/Rogue_Duelist_All_In_One_3.0.26.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.26) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/ad8156594f6427c2f9b7200352ca019a25dd43c49c16154e997a936f31a5c674/detection) · [Changelog](#changelog)
 
-For Rogue Duelist 0.2.67. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
+For Rogue Duelist 0.2.68. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.25.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.26.zip</summary>
 
-`73ef4e9fd09dcb20089a954eca96afd3f3e667a5f88bb27642d57ec8967be4ed`
+`ad8156594f6427c2f9b7200352ca019a25dd43c49c16154e997a936f31a5c674`
 
 </details>
 
@@ -22,8 +22,8 @@ For Rogue Duelist 0.2.67. The VirusTotal link looks up the ZIP by hash. A report
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.25](https://www.virustotal.com/gui/file/73ef4e9fd09dcb20089a954eca96afd3f3e667a5f88bb27642d57ec8967be4ed/detection) |
-| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.18](https://www.virustotal.com/gui/file/240008e9dfd8597456f5e0cd95b097e47d29758be3c8fffb8bba91bae567fb3d/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.26](https://www.virustotal.com/gui/file/ad8156594f6427c2f9b7200352ca019a25dd43c49c16154e997a936f31a5c674/detection) |
+| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.20](https://www.virustotal.com/gui/file/9e2374e0ec630fabfce969df0c93aad31fd78f0a5af4d87468c25b48f9db84f4/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.3](https://www.virustotal.com/gui/file/8c341ff032a54daa1f592742098757cc04aafbbb405ddc712e47193314fea69d/detection) |
 
 ## How it works
@@ -78,6 +78,15 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.26 · 2026-12-25
+
+- Card and relic prompts now summarize what to select and why at each step. Pile shortcuts appear only for yes/no decisions.
+- Adds four relics — Instant Ramen, Emergency Gate, Synchronized Fusion and One for All.
+- Improves Vylon Ascension, fixes Jail Curfew and adds a visible counter to Spell Recruitment.
+- Your Lava Golem’s Standby Phase damage now counts toward recruiting Greiger. To recruit Primo, destroy 1 Synchro Monster your opponent controls.
+- Updates both of Leo’s decks and seven 5D’s packs. Revises CPU decks for 12 duelists and improves combo decisions for Dark Signer Kalin Kessler and Quinton.
+- Updates mod and option detection for Rogue Duelist 0.2.68 and fixes the attack indicator in Main Phase 1.
 
 #### 3.0.25 · 2026-12-24
 
