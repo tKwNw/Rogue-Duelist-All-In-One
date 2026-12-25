@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.26](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.26/Rogue_Duelist_All_In_One_3.0.26.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.26) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/ad8156594f6427c2f9b7200352ca019a25dd43c49c16154e997a936f31a5c674/detection) · [Changelog](#changelog)
+[Download v3.0.27](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.27/Rogue_Duelist_All_In_One_3.0.27.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.27) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/ac4ef6fca95ab83099a6b51611896fb2068e7a233c34c6a64379bab3b4f83f47/detection) · [Changelog](#changelog)
 
 For Rogue Duelist 0.2.68. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.26.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.27.zip</summary>
 
-`ad8156594f6427c2f9b7200352ca019a25dd43c49c16154e997a936f31a5c674`
+`ac4ef6fca95ab83099a6b51611896fb2068e7a233c34c6a64379bab3b4f83f47`
 
 </details>
 
@@ -22,16 +22,17 @@ For Rogue Duelist 0.2.68. The VirusTotal link looks up the ZIP by hash. A report
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.26](https://www.virustotal.com/gui/file/ad8156594f6427c2f9b7200352ca019a25dd43c49c16154e997a936f31a5c674/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.27](https://www.virustotal.com/gui/file/ac4ef6fca95ab83099a6b51611896fb2068e7a233c34c6a64379bab3b4f83f47/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.20](https://www.virustotal.com/gui/file/9e2374e0ec630fabfce969df0c93aad31fd78f0a5af4d87468c25b48f9db84f4/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.3](https://www.virustotal.com/gui/file/8c341ff032a54daa1f592742098757cc04aafbbb405ddc712e47193314fea69d/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 106 modded duelists, 302 playable decks, 8,204 card entries, 807 relics and 619 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 122 modded duelists, 351 playable decks, 8,204 card entries, 848 relics and 717 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
 
 | Setting | What changes |
 | --- | --- |
+| Opponent era | Mixed keeps the usual pool. Era Preferred aims for 80% from your series. Era Exclusive restricts opponents to your series when possible. Tag Duels use both series. Fixed encounters and limited pools can override these choices. |
 | Adaptive Shop | Light, Balanced and Strong favor stock that fits your deck. Balanced is the default. Off restores the usual odds. |
 | Difficulty | Normal uses standard rules. Hard gives opponents extra LP and gives bosses a relic. Expert doubles the LP bonuses, adds a relic to each opponent and uses Expert AI. |
 | Relic Expansion | Adds more run effects, including Shadow Relics that pair a benefit with a penalty. |
@@ -78,6 +79,14 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.27 · 2026-12-25
+
+- Adds 16 playable duelists across all five eras, 49 deck choices and 98 packs.
+- Quinton gains a Super Quant Showdown deck and a new starting relic of the same name.
+- The new Opponent era setting lets you favor or restrict encounters to your series. Tag Duels use both players’ series. Mixed remains the default.
+- Makes 41 existing cards available in additional eras and helps the new CPU opponents play their signature cards.
+- Reduces memory use during installation and startup. Mac and iOS now load backup images on demand at their original quality.
 
 #### 3.0.26 · 2026-12-25
 
