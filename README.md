@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.27](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.27/Rogue_Duelist_All_In_One_3.0.27.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.27) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/ac4ef6fca95ab83099a6b51611896fb2068e7a233c34c6a64379bab3b4f83f47/detection) · [Changelog](#changelog)
+[Download v3.0.28](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.28/Rogue_Duelist_All_In_One_3.0.28.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.28) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/ba9a306caa48918d978967924fe8d72fe2c4e264acfab7416a75f219f8b24a61/detection) · [Changelog](#changelog)
 
 For Rogue Duelist 0.2.68. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.27.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.28.zip</summary>
 
-`ac4ef6fca95ab83099a6b51611896fb2068e7a233c34c6a64379bab3b4f83f47`
+`ba9a306caa48918d978967924fe8d72fe2c4e264acfab7416a75f219f8b24a61`
 
 </details>
 
@@ -22,7 +22,7 @@ For Rogue Duelist 0.2.68. The VirusTotal link looks up the ZIP by hash. A report
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.27](https://www.virustotal.com/gui/file/ac4ef6fca95ab83099a6b51611896fb2068e7a233c34c6a64379bab3b4f83f47/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.28](https://www.virustotal.com/gui/file/ba9a306caa48918d978967924fe8d72fe2c4e264acfab7416a75f219f8b24a61/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.20](https://www.virustotal.com/gui/file/9e2374e0ec630fabfce969df0c93aad31fd78f0a5af4d87468c25b48f9db84f4/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.3](https://www.virustotal.com/gui/file/8c341ff032a54daa1f592742098757cc04aafbbb405ddc712e47193314fea69d/detection) |
 
@@ -79,6 +79,10 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.28 · 2026-12-25
+
+- Reduced memory use during installation by changing how the ZIP stores artwork and card data. All images retain their original quality.
 
 #### 3.0.27 · 2026-12-25
 
