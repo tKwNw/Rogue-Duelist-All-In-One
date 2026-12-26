@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.30](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.30/Rogue_Duelist_All_In_One_3.0.30.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.30) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/2a7285fdf2f2717bc0754610635bfcdc9c86acda1d904433554e98fef0d7bdb0/detection) · [Changelog](#changelog)
+[Download v3.0.31](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.31/Rogue_Duelist_All_In_One_3.0.31.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.31) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/8a8b05525257eae9100552e8dd4660fe7b9776edfaeaba9f7c631bf5722640c7/detection) · [Changelog](#changelog)
 
 For Rogue Duelist 0.2.68. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.30.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.31.zip</summary>
 
-`2a7285fdf2f2717bc0754610635bfcdc9c86acda1d904433554e98fef0d7bdb0`
+`8a8b05525257eae9100552e8dd4660fe7b9776edfaeaba9f7c631bf5722640c7`
 
 </details>
 
@@ -22,13 +22,13 @@ For Rogue Duelist 0.2.68. The VirusTotal link looks up the ZIP by hash. A report
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.30](https://www.virustotal.com/gui/file/2a7285fdf2f2717bc0754610635bfcdc9c86acda1d904433554e98fef0d7bdb0/detection) |
-| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.20](https://www.virustotal.com/gui/file/9e2374e0ec630fabfce969df0c93aad31fd78f0a5af4d87468c25b48f9db84f4/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.31](https://www.virustotal.com/gui/file/8a8b05525257eae9100552e8dd4660fe7b9776edfaeaba9f7c631bf5722640c7/detection) |
+| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.21](https://www.virustotal.com/gui/file/f1d7f6683285958d093cd36f16a5cb03b760468aefc4387bc1563782b0eef56a/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.4](https://www.virustotal.com/gui/file/1c3914d840ecfaa9d335ce437de2d0ff2c3db3274262804bb5ed5ae5ca20b66e/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 122 modded duelists, 351 playable decks, 8,204 card entries, 848 relics and 717 packs. The Custom Duelists option below VRAINS includes seven original duelists and requires all five eras. It starts enabled.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 125 modded duelists, 354 playable decks, 8,204 card entries, 851 relics and 720 packs. The Custom Duelists option below VRAINS includes ten custom duelists and requires all five eras. It starts enabled.
 
 | Setting | What changes |
 | --- | --- |
@@ -79,6 +79,13 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.31 · 2026-12-26
+
+- Added Charmers, Gishki and Merlantean to Custom Duelists. Each has a recruitment challenge, a personal booster, a starting relic and a sleeve. Enable all five eras to recruit them.
+- All 10 custom duelists now have Tier 4 decks in Endless mode. The three new opponents have dedicated CPU strategies for Ritual Summons, Charmer support and WATER discard effects.
+- Fixed Deck order after resolving Clockmaker’s Index and other relics. Selection prompts now clarify which card stays on top and which goes to the bottom.
+- The CPU now uses Splash Mage’s revival effect before a Link Summon when possible and avoids using Perfectron Hydradrive Dragon as material for weaker Link Monsters.
 
 #### 3.0.30 · 2026-12-26
 
