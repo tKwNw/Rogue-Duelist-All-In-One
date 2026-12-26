@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.29](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.29/Rogue_Duelist_All_In_One_3.0.29.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.29) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/1af4ecfac2b30503ea1d3a9c5f08254ca3b210ec27fbaba01d8ec0d260a3ff3d/detection) · [Changelog](#changelog)
+[Download v3.0.30](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.30/Rogue_Duelist_All_In_One_3.0.30.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.30) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/2a7285fdf2f2717bc0754610635bfcdc9c86acda1d904433554e98fef0d7bdb0/detection) · [Changelog](#changelog)
 
 For Rogue Duelist 0.2.68. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.29.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.30.zip</summary>
 
-`1af4ecfac2b30503ea1d3a9c5f08254ca3b210ec27fbaba01d8ec0d260a3ff3d`
+`2a7285fdf2f2717bc0754610635bfcdc9c86acda1d904433554e98fef0d7bdb0`
 
 </details>
 
@@ -22,7 +22,7 @@ For Rogue Duelist 0.2.68. The VirusTotal link looks up the ZIP by hash. A report
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.29](https://www.virustotal.com/gui/file/1af4ecfac2b30503ea1d3a9c5f08254ca3b210ec27fbaba01d8ec0d260a3ff3d/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.30](https://www.virustotal.com/gui/file/2a7285fdf2f2717bc0754610635bfcdc9c86acda1d904433554e98fef0d7bdb0/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.20](https://www.virustotal.com/gui/file/9e2374e0ec630fabfce969df0c93aad31fd78f0a5af4d87468c25b48f9db84f4/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.4](https://www.virustotal.com/gui/file/1c3914d840ecfaa9d335ce437de2d0ff2c3db3274262804bb5ed5ae5ca20b66e/detection) |
 
@@ -79,6 +79,14 @@ For Tag Duels, both players should use the same game version, mod versions, load
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.30 · 2026-12-26
+
+- Fixed an iPhone and iPad startup error that hid card art and portraits. If artwork is still missing, open the mod options and choose Restore art from ZIP.
+- Added Tier 4 decks for 115 opponents in Endless mode. Decks adapt to the eras you enable.
+- Adjusted the 5D’s packs for Leo, Carly Carmine and Trudge. Added a monster to Primo’s starting Deck.
+- Four 5D’s Summoning relics now appear more often when your Deck has suitable monsters. Instant Ramen now costs 110 instead of 135.
+- Manzoku’s 300 ATK boost now lasts until the end of your opponent’s next turn. Vylon Socket now lets Vylon Cube activate its search effect before it is equipped.
 
 #### 3.0.29 · 2026-12-25
 
