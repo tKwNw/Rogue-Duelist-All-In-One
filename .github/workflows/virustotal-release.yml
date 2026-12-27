@@ -54,15 +54,16 @@ jobs:
               return r.json()["data"]
           def select(r):
               tag=r["tag_name"]
-              if r["draft"] or r["prerelease"] or not re.fullmatch(r"v[0-9]+[.][0-9]+[.][0-9]+",tag):
+              if r["draft"] or r["prerelease"] or not re.fullmatch(r"(?:offline-)?v[0-9]+[.][0-9]+[.][0-9]+",tag):
                   raise RuntimeError("Expected public stable release")
               a,=[a for a in r["assets"] if a["name"].lower().endswith(".zip")]
-              if a["name"]!="Rogue_Duelist_All_In_One_"+tag[1:]+".zip" or a["state"]!="uploaded" or not 0<a["size"]<=650000000:
+              expected=("All-in-One-Offline-"+tag[len("offline-v"):] if tag.startswith("offline-v") else "Rogue_Duelist_All_In_One_"+tag[1:])+".zip"
+              if a["name"]!=expected or a["state"]!="uploaded" or not 0<a["size"]<=650000000:
                   raise RuntimeError("Unexpected release asset")
               return a
           def main():
               tag=os.environ["TAG"].strip()
-              if tag and not re.fullmatch(r"v[0-9]+[.][0-9]+[.][0-9]+",tag):
+              if tag and not re.fullmatch(r"(?:offline-)?v[0-9]+[.][0-9]+[.][0-9]+",tag):
                   raise RuntimeError("Invalid release tag")
               if not os.environ.get("VT_API_KEY"):
                   raise RuntimeError("Configure the VT_API_KEY repository secret")
