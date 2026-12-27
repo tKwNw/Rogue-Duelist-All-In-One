@@ -7,14 +7,14 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-[Download v3.0.37](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.37/Rogue_Duelist_All_In_One_3.0.37.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.37) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/05e3df7b67d15f3baf61cbc20254de9044bd0feed43452151935b5b6fdd5e612/detection) · [Changelog](#changelog)
+[Download v3.0.38](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.0.38/Rogue_Duelist_All_In_One_3.0.38.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.0.38) · [VirusTotal hash lookup](https://www.virustotal.com/gui/file/59a1116df4a6ba12b0e3fb89e9c4a711db0d61b9c2aa4b7be8477816816be20a/detection) · [Changelog](#changelog)
 
 For Rogue Duelist 0.2.69. The VirusTotal link looks up the ZIP by hash. A report may be unavailable.
 
 <details>
-<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.37.zip</summary>
+<summary>SHA-256 for Rogue_Duelist_All_In_One_3.0.38.zip</summary>
 
-`05e3df7b67d15f3baf61cbc20254de9044bd0feed43452151935b5b6fdd5e612`
+`59a1116df4a6ba12b0e3fb89e9c4a711db0d61b9c2aa4b7be8477816816be20a`
 
 </details>
 
@@ -22,7 +22,7 @@ For Rogue Duelist 0.2.69. The VirusTotal link looks up the ZIP by hash. A report
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.37](https://www.virustotal.com/gui/file/05e3df7b67d15f3baf61cbc20254de9044bd0feed43452151935b5b6fdd5e612/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.0.38](https://www.virustotal.com/gui/file/59a1116df4a6ba12b0e3fb89e9c4a711db0d61b9c2aa4b7be8477816816be20a/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.22](https://www.virustotal.com/gui/file/4661f6ec981a8b409f80c42c7d3858586cf50efdf46331a186fff8de1c7be432/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.4](https://www.virustotal.com/gui/file/1c3914d840ecfaa9d335ce437de2d0ff2c3db3274262804bb5ed5ae5ca20b66e/detection) |
 
@@ -81,7 +81,7 @@ If you already play in English, install the update as usual. If you play in anot
 1. Start the game with mods disabled. If the game skips mods after a failed start, choose **Continue**. Keep your mods and saves.
 2. Open **Settings → Display → Language** and select **English**.
 3. Install the updated ZIP over the existing mod. Enable it, renew code trust when prompted and restart in modded mode. If you use both mods, update both before restarting.
-4. **With All-in-One 3.0.37 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and All-in-One automatically restores your choice.
+4. **With All-in-One 3.0.38 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and All-in-One automatically restores your choice.
 
 **Using Ultimate Mod Compatibility without All-in-One?** The automatic language restore is part of All-in-One. If you encounter this error with UMC alone, keep the game in English until the game loader is fixed.
 
@@ -90,6 +90,11 @@ If you already play in English, install the update as usual. If you play in anot
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.0.38 · 2026-12-27
+
+- Reduces the memory needed to install the mod by loading compressed translations only for the selected language.
+- Groups card images to reduce crashes when installing, updating or removing the mod and when changing modules. The game may restart once to finish setting up the images.
 
 #### 3.0.37 · 2026-12-27
 
