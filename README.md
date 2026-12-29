@@ -7,13 +7,13 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-**All-in-One 3.1.2 for Rogue Duelist 0.2.71**
+**All-in-One 3.1.3 for Rogue Duelist 0.2.71**
 
-[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (270.1 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.2/All-in-One-Offline-3.1.2.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.1.2) · [Changelog](#changelog)
+[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (281.0 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.3/All-in-One-Offline-3.1.3.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.1.3) · [Changelog](#changelog)
 
-[English](guides/3.1.2/en.md) · [Deutsch](guides/3.1.2/de.md) · [Español](guides/3.1.2/es.md) · [Français](guides/3.1.2/fr.md) · [Italiano](guides/3.1.2/it.md) · [日本語](guides/3.1.2/ja.md) · [한국어](guides/3.1.2/ko.md) · [Português (Brasil)](guides/3.1.2/pt.md)
+[English](guides/3.1.3/en.md) · [Deutsch](guides/3.1.3/de.md) · [Español](guides/3.1.3/es.md) · [Français](guides/3.1.3/fr.md) · [Italiano](guides/3.1.3/it.md) · [日本語](guides/3.1.3/ja.md) · [한국어](guides/3.1.3/ko.md) · [Português (Brasil)](guides/3.1.3/pt.md)
 
-Choose one installation method. Both include the same gameplay and can play Tag Duels together. Back up your saves before updating. Keep the 270.1 MB offline ZIP if you plan to repair artwork or change quality without a connection.
+Choose one installation method. Both include the same gameplay and can play Tag Duels together. Back up your saves before updating. Keep the 281.0 MB offline ZIP if you plan to repair artwork or change quality without a connection.
 
 ## Install from GitHub
 
@@ -25,12 +25,12 @@ Choose one installation method. Both include the same gameplay and can play Tag 
 https://github.com/tKwNw/Rogue-Duelist-All-In-One
 ```
 
-The GitHub installer is 77.4 MB. If an HD download fails, you can play with Compact artwork. The installer retries HD on the next launch.
+The GitHub installer is 88.3 MB. If an HD download fails, you can play with Compact artwork. The installer retries HD on the next launch.
 
 ## Install offline
 
-1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.2/All-in-One-Offline-3.1.2.zip). Leave it zipped. The GitHub source archives do not contain the installer.
-2. Open **Mods → Install a mod…** and select **All-in-One-Offline-3.1.2.zip**.
+1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.3/All-in-One-Offline-3.1.3.zip). Leave it zipped. The GitHub source archives do not contain the installer.
+2. Open **Mods → Install a mod…** and select **All-in-One-Offline-3.1.3.zip**.
 3. Review code trust, enable All-in-One, restart and choose **Start modded**. Confirm your device and restart when prompted.
 
 Both image sizes are included. Keep the ZIP for offline repairs or changes to artwork quality.
@@ -58,8 +58,8 @@ Keep the menu open during the transfer. You can pause and resume later. Restart 
 
 | Package | SHA-256 | VirusTotal lookup |
 | --- | --- | --- |
-| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.1.2/Rogue_Duelist_All_In_One_3.1.2.zip) | `63abcede865f7138264e376b092e09477f82866baed6a4ea280cf13be5c33415` | [Installer](https://www.virustotal.com/gui/file/63abcede865f7138264e376b092e09477f82866baed6a4ea280cf13be5c33415/detection) |
-| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.2/All-in-One-Offline-3.1.2.zip) | `20069d8cbae3d31db8003a972de3cce210602f748f9d14e5dae074c898d9d342` | [Offline](https://www.virustotal.com/gui/file/20069d8cbae3d31db8003a972de3cce210602f748f9d14e5dae074c898d9d342/detection) |
+| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.1.3/Rogue_Duelist_All_In_One_3.1.3.zip) | `ad7372d11fdd5447b4d7de3d95d33c84c35a44f24b676d595519cf33f095e826` | [Installer](https://www.virustotal.com/gui/file/ad7372d11fdd5447b4d7de3d95d33c84c35a44f24b676d595519cf33f095e826/detection) |
+| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.3/All-in-One-Offline-3.1.3.zip) | `57e7e142341b1b552ff207a5ede02e444694a74267d0d2443f6815985f1dd901` | [Offline](https://www.virustotal.com/gui/file/57e7e142341b1b552ff207a5ede02e444694a74267d0d2443f6815985f1dd901/detection) |
 
 VirusTotal reports may be unavailable.
 
@@ -69,7 +69,7 @@ VirusTotal reports may be unavailable.
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.1.2](https://www.virustotal.com/gui/file/63abcede865f7138264e376b092e09477f82866baed6a4ea280cf13be5c33415/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.1.3](https://www.virustotal.com/gui/file/ad7372d11fdd5447b4d7de3d95d33c84c35a44f24b676d595519cf33f095e826/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.22](https://www.virustotal.com/gui/file/4661f6ec981a8b409f80c42c7d3858586cf50efdf46331a186fff8de1c7be432/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.5](https://www.virustotal.com/gui/file/bd4ae29c2c6f940c26e2c6822cead5a1b57bf60eb01b5613be29d3e1bcc0a0c5/detection) |
 
@@ -109,7 +109,7 @@ If your preferred language already restores correctly, update as usual. If you a
 1. Start the game with mods disabled. If the game skips mods after a failed start, choose **Continue**. Keep your mods and saves.
 2. Open **Settings → Display → Language** and select **English**.
 3. Update using either method above. Enable it, renew code trust when prompted and restart in modded mode. If you use both mods, update both before restarting.
-4. **With All-in-One 3.1.2 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and All-in-One automatically restores your choice.
+4. **With All-in-One 3.1.3 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and All-in-One automatically restores your choice.
 
 **Using Ultimate Mod Compatibility without All-in-One?** The automatic language restore is part of All-in-One. If you encounter this error with UMC alone, keep the game in English until the game loader is fixed.
 
@@ -118,6 +118,11 @@ If your preferred language already restores correctly, update as usual. If you a
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.1.3 — 2026-12-29
+
+- Victory and defeat screens now use full-resolution character portraits in solo and Tag Duel runs, even with Compact artwork.
+- Monsters Ritual Summoned with Lesser Key of Solomon now receive relic effects while remaining unaffected by other cards’ effects.
 
 #### 3.1.2 — 2026-12-29
 
