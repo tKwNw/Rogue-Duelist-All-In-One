@@ -37,6 +37,10 @@ Both image sizes are included. Keep the ZIP for offline repairs or changes to ar
 
 ## Optional HD card artwork
 
+**Manual HD downloads** · [Normal HD (normal.rdhd, 906.42 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/hd-artwork-packs/normal.rdhd) · [Anime HD (anime.rdhd, 669.45 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/hd-artwork-packs/anime.rdhd)
+
+Save either file or both. In **Mods → All-in-One → Options**, choose **Import local .rdhd file** under the matching style. Select the downloaded file and keep the menu open until the import finishes. Restart the game after importing. [HD Artwork Packs and checksums](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/hd-artwork-packs)
+
 Open All-in-One’s mod options and choose **Normal style • HD cards** (906.42 MB), **Anime style • HD artwork** (669.45 MB), or both (1.58 GB). Each pack covers 10,336 cards, including DM. These optional downloads are separate from the installer’s artwork quality setting and the offline ZIP.
 
 Keep the menu open during the transfer. You can pause and resume later. Restart the game to refresh cards already displayed. To use Anime HD, select the anime card style in the game settings. You can remove either pack independently.
