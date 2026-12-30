@@ -6,9 +6,39 @@ async function check(){
   const read = file => fs.readFileSync(path.join(process.argv[2],file))
   const script = read('index.html').toString().split('<script>')[1].split('</script>')[0]
   new Function(script)
-  const api = new Function(script.split('const $=id=>')[0]+';return {catalog,working,finish,zip,selectTables}')()
+  const api = new Function(script.split('const $=id=>')[0]+';return {archive,catalog,working,finish,zip,selectTables}')()
   const source = await api.catalog(new Blob([read('catalog.zip')]))
   assert.equal(source.version,JSON.parse(read('version.json')).version)
+  const meta = JSON.parse(read('version.json'))
+  const hash = data => require('node:crypto').createHash('sha256').update(data).digest('hex')
+  const pkg = read('Mod-Maker-Companion.zip')
+  assert.equal(hash(pkg), meta.offline)
+  assert.equal(hash(read('catalog.zip')), meta.catalog)
+  assert.deepEqual(read('catalog-'+meta.catalog+'.zip'),read('catalog.zip'))
+  const zipped = await api.archive(new Blob([pkg]))
+  const offline = new TextDecoder().decode(await zipped.read('Mod-Maker-Companion.html')).split('<script>')[1].split('</script>')[0]
+  new Function(offline)
+  const cache = new Map()
+  const storage = {getItem:k=>cache.get(k),setItem:(k,v)=>cache.set(k,v)}
+  const online = async url => url.includes('version.json?') ? Response.json(meta) : new Response(read(url.split('/').pop()))
+  const disconnected = async()=>{throw Error('offline')}
+  const load = (code,fetch) => new Function('fetch','localStorage','document',
+    code.split('let base,link')[0]+code.slice(code.indexOf('const bundled ='),code.indexOf('function latest()'))+';return current()'
+  )(fetch,storage,{getElementById:()=>({})})
+  assert.equal((await load(script,online)).version,meta.version)
+  assert.equal((await load(offline,disconnected)).version,meta.version)
+  const oldZip = await api.archive(new Blob([read('catalog.zip')]))
+  const rows = new Map()
+  for(const key of oldZip.entries.keys())rows.set(key,await oldZip.read(key))
+  rows.set('mod.json',{id:'rd-complete-collection',version:'0.0.1'})
+  const bytes = Buffer.from(await (await api.zip(rows)).arrayBuffer())
+  const older = offline.replace(/const bundled = .*/,()=> 'const bundled = '+JSON.stringify({
+    version:'0.0.1',hash:hash(bytes),data:bytes.toString('base64')
+  }))
+  assert.equal((await load(older,disconnected)).version,'0.0.1')
+  assert.equal((await load(older,online)).version,meta.version)
+  assert.equal((await load(older,disconnected)).version,meta.version)
+  console.log('Online, embedded, automatic update and offline cache checks passed')
   const filter=term=>api.selectTables(source,term)
   const synchros=filter('5D + Synchro').get('cards/cards.json')
   assert(synchros.size>0)

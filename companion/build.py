@@ -1,4 +1,5 @@
 """Build the Pages directory from the verified public release. No ZIP code runs."""
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -49,8 +50,20 @@ def build(release, source, output):
         small.writestr("rd-modules/map.json", json.dumps({"masks": selected}))
     html = (HERE / "template.html").read_text(encoding="utf-8")
     html = html.replace("/* CORE */", (HERE / "core.js").read_text(encoding="utf-8"))
+    data = (output / "catalog.zip").read_bytes()
+    catalog_hash = hashlib.sha256(data).hexdigest()
+    (output / f"catalog-{catalog_hash}.zip").write_bytes(data)
     (output / "index.html").write_text(html, encoding="utf-8")
-    (output / "version.json").write_text(json.dumps({"version": version, "digest": asset["digest"]}))
+    offline = html.replace('const bundled = null', 'const bundled = ' + json.dumps({
+        "version": version, "hash": catalog_hash, "data": base64.b64encode(data).decode("ascii")
+    }))
+    with ZipFile(output / "Mod-Maker-Companion.zip", "w", ZIP_DEFLATED) as package:
+        package.writestr("Mod-Maker-Companion.html", offline)
+        package.write(HERE / "offline.txt", "README.txt")
+    (output / "version.json").write_text(json.dumps({
+        "version": version, "digest": asset["digest"], "catalog": catalog_hash,
+        "offline": hashlib.sha256((output / "Mod-Maker-Companion.zip").read_bytes()).hexdigest()
+    }))
 
 
 if __name__ == "__main__":

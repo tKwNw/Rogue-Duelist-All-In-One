@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://tkwnw.github.io/Rogue-Duelist-All-In-One/; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Mod Maker Companion · Rogue Duelist</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10171f;color:#edf2f3;font:16px/1.5 system-ui,sans-serif}
@@ -38,6 +38,8 @@ small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{curso
 <div class="eyebrow">01 &nbsp; Source</div>
 <h2>All-in-One catalog</h2>
 <div id="counts" role="status">Loading the public catalog…</div>
+<p id="update" role="status"></p>
+<a href="https://tkwnw.github.io/Rogue-Duelist-All-In-One/Mod-Maker-Companion.zip" download>Download offline companion</a>
 <details><summary>Use another version</summary>
 <p>For an older project, choose the All-in-One ZIP you started with. Your files stay on your device.</p>
 <label>Original mod ZIP<input type="file" id="source" accept=".zip"></label>
@@ -191,6 +193,7 @@ $('reuse').onclick=async()=>{
  if(existing)$('title').focus()
 }
 $('source').onchange=()=>run('Reading catalog…',async()=>{
+ $('update').textContent=''
  base=null;$('counts').textContent='Choose an All-in-One ZIP.'
  if(!file('source'))return
  base=await catalog(file('source'))
@@ -218,13 +221,65 @@ $('build').onclick=()=>run('Checking references and comparing project files…',
  show(empty?null:await zip(files),m.id+'-addon.zip',empty?'No content changes found':'Review your add-on',empty?'Choose the edited ZIP, or enable existing entry edits if needed.':m.name+' · Requires All-in-One · Compared with v'+base.version,[...report,...warnings], [...edits,...files.keys()])
  $('reuse').hidden=!standalone
 })
+const bundled = null
+const service='https://tkwnw.github.io/Rogue-Duelist-All-In-One/'
+const cacheKey='rd-companion-catalog-v1'
+function newer(a,b){
+ const x=a.split('.').map(Number),y=b.split('.').map(Number)
+ return (x[0]-y[0]||x[1]-y[1]||x[2]-y[2])>0
+}
+async function download(path,timeout){
+ const r=await fetch(service+path,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(timeout)})
+ need(r.ok,'Catalog unavailable')
+ return r
+}
+async function validated(bytes,meta){
+ const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+ need(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')===meta.hash,'Catalog checksum mismatch')
+ const result=await catalog(new Blob([bytes]))
+ need(result.version===meta.version,'Catalog version mismatch')
+ return result
+}
+async function current(){
+ const status=$('update')
+ status.textContent=''
+ let local=bundled, fallback
+ if(bundled){
+  const decode=m=>validated(Uint8Array.from(atob(m.data),c=>c.charCodeAt(0)),m)
+  try{
+   const cached=JSON.parse(localStorage.getItem(cacheKey))
+   if(cached&&newer(cached.version,bundled.version)){
+    fallback=await decode(cached)
+    local=cached
+   }
+  }catch{}
+  fallback??=await decode(bundled)
+ }
+ try{
+  const meta=await (await download('version.json?t='+Date.now(),bundled?4000:15000)).json()
+  need(/^\d+\.\d+\.\d+$/.test(meta.version)&&/^[a-f0-9]{64}$/.test(meta.catalog),'Invalid catalog metadata')
+  if(local&&(local.hash===meta.catalog||newer(local.version,meta.version)))return fallback
+  const bytes=new Uint8Array(await (await download('catalog-'+meta.catalog+'.zip',45000)).arrayBuffer())
+  const result=await validated(bytes,{version:meta.version,hash:meta.catalog})
+  if(bundled){
+   try{
+    let binary=''
+    for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384))
+    localStorage.setItem(cacheKey,JSON.stringify({version:meta.version,hash:meta.catalog,data:btoa(binary)}))
+   }catch{status.textContent='Updated for this session. Download a new copy for offline use.'}
+  }
+  return result
+ }catch(e){
+  if(!fallback)throw e
+  status.textContent='Could not check for updates. Using local catalog v'+local.version+'.'
+  return fallback
+ }
+}
 function latest(){
  return run('Loading the public catalog…',async()=>{
   base=null;$('source').value='';$('counts').textContent='Loading…'
   try{
-   const r=await fetch('./catalog.zip',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(45000)})
-   need(r.ok,'Catalog unavailable')
-   base=await catalog(await r.blob())
+   base=await current()
    recount()
   }catch{
    $('counts').textContent='Public catalog unavailable'
