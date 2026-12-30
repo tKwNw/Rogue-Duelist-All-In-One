@@ -7,13 +7,13 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-**All-in-One 3.1.3 for Rogue Duelist 0.2.71**
+**All-in-One 3.1.4 for Rogue Duelist 0.2.73**
 
-[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (281.0 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.3/All-in-One-Offline-3.1.3.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.1.3) · [Changelog](#changelog)
+[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (281.1 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.4/All-in-One-Offline-3.1.4.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.1.4) · [Changelog](#changelog)
 
-[English](guides/3.1.3/en.md) · [Deutsch](guides/3.1.3/de.md) · [Español](guides/3.1.3/es.md) · [Français](guides/3.1.3/fr.md) · [Italiano](guides/3.1.3/it.md) · [日本語](guides/3.1.3/ja.md) · [한국어](guides/3.1.3/ko.md) · [Português (Brasil)](guides/3.1.3/pt.md)
+[English](guides/3.1.4/en.md) · [Deutsch](guides/3.1.4/de.md) · [Español](guides/3.1.4/es.md) · [Français](guides/3.1.4/fr.md) · [Italiano](guides/3.1.4/it.md) · [日本語](guides/3.1.4/ja.md) · [한국어](guides/3.1.4/ko.md) · [Português (Brasil)](guides/3.1.4/pt.md)
 
-Choose one installation method. Both include the same gameplay and can play Tag Duels together. Back up your saves before updating. Keep the 281.0 MB offline ZIP if you plan to repair artwork or change quality without a connection.
+Choose one installation method. Both include the same gameplay and can play Tag Duels together. Back up your saves before updating. Keep the 281.1 MB offline ZIP if you plan to repair artwork or change quality without a connection.
 
 ## Install from GitHub
 
@@ -25,23 +25,23 @@ Choose one installation method. Both include the same gameplay and can play Tag 
 https://github.com/tKwNw/Rogue-Duelist-All-In-One
 ```
 
-The GitHub installer is 88.3 MB. If an HD download fails, you can play with Compact artwork. The installer retries HD on the next launch.
+The GitHub installer is 88.4 MB. If an HD download fails, you can play with Compact artwork. The installer retries HD on the next launch.
 
 ## Install offline
 
-1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.3/All-in-One-Offline-3.1.3.zip). Leave it zipped. The GitHub source archives do not contain the installer.
-2. Open **Mods → Install a mod…** and select **All-in-One-Offline-3.1.3.zip**.
+1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.4/All-in-One-Offline-3.1.4.zip). Leave it zipped. The GitHub source archives do not contain the installer.
+2. Open **Mods → Install a mod…** and select **All-in-One-Offline-3.1.4.zip**.
 3. Review code trust, enable All-in-One, restart and choose **Start modded**. Confirm your device and restart when prompted.
 
 Both image sizes are included. Keep the ZIP for offline repairs or changes to artwork quality.
 
 ## Optional HD card artwork
 
-**Manual HD downloads** · [Normal HD (normal.rdhd, 906.42 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/hd-artwork-packs/normal.rdhd) · [Anime HD (anime.rdhd, 669.45 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/hd-artwork-packs/anime.rdhd)
+**Manual HD downloads** · [Normal HD (normal.rdhd, 906.42 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/hd-artwork-packs/normal.rdhd) · [Anime HD (anime-v2.rdhd, 787.03 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/hd-artwork-packs/anime-v2.rdhd)
 
 Save either file or both. In **Mods → All-in-One → Options**, choose **Import local .rdhd file** under the matching style. Select the downloaded file and keep the menu open until the import finishes. Restart the game after importing. [HD Artwork Packs and checksums](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/hd-artwork-packs)
 
-Open All-in-One’s mod options and choose **Normal style • HD cards** (906.42 MB), **Anime style • HD artwork** (669.45 MB), or both (1.58 GB). Each pack covers 10,336 cards, including DM. These optional downloads are separate from the installer’s artwork quality setting and the offline ZIP.
+Open All-in-One’s mod options and choose **Normal style • HD cards** (906.42 MB), **Anime style • HD artwork** (787.03 MB), or both (1.69 GB). Normal HD covers 10,336 cards. Anime HD contains 10,522 full card images. On iOS and iPadOS, install one style at a time. You can also select a local normal.rdhd file to use it for the current session without installing it. These optional downloads are separate from the installer’s artwork quality setting and the offline ZIP.
 
 Keep the menu open during the transfer. You can pause and resume later. Restart the game to refresh cards already displayed. To use Anime HD, select the anime card style in the game settings. You can remove either pack independently.
 
@@ -58,8 +58,8 @@ Keep the menu open during the transfer. You can pause and resume later. Restart 
 
 | Package | SHA-256 | VirusTotal lookup |
 | --- | --- | --- |
-| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.1.3/Rogue_Duelist_All_In_One_3.1.3.zip) | `ad7372d11fdd5447b4d7de3d95d33c84c35a44f24b676d595519cf33f095e826` | [Installer](https://www.virustotal.com/gui/file/ad7372d11fdd5447b4d7de3d95d33c84c35a44f24b676d595519cf33f095e826/detection) |
-| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.3/All-in-One-Offline-3.1.3.zip) | `57e7e142341b1b552ff207a5ede02e444694a74267d0d2443f6815985f1dd901` | [Offline](https://www.virustotal.com/gui/file/57e7e142341b1b552ff207a5ede02e444694a74267d0d2443f6815985f1dd901/detection) |
+| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.1.4/Rogue_Duelist_All_In_One_3.1.4.zip) | `86890b99d1291a60613bdc1abd5319bab6709665c0ee6b9fea8c1e4a6180293f` | [Installer](https://www.virustotal.com/gui/file/86890b99d1291a60613bdc1abd5319bab6709665c0ee6b9fea8c1e4a6180293f/detection) |
+| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.4/All-in-One-Offline-3.1.4.zip) | `b8d0d40da1a8df608f4e2944746da8588bcae2a51caa42f8662bc313e3fb40fe` | [Offline](https://www.virustotal.com/gui/file/b8d0d40da1a8df608f4e2944746da8588bcae2a51caa42f8662bc313e3fb40fe/detection) |
 
 VirusTotal reports may be unavailable.
 
@@ -69,13 +69,13 @@ VirusTotal reports may be unavailable.
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.1.3](https://www.virustotal.com/gui/file/ad7372d11fdd5447b4d7de3d95d33c84c35a44f24b676d595519cf33f095e826/detection) |
-| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.22](https://www.virustotal.com/gui/file/4661f6ec981a8b409f80c42c7d3858586cf50efdf46331a186fff8de1c7be432/detection) |
+| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.1.4](https://www.virustotal.com/gui/file/86890b99d1291a60613bdc1abd5319bab6709665c0ee6b9fea8c1e4a6180293f/detection) |
+| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.23](https://www.virustotal.com/gui/file/d26534c9736218c5c9499c298722ca20820700c7541663fbe2a913fab0d957e8/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.5](https://www.virustotal.com/gui/file/bd4ae29c2c6f940c26e2c6822cead5a1b57bf60eb01b5613be29d3e1bcc0a0c5/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 125 modded duelists, 354 playable decks, 8,199 non-token cards, 871 relic entries and 720 packs. The Custom Duelists option below VRAINS includes ten custom duelists and requires all five eras. It starts enabled.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 125 modded duelists, 354 playable decks, 8,199 non-token cards, 876 relic entries and 720 packs. The Custom Duelists option below VRAINS includes ten custom duelists and requires all five eras. It starts enabled.
 
 | Setting | What changes |
 | --- | --- |
@@ -102,14 +102,14 @@ Use **Settings → Display → Language** for English, German, Spanish, French, 
 
 **[Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility)** is optional. Use it when combining All-in-One with other mods that share cards, relics, characters or packs. It loads after All-in-One automatically. Restart in modded mode after changing modules and let setup finish before playing. Open **Mods → Mod conflicts** to compare versions or choose priorities. Leave the originals disabled when the helper creates **[Auto]** copies. Before removing the helper, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
 
-## One-time language setup for Rogue Duelist 0.2.71
+## One-time language setup for Rogue Duelist 0.2.73
 
 If your preferred language already restores correctly, update as usual. If you are setting up a different language for the first time or see **`relicTranslations is not defined`** while restoring the campaign, follow these steps.
 
 1. Start the game with mods disabled. If the game skips mods after a failed start, choose **Continue**. Keep your mods and saves.
 2. Open **Settings → Display → Language** and select **English**.
 3. Update using either method above. Enable it, renew code trust when prompted and restart in modded mode. If you use both mods, update both before restarting.
-4. **With All-in-One 3.1.3 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and All-in-One automatically restores your choice.
+4. **With All-in-One 3.1.4 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and All-in-One automatically restores your choice.
 
 **Using Ultimate Mod Compatibility without All-in-One?** The automatic language restore is part of All-in-One. If you encounter this error with UMC alone, keep the game in English until the game loader is fixed.
 
@@ -118,6 +118,15 @@ If your preferred language already restores correctly, update as usual. If you a
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### All-in-One
+
+#### 3.1.4 — 2026-12-30
+
+- Added five starting relics, revised duelist loadouts and adjusted card availability and rarity in 12 packs.
+- Updated 1,448 English card descriptions and corrected translations, including Portuguese targeting, timing and costs.
+- Fixed Sunseed and Sunvine effects. Elemental HERO Glow Neos now applies its follow-up effect only if it destroys the target.
+- Fixed sleeves covering revealed cards, improved Tribute and Link Material prompts and restored missing phase triggers in Chain sometimes.
+- Anime HD now includes 10,522 full card images. HD downloads resume in smaller steps. You can use a local Normal HD file without installing it. On iOS and iPadOS, switch between installed styles one at a time.
+- Relic offers now take more deck themes into account. Updated The Three Emperors and Ccapac's Strike.
 
 #### 3.1.3 — 2026-12-29
 
