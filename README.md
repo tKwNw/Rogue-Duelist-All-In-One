@@ -1,47 +1,49 @@
-# Rogue Duelist All-in-One
+# Rogue Duelist Expanded
+
+Formerly All-in-One. Update the existing installation to keep your settings and add-ons. Approve the updated code in Mods if prompted.
 
 > [!WARNING]
-> **All-in-One includes Universal CPU Overhaul and enables it by default. Do not load both mods together.** If you use All-in-One, disable the standalone CPU mod in Mods and restart the game.
+> **Rogue Duelist Expanded includes Universal CPU Overhaul and enables it by default. Do not load both mods together.** If you use Rogue Duelist Expanded, disable the standalone CPU mod in Mods and restart the game.
 
 A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Relics, Adaptive Shop and optional CPU improvements.
 
-[Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-All-In-One/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
+[Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-Expanded/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-**All-in-One 3.1.5 for Rogue Duelist 0.2.74**
+**Rogue Duelist Expanded 4.0.0 for Rogue Duelist 0.2.74**
 
-[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (281.8 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.5/All-in-One-Offline-3.1.5.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/v3.1.5) · [Changelog](#changelog)
+[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (281.9 MB)](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.0/All-in-One-Offline-4.0.0.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/tag/v4.0.0) · [Changelog](#changelog)
 
-[English](guides/3.1.5/en.md) · [Deutsch](guides/3.1.5/de.md) · [Español](guides/3.1.5/es.md) · [Français](guides/3.1.5/fr.md) · [Italiano](guides/3.1.5/it.md) · [日本語](guides/3.1.5/ja.md) · [한국어](guides/3.1.5/ko.md) · [Português (Brasil)](guides/3.1.5/pt.md)
+[English](guides/4.0.0/en.md) · [Deutsch](guides/4.0.0/de.md) · [Español](guides/4.0.0/es.md) · [Français](guides/4.0.0/fr.md) · [Italiano](guides/4.0.0/it.md) · [日本語](guides/4.0.0/ja.md) · [한국어](guides/4.0.0/ko.md) · [Português (Brasil)](guides/4.0.0/pt.md)
 
-Choose one installation method. Both include the same gameplay and can play Tag Duels together. Back up your saves before updating. Keep the 281.8 MB offline ZIP if you plan to repair artwork or change quality without a connection.
+Choose one installation method. Both include the same gameplay and can play Tag Duels together. Back up your saves before updating. Keep the 281.9 MB offline ZIP if you plan to repair artwork or change quality without a connection.
 
 ## Install from GitHub
 
 1. Open **Mods**, paste the repository address below and choose **Install from link**.
-2. Review the mod and approve the code if you trust it. Enable All-in-One, restart and choose **Start modded**.
+2. Review the mod and approve the code if you trust it. Enable Rogue Duelist Expanded, restart and choose **Start modded**.
 3. Confirm your device and artwork quality. Compact artwork is included. Stay online to download HD artwork. Restart when prompted.
 
 ```text
-https://github.com/tKwNw/Rogue-Duelist-All-In-One
+https://github.com/tKwNw/Rogue-Duelist-Expanded
 ```
 
 The GitHub installer is 88.5 MB. If an HD download fails, you can play with Compact artwork. The installer retries HD on the next launch.
 
 ## Install offline
 
-1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.5/All-in-One-Offline-3.1.5.zip). Leave it zipped. The GitHub source archives do not contain the installer.
-2. Open **Mods → Install a mod…** and select **All-in-One-Offline-3.1.5.zip**.
-3. Review code trust, enable All-in-One, restart and choose **Start modded**. Confirm your device and restart when prompted.
+1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.0/All-in-One-Offline-4.0.0.zip). Leave it zipped. The GitHub source archives do not contain the installer.
+2. Open **Mods → Install a mod…** and select **All-in-One-Offline-4.0.0.zip**.
+3. Review code trust, enable Rogue Duelist Expanded, restart and choose **Start modded**. Confirm your device and restart when prompted.
 
 Both image sizes are included. Keep the ZIP for offline repairs or changes to artwork quality.
 
 ## Optional HD card artwork
 
-**Manual HD downloads** · [Normal HD (normal.rdhd, 906.42 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/hd-artwork-packs/normal.rdhd) · [Anime HD (anime-v2.rdhd, 787.03 MB)](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/hd-artwork-packs/anime-v2.rdhd)
+**Manual HD downloads** · [Normal HD (normal.rdhd, 906.42 MB)](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/hd-artwork-packs/normal.rdhd) · [Anime HD (anime-v2.rdhd, 787.03 MB)](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/hd-artwork-packs/anime-v2.rdhd)
 
-Save either file or both. In **Mods → All-in-One → Options**, choose **Import local .rdhd file** under the matching style. Select the downloaded file and keep the menu open until the import finishes. Restart the game after importing. [HD Artwork Packs and checksums](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/tag/hd-artwork-packs)
+Save either file or both. In **Mods → Rogue Duelist Expanded → Options**, choose **Import local .rdhd file** under the matching style. Select the downloaded file and keep the menu open until the import finishes. Restart the game after importing. [HD Artwork Packs and checksums](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/tag/hd-artwork-packs)
 
-Open All-in-One’s mod options and choose **Normal style • HD cards** (906.42 MB), **Anime style • HD artwork** (787.03 MB), or both (1.69 GB). Normal HD covers 10,336 cards. Anime HD contains 10,522 full card images. On iOS and iPadOS, install one style at a time. You can also select a local normal.rdhd file to use it for the current session without installing it. These optional downloads are separate from the installer’s artwork quality setting and the offline ZIP.
+Open Rogue Duelist Expanded’s mod options and choose **Normal style • HD cards** (906.42 MB), **Anime style • HD artwork** (787.03 MB), or both (1.69 GB). Normal HD covers 10,336 cards. Anime HD contains 10,522 full card images. On iOS and iPadOS, install one style at a time. You can also select a local normal.rdhd file to use it for the current session without installing it. These optional downloads are separate from the installer’s artwork quality setting and the offline ZIP.
 
 Keep the menu open during the transfer. You can pause and resume later. Restart the game to refresh cards already displayed. To use Anime HD, select the anime card style in the game settings. You can remove either pack independently.
 
@@ -58,8 +60,8 @@ Keep the menu open during the transfer. You can pause and resume later. Restart 
 
 | Package | SHA-256 | VirusTotal lookup |
 | --- | --- | --- |
-| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/v3.1.5/Rogue_Duelist_All_In_One_3.1.5.zip) | `4b460d66a2247a6950679203d6d67ece2e6737bc33e64a00fe1f6b45769bd57b` | [Installer](https://www.virustotal.com/gui/file/4b460d66a2247a6950679203d6d67ece2e6737bc33e64a00fe1f6b45769bd57b/detection) |
-| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-All-In-One/releases/download/offline-v3.1.5/All-in-One-Offline-3.1.5.zip) | `75571ac42259da2572f1facff15b868c8515b88d420c1c5bef7b8c17d7eef293` | [Offline](https://www.virustotal.com/gui/file/75571ac42259da2572f1facff15b868c8515b88d420c1c5bef7b8c17d7eef293/detection) |
+| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/v4.0.0/Rogue_Duelist_All_In_One_4.0.0.zip) | `2942aaaa31cce6c9d1763c3efa5c7f603b1b4f007ddb194e87a3ea27d810b813` | [Installer](https://www.virustotal.com/gui/file/2942aaaa31cce6c9d1763c3efa5c7f603b1b4f007ddb194e87a3ea27d810b813/detection) |
+| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.0/All-in-One-Offline-4.0.0.zip) | `fedc1d58acc5b4f0ccaab20c900dd987b5ecf2f8c88952b5699c29a6df4369bc` | [Offline](https://www.virustotal.com/gui/file/fedc1d58acc5b4f0ccaab20c900dd987b5ecf2f8c88952b5699c29a6df4369bc/detection) |
 
 VirusTotal reports may be unavailable.
 
@@ -69,8 +71,8 @@ VirusTotal reports may be unavailable.
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [All-in-One](https://github.com/tKwNw/Rogue-Duelist-All-In-One) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v3.1.5](https://www.virustotal.com/gui/file/4b460d66a2247a6950679203d6d67ece2e6737bc33e64a00fe1f6b45769bd57b/detection) |
-| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without All-in-One. | [v1.1.23](https://www.virustotal.com/gui/file/d26534c9736218c5c9499c298722ca20820700c7541663fbe2a913fab0d957e8/detection) |
+| [Rogue Duelist Expanded](https://github.com/tKwNw/Rogue-Duelist-Expanded) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v4.0.0](https://www.virustotal.com/gui/file/2942aaaa31cce6c9d1763c3efa5c7f603b1b4f007ddb194e87a3ea27d810b813/detection) |
+| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without Rogue Duelist Expanded. | [v1.1.23](https://www.virustotal.com/gui/file/d26534c9736218c5c9499c298722ca20820700c7541663fbe2a913fab0d957e8/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.5](https://www.virustotal.com/gui/file/bd4ae29c2c6f940c26e2c6822cead5a1b57bf60eb01b5613be29d3e1bcc0a0c5/detection) |
 
 ## How it works
@@ -92,7 +94,7 @@ Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring
 
 If a slot says **Saved run unavailable**, check the mods, eras and duelists you used when you started it. Restore those settings and restart before trying to resume.
 
-To discard a run, open **Mods → All-in-One → Options → Erase ongoing runs** from the title screen. Select one or more solo slots and confirm. **This clears the selected slots and their in-game backup copies permanently.** Keep an external backup if you might want to recover a run. Tag Duel saves, unlocks and settings are preserved.
+To discard a run, open **Mods → Rogue Duelist Expanded → Options → Erase ongoing runs** from the title screen. Select one or more solo slots and confirm. **This clears the selected slots and their in-game backup copies permanently.** Keep an external backup if you might want to recover a run. Tag Duel saves, unlocks and settings are preserved.
 
 Use **Settings → Display → Language** for English, German, Spanish, French, Italian, Japanese, Korean or Brazilian Portuguese. Translations are unofficial and AI-assisted.
 
@@ -100,7 +102,7 @@ Use **Settings → Display → Language** for English, German, Spanish, French, 
 
 **Universal CPU Overhaul** works with vanilla and compatible custom duelists. It plans summons, keeps materials for follow-up plays and weighs removal, defense and deck-out risk. It leaves deck lists unchanged.
 
-**[Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility)** is optional. Use it when combining All-in-One with other mods that share cards, relics, characters or packs. It loads after All-in-One automatically. Restart in modded mode after changing modules and let setup finish before playing. Open **Mods → Mod conflicts** to compare versions or choose priorities. Leave the originals disabled when the helper creates **[Auto]** copies. Before removing the helper, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
+**[Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility)** is optional. Use it when combining Rogue Duelist Expanded with other mods that share cards, relics, characters or packs. It loads after Rogue Duelist Expanded automatically. Restart in modded mode after changing modules and let setup finish before playing. Open **Mods → Mod conflicts** to compare versions or choose priorities. Leave the originals disabled when the helper creates **[Auto]** copies. Before removing the helper, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
 
 ## One-time language setup for Rogue Duelist 0.2.74
 
@@ -109,15 +111,21 @@ If your preferred language already restores correctly, update as usual. If you a
 1. Start the game with mods disabled. If the game skips mods after a failed start, choose **Continue**. Keep your mods and saves.
 2. Open **Settings → Display → Language** and select **English**.
 3. Update using either method above. Enable it, renew code trust when prompted and restart in modded mode. If you use both mods, update both before restarting.
-4. **With All-in-One 3.1.5 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and All-in-One automatically restores your choice.
+4. **With Rogue Duelist Expanded 4.0.0 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and Rogue Duelist Expanded automatically restores your choice.
 
-**Using Ultimate Mod Compatibility without All-in-One?** The automatic language restore is part of All-in-One. If you encounter this error with UMC alone, keep the game in English until the game loader is fixed.
+**Using Ultimate Mod Compatibility without Rogue Duelist Expanded?** The automatic language restore is part of Rogue Duelist Expanded. If you encounter this error with UMC alone, keep the game in English until the game loader is fixed.
 
 ## Changelog
 
 Release history from the bundled mod manifests, newest first within each mod.
 
-### All-in-One
+### Rogue Duelist Expanded
+
+#### 4.0.0 — 2026-12-31
+
+- All-in-One is now Rogue Duelist Expanded. Update your existing installation to keep your settings and add-ons.
+- The CPU makes better use of relics on both sides of the field. With Millennium Puzzlebox, it can now use more of your deck’s combos and Pendulum Summons.
+- Fixed the display of face-up cards in the Extra Monster Zones when using anime-style card frames.
 
 #### 3.1.5 — 2026-12-31
 
