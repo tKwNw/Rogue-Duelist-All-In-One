@@ -1,5 +1,5 @@
 MOD MAKER COMPANION
-Rogue Duelist   /   All-in-One
+Rogue Duelist Expanded
 
 Extract this folder and open Mod-Maker-Companion.html in a current
 desktop Chrome or Edge browser. The HTML works alone. It does not
@@ -8,7 +8,7 @@ Pages for public catalog updates when connected. Project files stay
 on your device. Without a connection it uses the last cached catalog
 or the included version. Browser storage may be unavailable for local
 files. Download a fresh copy for guaranteed offline use from
-https://tkwnw.github.io/Rogue-Duelist-All-In-One/Mod-Maker-Companion.zip
+https://tkwnw.github.io/Rogue-Duelist-Expanded/Mod-Maker-Companion.zip
 
 The offline catalog loads automatically. Use the same version throughout.
 The separate online editor is https://mod-maker.ygo-rogue.pages.dev/
@@ -16,13 +16,13 @@ The separate online editor is https://mod-maker.ygo-rogue.pages.dev/
 MAKE A PROJECT
 
 1. Check the included catalog version. For another version, select
-   your All-in-One ZIP in step 1. Otherwise go straight to step 2.
+   your Rogue Duelist Expanded ZIP in step 1. Otherwise go straight to step 2.
 2. For a fast first project, paste this into the optional name filter
 
    Superheavy Samurai, Rail Switch, The Duelist Genesis
 
    With All-in-One 3.1.4 this brings in 129 cards, one pack and one
-   relic. A pack includes its All-in-One cards. Use English names.
+   relic. A pack includes its Rogue Duelist Expanded cards. Use English names.
    Categories work too. Use GX + Relics for GX relics, or separate
    searches with commas. Duelists includes playable references with
    placeholder portraits and starting content.
@@ -41,7 +41,7 @@ MAKE A PROJECT
 7. Return to the companion. Use the same catalog and select the
    editor export. Enable existing entry edits if you changed catalog
    records. Review the list of files and edits before saving.
-8. Install and test only the finished -addon.zip with All-in-One.
+8. Install and test only the finished -addon.zip with Rogue Duelist Expanded.
    Tell players which eras, modules and version you used. Share only
    the finished add-on with players. Share the HTML with other creators.
 
@@ -52,10 +52,10 @@ the references. For continued editing, prefer your saved editor ZIP.
 Existing explicit change patches are kept. They may not be shown on
 the reference entry. Editing the same row twice can cause a conflict.
 
-When an imported card matches an All-in-One ID and name, the Companion
-uses one All-in-One reference, even outside the filter. Enable the
+When an imported card matches a Rogue Duelist Expanded ID and name, the Companion
+uses one Rogue Duelist Expanded reference, even outside the filter. Enable the
 corresponding modules in the game. Review reported differences before
-saving. Shared art and definitions come from All-in-One. Keep imported
+saving. Shared art and definitions come from Rogue Duelist Expanded. Keep imported
 Lua scripts only if you trust them and want their effect overrides.
 New cards retain their files. The original ZIP stays unchanged.
 
@@ -63,13 +63,13 @@ The Companion moves shared cards' booster assignments to packs.json
 and applies deck assignments to bundled .ydk files. Include any external
 deck targeted this way. Conflicting names, repeated IDs within the input
 and overlapping pack, relic or duelist IDs still require manual review.
-Install the finished add-on alongside All-in-One in place of the original
+Install the finished add-on alongside Rogue Duelist Expanded in place of the original
 standalone mod.
 
 LIMITS
 
 * This is a reference catalog for cards, packs and relics. It does not
-  simulate the game or expose All-in-One script implementations.
+  simulate the game or expose Rogue Duelist Expanded script implementations.
   Reference relic scripts contain comments. The filter marker also
   contains only a comment. Keep those files in the editor project.
 * Never delete or renumber reference entries. Clearing a field by

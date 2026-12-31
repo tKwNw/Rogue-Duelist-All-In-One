@@ -8,7 +8,7 @@ on:
 permissions: {}
 jobs:
   notify:
-    if: github.repository == 'tKwNw/Rogue-Duelist-All-In-One' && (github.event_name == 'workflow_dispatch' || (!github.event.release.draft && !github.event.release.prerelease))
+    if: github.repository == 'tKwNw/Rogue-Duelist-Expanded' && (github.event_name == 'workflow_dispatch' || (!github.event.release.draft && !github.event.release.prerelease))
     runs-on: ubuntu-24.04
     steps:
       - name: Request a refresh from the latest stable release

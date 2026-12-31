@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'tKwNw/Rogue-Duelist-All-In-One' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    if: github.repository == 'tKwNw/Rogue-Duelist-Expanded' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     outputs:
@@ -29,7 +29,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Select latest stable All-in-One
+      - name: Select latest stable Rogue Duelist Expanded
         id: source
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,7 +39,7 @@ jobs:
           name=$(python3 companion/build.py release.json)
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
             digest=$(jq -r --arg name "$name" '.assets[] | select(.name == $name) | .digest' release.json)
-            live=$(curl -fsSL --max-time 20 'https://tkwnw.github.io/Rogue-Duelist-All-In-One/version.json' | jq -r 'select(.offline and .catalog) | .digest' || true)
+            live=$(curl -fsSL --max-time 20 'https://tkwnw.github.io/Rogue-Duelist-Expanded/version.json' | jq -r 'select(.offline and .catalog) | .digest' || true)
             if [[ "$digest" == "$live" ]]; then
               echo "Already current"
               exit 0

@@ -120,7 +120,7 @@ function manifest(m){
 }
 async function catalog(file){
  const z=await archive(file),m=await z.json('mod.json')
- need(m.id===aio,'Select the All-in-One ZIP (rd-complete-collection).')
+ need(m.id===aio,'Select the Rogue Duelist Expanded ZIP (rd-complete-collection).')
  const tables=new Map(),modules=new WeakMap()
  const masks=z.entries.has('rd-modules/map.json')?(await z.json('rd-modules/map.json')).masks:{}
  for(const [path,key] of sections){
@@ -275,7 +275,7 @@ function reuseCards(base,files,report,review,keepScripts){
  }
  if(shared.length){
   patch.add=fresh
-  report.push(shared.length+' shared cards use All-in-One definitions and art. '+fresh.length+' new cards kept.',
+  report.push(shared.length+' shared cards use Rogue Duelist Expanded definitions and art. '+fresh.length+' new cards kept.',
    placements+' booster assignments preserved. '+scripts+' shared scripts '+(keepScripts?'kept as overrides.':'excluded.'),
    review.length?review.length+' shared cards have differences. Review below before saving.':'No differing card fields detected.')
  }
@@ -288,7 +288,7 @@ async function working(base,m,existing,filter='',overrides={},report=[],review=[
  if(existing){
   const z=await archive(existing)
   const original=await z.json('mod.json')
-  need(original.id!==aio,'Select your own add-on here. All-in-One goes in step 1.')
+  need(original.id!==aio,'Select your own add-on here. Rogue Duelist Expanded goes in step 1.')
   files.set('mod.json',manifest({...original,...overrides}))
   for(const path of z.entries.keys())if(path!=='mod.json'&&!base.tables.has(path))files.set(path,await z.read(path))
   for(const [path,key] of sections)if(z.entries.has(path)){
@@ -354,7 +354,7 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
  let legacy=false,shared=[]
  if(z.entries.has(marker)){
   const meta=JSON.parse(dec.decode(await z.read(marker)).trim().replace(/^--\s*/,''))
-  need(meta.version===base.version,'Choose All-in-One '+meta.version+' to match this project.')
+  need(meta.version===base.version,'Choose Rogue Duelist Expanded '+meta.version+' to match this project.')
   filter=meta.filter
   legacy=!meta.schema
   shared=meta.shared||[]
@@ -370,7 +370,7 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
   if(!matched){
    for(const path of z.entries.keys())if(path!=='mod.json')files.set(path,await z.read(path))
    report.push('Standalone mod detected. All original content files are preserved.')
-   report.push('Saving this add-on makes All-in-One a required mod.')
+   report.push('Saving this add-on makes Rogue Duelist Expanded a required mod.')
    return {files,report,edits,warnings,m,standalone:true}
   }
  }
@@ -414,7 +414,7 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
    edits.push(label+' · '+entry.name+' ('+id+') · '+Object.keys(diff).join(', '))
   }
   const missing=table.size-skipped-modified
-  need(!missing,'Missing '+missing+' reference '+label+'. Restore the original rows and IDs, and check the All-in-One version.')
+  need(!missing,'Missing '+missing+' reference '+label+'. Restore the original rows and IDs, and check the Rogue Duelist Expanded version.')
   need(modified<=Math.max(50,table.size*.1),'Many changes to '+label+'. Try references only, or supply an untouched editor export for comparison.')
   if(!out.add.length)delete out.add
   if(!Object.keys(out.change).length)delete out.change
