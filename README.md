@@ -9,13 +9,13 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-Expanded/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-**Rogue Duelist Expanded 4.0.0 for Rogue Duelist 0.2.74**
+**Rogue Duelist Expanded 4.0.1 for Rogue Duelist 0.2.74**
 
-[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (281.9 MB)](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.0/All-in-One-Offline-4.0.0.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/tag/v4.0.0) · [Changelog](#changelog)
+[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (296.4 MB)](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.1/All-in-One-Offline-4.0.1.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/tag/v4.0.1) · [Changelog](#changelog)
 
-[English](guides/4.0.0/en.md) · [Deutsch](guides/4.0.0/de.md) · [Español](guides/4.0.0/es.md) · [Français](guides/4.0.0/fr.md) · [Italiano](guides/4.0.0/it.md) · [日本語](guides/4.0.0/ja.md) · [한국어](guides/4.0.0/ko.md) · [Português (Brasil)](guides/4.0.0/pt.md)
+[English](guides/4.0.1/en.md) · [Deutsch](guides/4.0.1/de.md) · [Español](guides/4.0.1/es.md) · [Français](guides/4.0.1/fr.md) · [Italiano](guides/4.0.1/it.md) · [日本語](guides/4.0.1/ja.md) · [한국어](guides/4.0.1/ko.md) · [Português (Brasil)](guides/4.0.1/pt.md)
 
-Choose one installation method. Both include the same gameplay and can play Tag Duels together. Back up your saves before updating. Keep the 281.9 MB offline ZIP if you plan to repair artwork or change quality without a connection.
+Choose one installation method. Both include the same gameplay and can play Tag Duels together. Back up your saves before updating. Keep the 296.4 MB offline ZIP if you plan to repair artwork or change quality without a connection.
 
 ## Install from GitHub
 
@@ -27,12 +27,12 @@ Choose one installation method. Both include the same gameplay and can play Tag 
 https://github.com/tKwNw/Rogue-Duelist-Expanded
 ```
 
-The GitHub installer is 88.5 MB. If an HD download fails, you can play with Compact artwork. The installer retries HD on the next launch.
+The GitHub installer is 97.4 MB. If an HD download fails, you can play with Compact artwork. The installer retries HD on the next launch.
 
 ## Install offline
 
-1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.0/All-in-One-Offline-4.0.0.zip). Leave it zipped. The GitHub source archives do not contain the installer.
-2. Open **Mods → Install a mod…** and select **All-in-One-Offline-4.0.0.zip**.
+1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.1/All-in-One-Offline-4.0.1.zip). Leave it zipped. The GitHub source archives do not contain the installer.
+2. Open **Mods → Install a mod…** and select **All-in-One-Offline-4.0.1.zip**.
 3. Review code trust, enable Rogue Duelist Expanded, restart and choose **Start modded**. Confirm your device and restart when prompted.
 
 Both image sizes are included. Keep the ZIP for offline repairs or changes to artwork quality.
@@ -60,8 +60,8 @@ Keep the menu open during the transfer. You can pause and resume later. Restart 
 
 | Package | SHA-256 | VirusTotal lookup |
 | --- | --- | --- |
-| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/v4.0.0/Rogue_Duelist_All_In_One_4.0.0.zip) | `2942aaaa31cce6c9d1763c3efa5c7f603b1b4f007ddb194e87a3ea27d810b813` | [Installer](https://www.virustotal.com/gui/file/2942aaaa31cce6c9d1763c3efa5c7f603b1b4f007ddb194e87a3ea27d810b813/detection) |
-| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.0/All-in-One-Offline-4.0.0.zip) | `fedc1d58acc5b4f0ccaab20c900dd987b5ecf2f8c88952b5699c29a6df4369bc` | [Offline](https://www.virustotal.com/gui/file/fedc1d58acc5b4f0ccaab20c900dd987b5ecf2f8c88952b5699c29a6df4369bc/detection) |
+| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/v4.0.1/Rogue_Duelist_All_In_One_4.0.1.zip) | `6c00d41c4460e4ad79d7b6dcca010d716f16a3d4e846144b21d6ccc9a98c6c33` | [Installer](https://www.virustotal.com/gui/file/6c00d41c4460e4ad79d7b6dcca010d716f16a3d4e846144b21d6ccc9a98c6c33/detection) |
+| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.1/All-in-One-Offline-4.0.1.zip) | `c87e6f3b59011b5299d82b1e562d13a7e8696c69126762e6a1a1b63e18bd5e48` | [Offline](https://www.virustotal.com/gui/file/c87e6f3b59011b5299d82b1e562d13a7e8696c69126762e6a1a1b63e18bd5e48/detection) |
 
 VirusTotal reports may be unavailable.
 
@@ -71,13 +71,13 @@ VirusTotal reports may be unavailable.
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [Rogue Duelist Expanded](https://github.com/tKwNw/Rogue-Duelist-Expanded) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v4.0.0](https://www.virustotal.com/gui/file/2942aaaa31cce6c9d1763c3efa5c7f603b1b4f007ddb194e87a3ea27d810b813/detection) |
-| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without Rogue Duelist Expanded. | [v1.1.23](https://www.virustotal.com/gui/file/d26534c9736218c5c9499c298722ca20820700c7541663fbe2a913fab0d957e8/detection) |
+| [Rogue Duelist Expanded](https://github.com/tKwNw/Rogue-Duelist-Expanded) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v4.0.1](https://www.virustotal.com/gui/file/6c00d41c4460e4ad79d7b6dcca010d716f16a3d4e846144b21d6ccc9a98c6c33/detection) |
+| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without Rogue Duelist Expanded. | [v1.1.24](https://www.virustotal.com/gui/file/cdd05acdebeb95759a7bd28464337b8b78f3da34dc213baaa7f6c5f94db40cbf/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.5](https://www.virustotal.com/gui/file/bd4ae29c2c6f940c26e2c6822cead5a1b57bf60eb01b5613be29d3e1bcc0a0c5/detection) |
 
 ## How it works
 
-Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 125 modded duelists, 354 playable decks, 8,199 non-token cards, 886 relic entries and 720 packs. The Custom Duelists option below VRAINS includes ten custom duelists and requires all five eras. It starts enabled.
+Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring cards, themed opponents, packs, relics and achievements. With every module active the package includes 140 modded duelists, 369 playable decks, 8,199 non-token cards, 914 relic entries and 735 packs. The Custom Duelists option below VRAINS includes 25 custom duelists and requires all five eras. It starts enabled.
 
 | Setting | What changes |
 | --- | --- |
@@ -111,7 +111,7 @@ If your preferred language already restores correctly, update as usual. If you a
 1. Start the game with mods disabled. If the game skips mods after a failed start, choose **Continue**. Keep your mods and saves.
 2. Open **Settings → Display → Language** and select **English**.
 3. Update using either method above. Enable it, renew code trust when prompted and restart in modded mode. If you use both mods, update both before restarting.
-4. **With Rogue Duelist Expanded 4.0.0 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and Rogue Duelist Expanded automatically restores your choice.
+4. **With Rogue Duelist Expanded 4.0.1 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and Rogue Duelist Expanded automatically restores your choice.
 
 **Using Ultimate Mod Compatibility without Rogue Duelist Expanded?** The automatic language restore is part of Rogue Duelist Expanded. If you encounter this error with UMC alone, keep the game in English until the game loader is fixed.
 
@@ -120,6 +120,12 @@ If your preferred language already restores correctly, update as usual. If you a
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### Rogue Duelist Expanded
+
+#### 4.0.1 — 2027-01-01
+
+- Play as 15 new custom duelists in every era, each with a signature deck, booster pack and starting relic. All 25 custom duelists can now appear as opponents across four difficulty tiers.
+- Relic effects now resolve independently of the cards that carried them. Fixed missing reveals and restrictions that lasted too long or ended too soon.
+- The CPU makes better use of custom decks and relics on both sides. Fixed endless dice rolls and coin tosses with Divine Gambler, including Needle Wall when the opposing field is empty.
 
 #### 4.0.0 — 2026-12-31
 
