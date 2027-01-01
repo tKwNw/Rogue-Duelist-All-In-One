@@ -79,6 +79,52 @@ async function check(){
   await assert.rejects(api.finish(source,exported,{include:true}),/Unexpected reference/)
   partial.get(cards).add[0].name='Different card'
   await assert.rejects(api.finish(source,await api.zip(partial),{include:false}),/two names/)
+  const m={id:'assignment-test',name:'Assignments',version:'1.0.0'}
+  const filtered=await api.working(source,m,null,'=That Grass Looks Greener')
+  const pack={id:'TEST-PACK',name:'Test pack',common:[],rare:[]}
+  const deck='decks/Shared.ydk'
+  const assigned={...grass,packs:[{pack:pack.id,rarity:'Ultra Rare'}],decks:[{deck:'Shared',copies:2}]}
+  filtered.set(cards,{add:[assigned]})
+  filtered.set('packs.json',{add:[pack]})
+  filtered.set(deck,new TextEncoder().encode('#extra\n!side'))
+  const input=await api.zip(filtered)
+  const verify=async (file,include)=>{
+   const {files}=await api.finish(source,file,{include})
+   assert(!files.has(cards))
+   const booster=files.get('packs.json').add[0]
+   assert.deepEqual(booster.rare,[grass.id])
+   assert.deepEqual(booster.rarities[grass.id],['Ultra Rare'])
+   assert.equal(new TextDecoder().decode(files.get(deck)),'#main\n11110587\n11110587\n#extra\n!side')
+  }
+  await verify(input,false)
+  await verify(input,true)
+  filtered.get(cards).add[0]={...assigned,name:'Unrelated card'}
+  await assert.rejects(api.finish(source,await api.zip(filtered),{include:false}),/two names/)
+  filtered.get(cards).add[0]={...assigned,decks:[{deck:'Shared',section:'extra'}]}
+  await assert.rejects(api.finish(source,await api.zip(filtered),{include:false}),/Extra Deck/)
+  const standalone=new Map([['mod.json',m],[cards,{add:[assigned]}],['packs.json',{add:[pack]}],[deck,filtered.get(deck)]])
+  await verify(await api.zip(standalone),false)
+  await verify(await api.zip(await api.working(source,m,await api.zip(standalone),'Rail Switch')),false)
+  standalone.get(cards).add.push(assigned)
+  await assert.rejects(api.finish(source,await api.zip(standalone),{include:false}),/duplicate id/)
+  for(const path of ['packs.json','relics.json','characters.json']){
+   const row=source.tables.get(path).values().next().value
+   const sample=new Map([['mod.json',m],[path,{add:[row]}]])
+   const identical=await api.zip(sample)
+   assert(!(await api.finish(source,identical,{include:false})).files.has(path))
+   await api.working(source,m,identical,'Rail Switch')
+   sample.get(path).add[0]={...row,name:'Unrelated entry'}
+   const collision=await api.zip(sample)
+   await assert.rejects(api.finish(source,collision,{include:false}),/Conflicting/)
+   await assert.rejects(api.working(source,m,collision,'Rail Switch'),/Conflicting/)
+  }
+  const edits=await api.working(source,m,null,'=That Grass Looks Greener')
+  edits.set(cards,{add:[{...grass,desc:'Changed'}],change:{[grass.id]:{name:'New name'}}})
+  const patched=await api.finish(source,await api.zip(edits))
+  assert.deepEqual(patched.files.get(cards).change[grass.id],{name:'New name',desc:'Changed'})
+  edits.get(cards).change[grass.id].desc='Different'
+  await assert.rejects(api.finish(source,await api.zip(edits)),/Conflicting edits/)
+  console.log('Reference, collision, assignment and patch checks passed')
   console.log(result.report)
 }
 check().catch(error=>{console.error(error);process.exitCode=1})

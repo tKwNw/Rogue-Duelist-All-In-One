@@ -70,10 +70,10 @@ small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{curso
 <p>After editing your working ZIP in Mod Maker, choose its <strong>Export ZIP</strong> file here. To add the catalog to an existing mod, use step 2 first.</p>
 <label>Mod Maker export<input type="file" id="edited" accept=".zip"></label>
 <label><input type="checkbox" id="include"> Include edits to existing catalog entries</label>
-<small>Leave off for new content and references only. In a working project, cards outside the filter with matching IDs and names reuse Expanded definitions. Omitted references stay in Expanded. Enable to convert edited fields into patches.</small>
+<small>Leave off for new content and references only. Cards with matching IDs and names reuse Expanded definitions, even outside the filter. Pack and deck assignments are kept. Enable edits only with the original reference rows intact.</small>
 <details><summary>Editor compatibility</summary>
 <label>Optional untouched editor export<input type="file" id="clean" accept=".zip"></label>
-<small>If Mod Maker rewrites many fields, export a fresh project with no changes and use it here as the comparison copy.</small></details>
+<small>When including edits, if Mod Maker rewrites many fields, export a fresh project with no changes and use it here as the comparison copy.</small></details>
 <button id="build" disabled>Review add-on</button>
 </section>
 </div>
@@ -92,7 +92,7 @@ small{display:block;color:#a7bdcd;font-size:14px;margin:6px 0 14px}summary{curso
 <small>The working ZIP is for editing only. It has reference entries and comment-only relic scripts. Installing it or using Test in game may duplicate content. The editor can download thousands of pictures, so allow time for it to finish.</small>
 </section>
 <details><summary>What gets included?</summary>
-<p>The final ZIP requires <strong>rd-complete-collection</strong>. New content, project settings, explicit patches, scripts and custom files pass through. Review every file before distribution. Missing references block the build. Deleting a field from a reference does not remove it in the game.</p>
+<p>The final ZIP requires <strong>rd-complete-collection</strong>. New content, project settings, explicit patches, scripts and custom files pass through. Review every file before distribution. Missing references stay in Expanded. They block export only when existing entry edits are enabled. Deleting a field from a reference does not remove it in the game.</p>
 <p>Existing card pictures are excluded, including replacements. Relics preview card art where available, with a stand-in for custom icons. Preview art does not change in-game art. A custom relic script is included even with entry edits off. Test any effect overrides separately.</p>
 <p>Playable duelist references use a shared placeholder portrait. Their opponent decks and unlock rules stay in Rogue Duelist Expanded. If you duplicate a duelist, give the new one a unique ID and their own portrait.</p>
 <p>The full catalog spans all modules. A dependency does not activate every module. Include the required settings and tested Rogue Duelist Expanded version in your add-on instructions.</p>

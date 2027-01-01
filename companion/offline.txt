@@ -50,7 +50,7 @@ WORKING WITH EXISTING MODS
 Use Existing mod ZIP in step 2 to load a standalone project alongside
 the references. For continued editing, prefer your saved editor ZIP.
 Existing explicit change patches are kept. They may not be shown on
-the reference entry. Editing the same row twice can cause a conflict.
+the reference entry. Edits to different fields can coexist. Conflicting values for the same field require review.
 
 When an imported card matches a Rogue Duelist Expanded ID and name, the Companion
 uses one Rogue Duelist Expanded reference, even outside the filter. Enable the
@@ -62,7 +62,14 @@ New cards retain their files. The original ZIP stays unchanged.
 The Companion moves shared cards' booster assignments to packs.json
 and applies deck assignments to bundled .ydk files. Include any external
 deck targeted this way. Conflicting names, repeated IDs within the input
-and overlapping pack, relic or duelist IDs still require manual review.
+and different definitions for the same pack, relic or duelist ID require
+review. Identical entries can be reused.
+
+Step 3 also recognizes shared cards in exports without a project marker
+when existing entry edits are off. It preserves any included scripts.
+Check the list of effect overrides. Use step 2 to exclude shared card
+scripts when preparing a working ZIP. The untouched comparison ZIP
+applies only when including existing entry edits.
 Install the finished add-on alongside Rogue Duelist Expanded in place of the original
 standalone mod.
 
