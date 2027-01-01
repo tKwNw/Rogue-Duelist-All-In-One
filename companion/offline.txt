@@ -72,7 +72,10 @@ LIMITS
   simulate the game or expose Rogue Duelist Expanded script implementations.
   Reference relic scripts contain comments. The filter marker also
   contains only a comment. Keep those files in the editor project.
-* Never delete or renumber reference entries. Clearing a field by
+* With edits off, working projects can omit references. Cards added
+  outside the filter reuse Expanded definitions when ID and name match.
+  Review differences before saving. Enable edits only with the original
+  references intact. Never renumber them. Clearing a field by
   deleting it does not create a reset patch. Edits to existing card
   artwork are excluded with the automatically fetched pictures.
 * The checkbox governs changes to reference rows. New records,

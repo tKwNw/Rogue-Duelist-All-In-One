@@ -275,7 +275,7 @@ function reuseCards(base,files,report,review,keepScripts){
  }
  if(shared.length){
   patch.add=fresh
-  report.push(shared.length+' shared cards use Rogue Duelist Expanded definitions and art. '+fresh.length+' new cards kept.',
+  report.push(shared.length+' shared cards use Rogue Duelist Expanded definitions and art.'+(fresh.length?' '+fresh.length+' new cards kept.':''),
    placements+' booster assignments preserved. '+scripts+' shared scripts '+(keepScripts?'kept as overrides.':'excluded.'),
    review.length?review.length+' shared cards have differences. Review below before saving.':'No differing card fields detected.')
  }
@@ -378,6 +378,10 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
  const filteredCards=new Set(selected.get(cardPath).keys())
  includeShared(base,selected,shared)
  need([...selected.values()].some(t=>t.size),'No catalog entries match this filter.')
+ // A filtered editor export can omit borrowed rows and add catalog cards.
+ // Only reconcile marked projects when no catalog edits were requested.
+ const referencesOnly=z.entries.has(marker)&&!include
+ const extraCards=[]
  let art=0,ignored=0
  for(const [path,key,label] of sections){
   const source=selected.get(path),data=z.entries.has(path)?await z.json(path):{}
@@ -392,6 +396,9 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
   for(const [id,entry] of rows){
    const original=table.get(id)
    if(!original){
+    if(referencesOnly&&path===cardPath&&base.tables.get(path).has(id)){
+     extraCards.push(entry);continue
+    }
     need(!base.tables.get(path).has(id),'Unexpected reference '+id+' in '+label+'. Match the original project filter or choose a unique ID.')
     if(label==='duelists')need(entry.sprite!==portrait,'Choose your own portrait for '+entry.name+' before exporting.')
     out.add.push(entry);continue
@@ -414,7 +421,8 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
    edits.push(label+' · '+entry.name+' ('+id+') · '+Object.keys(diff).join(', '))
   }
   const missing=table.size-skipped-modified
-  need(!missing,'Missing '+missing+' reference '+label+'. Restore the original rows and IDs, and check the Rogue Duelist Expanded version.')
+  if(missing&&referencesOnly)warnings.push('Export omitted references in '+label+' ('+missing+')'+'. They remain in Rogue Duelist Expanded.')
+  else need(!missing,'Missing '+missing+' reference '+label+'. Restore the original rows and IDs, and check the Rogue Duelist Expanded version.')
   need(modified<=Math.max(50,table.size*.1),'Many changes to '+label+'. Try references only, or supply an untouched editor export for comparison.')
   if(!out.add.length)delete out.add
   if(!Object.keys(out.change).length)delete out.change
@@ -448,6 +456,17 @@ async function finish(base,file,{include=true,clean,filter=''}={}){
   }
   if(src)warnings.push('Overrides an existing file: '+path)
   files.set(path,await z.read(path))
+ }
+ if(extraCards.length){
+  // Resolve placements after packs and decks are loaded. Reuse the import
+  // name check and difference report without touching new card definitions.
+  const patch=files.get(cardPath)
+  files.set(cardPath,{add:extraCards})
+  const review=[]
+  reuseCards(base,files,report,review,true)
+  warnings.push(...review)
+  if(patch)files.set(cardPath,patch)
+  else files.delete(cardPath)
  }
  if(art)report.push('Skipped '+art+' reference card pictures.')
  if(ignored)warnings.push('Skipped differences in '+ignored+' reference rows. Enable edits to inspect them.')
