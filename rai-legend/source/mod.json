@@ -1,0 +1,11 @@
+{
+ "format": 1,
+ "id": "rai-legend",
+ "name": "Rai Legend",
+ "version": "1.2.0",
+ "game": "0.2.62",
+ "description": "Adds Rai Legend, a Pendulum duelist. Requires All-in-One with ARC-V enabled.",
+ "requires": [
+  "rd-complete-collection"
+ ]
+}

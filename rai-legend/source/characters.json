@@ -1,0 +1,35 @@
+{
+ "add": [
+  {
+   "key": "rai-legend",
+   "name": "Rai Legend",
+   "pack": "PERSONAL-RAI-LEGEND",
+   "sprite": "rai-legend/portrait.png",
+   "playable": true,
+   "opponent_only": false,
+   "theme": "Pendulum / Odd-Eyes / Blue-Eyes",
+   "race": "Dragon",
+   "attribute": "DARK",
+   "color": "#6a3fb5",
+   "cards": [
+    "Odd-Eyes Pendulum Dragon",
+    "Performapal Skullcrobat Joker",
+    "Performapal Pendulum Sorcerer",
+    "Performapal Sword Fish",
+    "Hippo Carnival",
+    "Blue-Eyes White Dragon",
+    "Maiden with Eyes of Blue",
+    "Sage with Eyes of Blue",
+    "The White Stone of Ancients"
+   ],
+   "starting_packs": [
+    "PERSONAL-RAI-LEGEND",
+    "PERSONAL-RAI-LEGEND",
+    "RD-ARCV-MP16",
+    "RD-MYSTERY-ARCV"
+   ],
+   "starting_relic": "rai_legend_call",
+   "loadout_name": "Legend Pendulum"
+  }
+ ]
+}

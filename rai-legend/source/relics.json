@@ -1,0 +1,12 @@
+{
+ "add": [
+  {
+   "key": "rai_legend_call",
+   "name": "Legend's Call",
+   "description": "Once per Duel, at the start of your first Main Phase 1, add up to 2 Pendulum Monsters from your Deck to your hand.",
+   "art": 16178681,
+   "tag": "other",
+   "price": 150
+  }
+ ]
+}
