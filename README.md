@@ -9,11 +9,11 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-Expanded/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-**Rogue Duelist Expanded 4.0.1 for Rogue Duelist 0.2.74**
+**Rogue Duelist Expanded 4.0.2 for Rogue Duelist 0.2.74**
 
-[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (296.4 MB)](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.1/All-in-One-Offline-4.0.1.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/tag/v4.0.1) · [Changelog](#changelog)
+[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (296.4 MB)](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.2/All-in-One-Offline-4.0.2.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/tag/v4.0.2) · [Changelog](#changelog)
 
-[English](guides/4.0.1/en.md) · [Deutsch](guides/4.0.1/de.md) · [Español](guides/4.0.1/es.md) · [Français](guides/4.0.1/fr.md) · [Italiano](guides/4.0.1/it.md) · [日本語](guides/4.0.1/ja.md) · [한국어](guides/4.0.1/ko.md) · [Português (Brasil)](guides/4.0.1/pt.md)
+[English](guides/4.0.2/en.md) · [Deutsch](guides/4.0.2/de.md) · [Español](guides/4.0.2/es.md) · [Français](guides/4.0.2/fr.md) · [Italiano](guides/4.0.2/it.md) · [日本語](guides/4.0.2/ja.md) · [한국어](guides/4.0.2/ko.md) · [Português (Brasil)](guides/4.0.2/pt.md)
 
 Choose one installation method. Both include the same gameplay and can play Tag Duels together. Back up your saves before updating. Keep the 296.4 MB offline ZIP if you plan to repair artwork or change quality without a connection.
 
@@ -31,8 +31,8 @@ The GitHub installer is 97.4 MB. If an HD download fails, you can play with Comp
 
 ## Install offline
 
-1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.1/All-in-One-Offline-4.0.1.zip). Leave it zipped. The GitHub source archives do not contain the installer.
-2. Open **Mods → Install a mod…** and select **All-in-One-Offline-4.0.1.zip**.
+1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.2/All-in-One-Offline-4.0.2.zip). Leave it zipped. The GitHub source archives do not contain the installer.
+2. Open **Mods → Install a mod…** and select **All-in-One-Offline-4.0.2.zip**.
 3. Review code trust, enable Rogue Duelist Expanded, restart and choose **Start modded**. Confirm your device and restart when prompted.
 
 Both image sizes are included. Keep the ZIP for offline repairs or changes to artwork quality.
@@ -60,8 +60,8 @@ Keep the menu open during the transfer. You can pause and resume later. Restart 
 
 | Package | SHA-256 | VirusTotal lookup |
 | --- | --- | --- |
-| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/v4.0.1/Rogue_Duelist_All_In_One_4.0.1.zip) | `6c00d41c4460e4ad79d7b6dcca010d716f16a3d4e846144b21d6ccc9a98c6c33` | [Installer](https://www.virustotal.com/gui/file/6c00d41c4460e4ad79d7b6dcca010d716f16a3d4e846144b21d6ccc9a98c6c33/detection) |
-| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.1/All-in-One-Offline-4.0.1.zip) | `c87e6f3b59011b5299d82b1e562d13a7e8696c69126762e6a1a1b63e18bd5e48` | [Offline](https://www.virustotal.com/gui/file/c87e6f3b59011b5299d82b1e562d13a7e8696c69126762e6a1a1b63e18bd5e48/detection) |
+| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/v4.0.2/Rogue_Duelist_All_In_One_4.0.2.zip) | `55f21c871392225757aa3028258d81dc040a4506d717624fdfc7cbe97571fd0f` | [Installer](https://www.virustotal.com/gui/file/55f21c871392225757aa3028258d81dc040a4506d717624fdfc7cbe97571fd0f/detection) |
+| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.2/All-in-One-Offline-4.0.2.zip) | `69b805f1ad2e11505dc0c2087584009d04e6ac9c14b5ebe01e7e76f0b9b40a93` | [Offline](https://www.virustotal.com/gui/file/69b805f1ad2e11505dc0c2087584009d04e6ac9c14b5ebe01e7e76f0b9b40a93/detection) |
 
 VirusTotal reports may be unavailable.
 
@@ -71,8 +71,8 @@ VirusTotal reports may be unavailable.
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [Rogue Duelist Expanded](https://github.com/tKwNw/Rogue-Duelist-Expanded) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v4.0.1](https://www.virustotal.com/gui/file/6c00d41c4460e4ad79d7b6dcca010d716f16a3d4e846144b21d6ccc9a98c6c33/detection) |
-| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without Rogue Duelist Expanded. | [v1.1.24](https://www.virustotal.com/gui/file/cdd05acdebeb95759a7bd28464337b8b78f3da34dc213baaa7f6c5f94db40cbf/detection) |
+| [Rogue Duelist Expanded](https://github.com/tKwNw/Rogue-Duelist-Expanded) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v4.0.2](https://www.virustotal.com/gui/file/55f21c871392225757aa3028258d81dc040a4506d717624fdfc7cbe97571fd0f/detection) |
+| [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without Rogue Duelist Expanded. | [v1.1.25](https://www.virustotal.com/gui/file/6813e86fa1e0d8526cdea215b9978df0ec7e86b4dc190d2c894cbb9de6408790/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.5](https://www.virustotal.com/gui/file/bd4ae29c2c6f940c26e2c6822cead5a1b57bf60eb01b5613be29d3e1bcc0a0c5/detection) |
 
 ## How it works
@@ -85,7 +85,7 @@ Choose which eras to add between runs. GX, 5D’s, ZEXAL, ARC-V and VRAINS bring
 | Adaptive Shop | Light, Balanced and Strong favor stock that fits your deck. Balanced is the default. Off restores the usual odds. |
 | Difficulty | Normal uses standard rules. Hard gives opponents extra LP and gives bosses a relic. Expert doubles the LP bonuses, adds a relic to each opponent and uses Expert AI. |
 | Relic Expansion | Adds more run effects, including Shadow Relics that pair a benefit with a penalty. |
-| Extra Monster Zones | Enabled with ZEXAL, ARC-V or VRAINS. You can also enable them separately for other Link mods. |
+| Extra Monster Zones | Required by VRAINS. ARC-V uses separate Pendulum Zones without VRAINS. You can also enable them separately for other Link mods. |
 | Dual Field Spells | Each side can keep one Field Spell active. The background splits when both are active. Enabled by default. |
 | Total ATK Display | Shows combined attack power during duels. |
 | Universal CPU Overhaul | Improves decisions for vanilla and compatible custom opponents. Use the built-in option and leave the standalone mod off. |
@@ -111,7 +111,7 @@ If your preferred language already restores correctly, update as usual. If you a
 1. Start the game with mods disabled. If the game skips mods after a failed start, choose **Continue**. Keep your mods and saves.
 2. Open **Settings → Display → Language** and select **English**.
 3. Update using either method above. Enable it, renew code trust when prompted and restart in modded mode. If you use both mods, update both before restarting.
-4. **With Rogue Duelist Expanded 4.0.1 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and Rogue Duelist Expanded automatically restores your choice.
+4. **With Rogue Duelist Expanded 4.0.2 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and Rogue Duelist Expanded automatically restores your choice.
 
 **Using Ultimate Mod Compatibility without Rogue Duelist Expanded?** The automatic language restore is part of Rogue Duelist Expanded. If you encounter this error with UMC alone, keep the game in English until the game loader is fixed.
 
@@ -120,6 +120,13 @@ If your preferred language already restores correctly, update as usual. If you a
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### Rogue Duelist Expanded
+
+#### 4.0.2 — 2027-01-01
+
+- Millennium Puzzlebox now plans each duel around your current Main and Extra Decks, including cards acquired during a run.
+- Improved Pendulum Summoning for both CPUs. Millennium Puzzlebox uses removal Spells more effectively and avoids futile direct attacks against Tornado Wall.
+- ZEXAL no longer requires Extra Monster Zones. ARC-V uses separate Pendulum Zones under Master Rule 3 unless VRAINS is enabled.
+- Each of the 15 newest custom duelists now has a distinct unlock challenge.
 
 #### 4.0.1 — 2027-01-01
 
