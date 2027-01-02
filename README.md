@@ -9,11 +9,11 @@ A modular collection for Yu-Gi-Oh! Rogue Duelist. Includes five eras, Shadow Rel
 
 [Open Mod Maker Companion](https://tkwnw.github.io/Rogue-Duelist-Expanded/) to build add-ons using cards, packs and relics from the latest public release. Your project files stay in your browser.
 
-**Rogue Duelist Expanded 4.0.2 for Rogue Duelist 0.2.74**
+**Rogue Duelist Expanded 4.0.3 for Rogue Duelist 0.2.75**
 
-[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (296.4 MB)](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.2/All-in-One-Offline-4.0.2.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/tag/v4.0.2) · [Changelog](#changelog)
+[Install from GitHub](#install-from-github) · [Download the complete offline ZIP (296.4 MB)](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.3/All-in-One-Offline-4.0.3.zip) · [Release notes](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/tag/v4.0.3) · [Changelog](#changelog)
 
-[English](guides/4.0.2/en.md) · [Deutsch](guides/4.0.2/de.md) · [Español](guides/4.0.2/es.md) · [Français](guides/4.0.2/fr.md) · [Italiano](guides/4.0.2/it.md) · [日本語](guides/4.0.2/ja.md) · [한국어](guides/4.0.2/ko.md) · [Português (Brasil)](guides/4.0.2/pt.md)
+[English](guides/4.0.3/en.md) · [Deutsch](guides/4.0.3/de.md) · [Español](guides/4.0.3/es.md) · [Français](guides/4.0.3/fr.md) · [Italiano](guides/4.0.3/it.md) · [日本語](guides/4.0.3/ja.md) · [한국어](guides/4.0.3/ko.md) · [Português (Brasil)](guides/4.0.3/pt.md)
 
 Choose one installation method. Both include the same gameplay and can play Tag Duels together. Back up your saves before updating. Keep the 296.4 MB offline ZIP if you plan to repair artwork or change quality without a connection.
 
@@ -31,8 +31,8 @@ The GitHub installer is 97.4 MB. If an HD download fails, you can play with Comp
 
 ## Install offline
 
-1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.2/All-in-One-Offline-4.0.2.zip). Leave it zipped. The GitHub source archives do not contain the installer.
-2. Open **Mods → Install a mod…** and select **All-in-One-Offline-4.0.2.zip**.
+1. Download the [complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.3/All-in-One-Offline-4.0.3.zip). Leave it zipped. The GitHub source archives do not contain the installer.
+2. Open **Mods → Install a mod…** and select **All-in-One-Offline-4.0.3.zip**.
 3. Review code trust, enable Rogue Duelist Expanded, restart and choose **Start modded**. Confirm your device and restart when prompted.
 
 Both image sizes are included. Keep the ZIP for offline repairs or changes to artwork quality.
@@ -60,8 +60,8 @@ Keep the menu open during the transfer. You can pause and resume later. Restart 
 
 | Package | SHA-256 | VirusTotal lookup |
 | --- | --- | --- |
-| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/v4.0.2/Rogue_Duelist_All_In_One_4.0.2.zip) | `55f21c871392225757aa3028258d81dc040a4506d717624fdfc7cbe97571fd0f` | [Installer](https://www.virustotal.com/gui/file/55f21c871392225757aa3028258d81dc040a4506d717624fdfc7cbe97571fd0f/detection) |
-| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.2/All-in-One-Offline-4.0.2.zip) | `69b805f1ad2e11505dc0c2087584009d04e6ac9c14b5ebe01e7e76f0b9b40a93` | [Offline](https://www.virustotal.com/gui/file/69b805f1ad2e11505dc0c2087584009d04e6ac9c14b5ebe01e7e76f0b9b40a93/detection) |
+| [GitHub installer](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/v4.0.3/Rogue_Duelist_All_In_One_4.0.3.zip) | `9a5c1f4d1d701100b77b26e6dee9664152740d30347f72bd6d735eb97c648f1e` | [Installer](https://www.virustotal.com/gui/file/9a5c1f4d1d701100b77b26e6dee9664152740d30347f72bd6d735eb97c648f1e/detection) |
+| [Complete offline ZIP](https://github.com/tKwNw/Rogue-Duelist-Expanded/releases/download/offline-v4.0.3/All-in-One-Offline-4.0.3.zip) | `128c4a198724739d0efa2924f281f32dbc0fee772ffc4b50f1d3bf8d540ec618` | [Offline](https://www.virustotal.com/gui/file/128c4a198724739d0efa2924f281f32dbc0fee772ffc4b50f1d3bf8d540ec618/detection) |
 
 VirusTotal reports may be unavailable.
 
@@ -71,7 +71,7 @@ VirusTotal reports may be unavailable.
 
 | Mod | When to use it | VirusTotal |
 | --- | --- | --- |
-| [Rogue Duelist Expanded](https://github.com/tKwNw/Rogue-Duelist-Expanded) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v4.0.2](https://www.virustotal.com/gui/file/55f21c871392225757aa3028258d81dc040a4506d717624fdfc7cbe97571fd0f/detection) |
+| [Rogue Duelist Expanded](https://github.com/tKwNw/Rogue-Duelist-Expanded) | Add eras, campaign content, relics, shop settings and optional CPU improvements. | [v4.0.3](https://www.virustotal.com/gui/file/9a5c1f4d1d701100b77b26e6dee9664152740d30347f72bd6d735eb97c648f1e/detection) |
 | [Universal CPU Overhaul](https://github.com/tKwNw/Rogue-Duelist-CPU-Overhaul) | Improve opponent decisions when playing without Rogue Duelist Expanded. | [v1.1.25](https://www.virustotal.com/gui/file/6813e86fa1e0d8526cdea215b9978df0ec7e86b4dc190d2c894cbb9de6408790/detection) |
 | [Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility) | Review conflicts, choose priorities and manage mod load order. | [v3.1.5](https://www.virustotal.com/gui/file/bd4ae29c2c6f940c26e2c6822cead5a1b57bf60eb01b5613be29d3e1bcc0a0c5/detection) |
 
@@ -104,14 +104,14 @@ Use **Settings → Display → Language** for English, German, Spanish, French, 
 
 **[Ultimate Mod Compatibility](https://github.com/tKwNw/Rogue-Duelist-Ultimate-Mod-Compatibility)** is optional. Use it when combining Rogue Duelist Expanded with other mods that share cards, relics, characters or packs. It loads after Rogue Duelist Expanded automatically. Restart in modded mode after changing modules and let setup finish before playing. Open **Mods → Mod conflicts** to compare versions or choose priorities. Leave the originals disabled when the helper creates **[Auto]** copies. Before removing the helper, turn on **Restore original configuration**, restart in modded mode and keep that setting on until the helper is disabled.
 
-## One-time language setup for Rogue Duelist 0.2.74
+## One-time language setup for Rogue Duelist 0.2.75
 
 If your preferred language already restores correctly, update as usual. If you are setting up a different language for the first time or see **`relicTranslations is not defined`** while restoring the campaign, follow these steps.
 
 1. Start the game with mods disabled. If the game skips mods after a failed start, choose **Continue**. Keep your mods and saves.
 2. Open **Settings → Display → Language** and select **English**.
 3. Update using either method above. Enable it, renew code trust when prompted and restart in modded mode. If you use both mods, update both before restarting.
-4. **With Rogue Duelist Expanded 4.0.2 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and Rogue Duelist Expanded automatically restores your choice.
+4. **With Rogue Duelist Expanded 4.0.3 enabled**, wait for the title screen, then select your preferred language again under **Settings → Display → Language**. Do this once. On later launches the game starts in English and Rogue Duelist Expanded automatically restores your choice.
 
 **Using Ultimate Mod Compatibility without Rogue Duelist Expanded?** The automatic language restore is part of Rogue Duelist Expanded. If you encounter this error with UMC alone, keep the game in English until the game loader is fixed.
 
@@ -120,6 +120,11 @@ If your preferred language already restores correctly, update as usual. If you a
 Release history from the bundled mod manifests, newest first within each mod.
 
 ### Rogue Duelist Expanded
+
+#### 4.0.3 — 2027-01-01
+
+- Offline installations now ask for the local ZIP if cached artwork is lost. They no longer start a download when the installation type is unknown.
+- Stalled artwork downloads now time out. During a Compact download, choose either ZIP from the same release to restore the artwork locally.
 
 #### 4.0.2 — 2027-01-01
 
